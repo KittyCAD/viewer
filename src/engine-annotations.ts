@@ -6,14 +6,28 @@ interface NativeAnnotation {
   offset: Point
   leaderScale: number
 }
-export type AnnotationParameters = ReadonlyMap<string, readonly NativeAnnotation[]>
+export interface AnnotationParameters {
+  byFeature: ReadonlyMap<string, readonly NativeAnnotation[]>
+  edgeOwners: ReadonlyMap<string, string>
+}
 
 /** Evaluated arguments recover offsets which bridge/src/export.rs currently drops.
- * Join these to glTF face UUIDs, never to export order or source-code text.
+ * Join these to glTF feature UUIDs, never to export order or source-code text.
  */
 export function collectAnnotationParameters(operations: unknown, graph: unknown): AnnotationParameters {
   const parameters = new Map<string, NativeAnnotation[]>()
   const artifacts = record(graph) ?? {}
+  const edgeOwners = new Map<string, string>()
+  for (const [id, raw] of Object.entries(artifacts)) {
+    const artifact = record(raw)
+    const owner = artifact?.type === 'segment' ? artifact.pathId
+      : artifact?.type === 'sweepEdge' && typeof artifact.sweepId === 'string' ? record(artifacts[artifact.sweepId])?.pathId : undefined
+    if (typeof owner === 'string') edgeOwners.set(id, owner)
+  }
+  const faceId = (value: unknown) => {
+    const id = record(value)?.artifact_id
+    return typeof id === 'string' ? record(artifacts[id])?.surfaceId ?? id : undefined
+  }
   const kinds: Record<string, string> = { profileSurface: 'surfaceProfile', profileLine: 'lineProfile' }
   for (const calls of Object.values(record(operations) ?? {})) {
     for (const raw of array(calls)) {
@@ -27,27 +41,38 @@ export function collectAnnotationParameters(operations: unknown, graph: unknown)
       const y = positions.length ? length(positions[1]) : 0.1
       if (x === undefined || y === undefined) continue
       const leader = record(record(args?.leaderScale)?.value)?.value
-      const kind = name === 'datum' ? `datum:${record(record(args?.name)?.value)?.value}` : kinds[name] ?? name
+      const kind = name === 'datum' ? `datum:${record(record(args?.name)?.value)?.value}`
+        : name === 'profile' && args?.edges ? 'lineProfile' : kinds[name] ?? name
       if (name === 'note') {
         const text = record(record(args?.note)?.value)?.value
         if (typeof text === 'string') parameters.set(`note:${text}`, [{ offset: [x, y], leaderScale: 1 }])
         continue
       }
+      const targets = new Set<string>()
       const faces = record(record(args?.faces)?.value)
-      const values = faces?.type === 'Array' ? array(faces.value) : [record(args?.face)?.value]
-      for (const value of values) {
-        const id = record(value)?.artifact_id
-        if (typeof id !== 'string') continue
-        const artifact = record(artifacts[id])
-        const face = typeof artifact?.surfaceId === 'string' ? artifact.surfaceId : id
-        const key = `${face}/${kind}`
+      for (const value of faces?.type === 'Array' ? array(faces.value) : [record(args?.face)?.value]) {
+        const id = faceId(value)
+        if (typeof id === 'string') targets.add(id)
+      }
+      for (const edge of array(record(record(args?.edges)?.value)?.value)) {
+        const id = record(edge)?.artifact_id
+        if (typeof id === 'string') targets.add(`edge:${id}`)
+        const sideFaces = array(record(record(record(edge)?.value)?.sideFaces)?.value).map(faceId)
+        if (sideFaces.length !== 2 || sideFaces.some(id => typeof id !== 'string')) continue
+        for (const [edgeId, raw] of Object.entries(artifacts)) {
+          const surfaces = array(record(raw)?.commonSurfaceIds)
+          if (sideFaces.every(id => surfaces.includes(id))) targets.add(`edge:${edgeId}`)
+        }
+      }
+      for (const target of targets) {
+        const key = `${target}/${kind}`
         const entries = parameters.get(key) ?? []
         entries.push({ offset: [x, y], leaderScale: typeof leader === 'number' ? leader : 1 })
         parameters.set(key, entries)
       }
     }
   }
-  return parameters
+  return { byFeature: parameters, edgeOwners }
 }
 
 /** Normalize the engine's world-X/Y frame fields into a feature-local plane.
@@ -60,7 +85,7 @@ export function prepareEngineAnnotation(jsonValue: unknown, nodeValue: unknown,
   if (!json || record(json.asset)?.generator !== 'Zoo Geometry Engine' || !Array.isArray(node?.matrix)) return undefined
   const matrix = new THREE.Matrix4().fromArray(node.matrix)
   const block = record(array(overlay.textBlocks)[0])
-  if (block && parameters.has(`note:${block.content}`)) {
+  if (block && parameters.byFeature.has(`note:${block.content}`)) {
     const corrected = structuredClone(overlay)
     corrected.textBlocks = [{ ...block, placement: { ...record(block.placement), attachment: 'west', vertical: 'top' } }]
     return { overlay: corrected, matrix }
@@ -71,11 +96,11 @@ export function prepareEngineAnnotation(jsonValue: unknown, nodeValue: unknown,
   const item = frame ?? datum
   if (!item) return undefined
   const pointer = record(item.pointer)
-  const featureId = faceUuid(json, overlay.solid, pointer)
+  const featureId = featureUuid(json, overlay.solid, pointer, parameters.edgeOwners)
   const kind = frame ? record(array(frame.tolerances)[0])?.characteristic : `datum:${datumEntry[0]}`
-  const candidates = parameters.get(`${featureId}/${kind}`)
+  const candidates = parameters.byFeature.get(`${featureId}/${kind}`)
   // The exporter has no annotation UUID. Do not guess between repeated calls on
-  // the same face with the same characteristic but different placement.
+  // the same feature with the same characteristic but different placement.
   if (!candidates || candidates.length !== 1) return undefined
   const native = candidates[0]
   const endpoint = pair(pointer?.endpoint)
@@ -122,17 +147,39 @@ export function prepareEngineAnnotation(jsonValue: unknown, nodeValue: unknown,
   return { overlay: corrected, matrix }
 }
 
-function faceUuid(json: Record<string, unknown>, solidIndex: unknown, pointer: Record<string, unknown> | undefined) {
-  if (pointer?.aspect !== 'face' || typeof pointer.index !== 'number' || typeof solidIndex !== 'number') return undefined
+function featureUuid(json: Record<string, unknown>, solidIndex: unknown,
+  pointer: Record<string, unknown> | undefined, edgeOwners: ReadonlyMap<string, string>) {
+  if (typeof pointer?.index !== 'number' || !Number.isInteger(pointer.index) || pointer.index < 0 || typeof solidIndex !== 'number') return undefined
   const brep = record(record(json.extensions)?.KITTYCAD_boundary_representation)
   const solid = record(array(brep?.solids)[solidIndex])
   const faces = array(solid?.shells).flatMap(reference => {
     const index = array(reference)[0]
     return typeof index === 'number' ? array(record(array(brep?.shells)[index])?.faces) : []
   })
-  const index = array(faces[pointer.index])[0]
-  const face = typeof index === 'number' ? record(array(brep?.faces)[index]) : undefined
-  return record(record(face?.extras)?.KITTYCAD)?.uuid
+  if (pointer.aspect === 'face') {
+    const index = array(faces[pointer.index])[0]
+    const face = typeof index === 'number' ? record(array(brep?.faces)[index]) : undefined
+    return record(record(face?.extras)?.KITTYCAD)?.uuid
+  }
+  if (pointer.aspect !== 'edge') return undefined
+  const owner = record(record(solid?.extras)?.KITTYCAD)?.uuid
+  if (typeof owner !== 'string') return undefined
+  const edges = array(brep?.edges)
+  const uuid = (edge: unknown) => record(record(record(edge)?.extras)?.KITTYCAD)?.uuid
+  // make_brep exports edges in engine index order, grouped by solid. Include
+  // seam edges absent from face loops; compressing loop references changes indices.
+  // An incomplete ownership map would compress the solid-local edge indices.
+  // Keep the exported placement when any edge's owner cannot be established.
+  if (edges.some(edge => {
+    const id = uuid(edge)
+    return typeof id !== 'string' || !edgeOwners.has(id)
+  })) return undefined
+  const owned = edges.filter(edge => {
+    const id = uuid(edge)
+    return typeof id === 'string' && edgeOwners.get(id) === owner
+  })
+  const id = uuid(owned[pointer.index])
+  return typeof id === 'string' ? `edge:${id}` : undefined
 }
 
 const meters: Record<string, number> = { mm: 0.001, cm: 0.01, m: 1, in: 0.0254, ft: 0.3048, yd: 0.9144, um: 1e-6 }

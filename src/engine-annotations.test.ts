@@ -55,7 +55,7 @@ test('uses evaluated units and leftward offsets instead of reparsing source text
     framePosition: { value: { type: 'Array', value: [length(-2, 'cm'), length(0.03, 'm')] } },
   } }] }
   const parameters = collectAnnotationParameters(args, graph)
-  const matches = parameters.get('face-uuid/flatness')
+  const matches = parameters.byFeature.get('face-uuid/flatness')
   assert.deepEqual(matches?.[0].offset, [-0.02, 0.03])
 })
 
@@ -152,3 +152,16 @@ for (const example of [
     assert.ok(label.distanceTo(new THREE.Vector3(...example.label)) < 1e-9, 'label uses the engine offset, landing and text padding')
   })
 }
+
+test('does not shift edge indices when a seam is missing from the evaluated graph', () => {
+  const { pinSeam: _seam, ...incomplete } = edgeGraph
+  const parameters = collectAnnotationParameters({ 0: [{ type: 'StdLibCall', name: 'gdt::circularity', labeledArgs: {
+    edges: { value: { type: 'Array', value: [edgeReference('perimeter', 'pin-top')] } },
+  } }] }, incomplete)
+  const prepared = prepareEngineAnnotation(edgeJson, { matrix: new THREE.Matrix4().toArray() }, {
+    solid: 0, frames: [{ tolerances: [{ characteristic: 'circularity' }],
+      pointer: { aspect: 'edge', index: 1, endpoint: [0, 0] },
+    }],
+  }, parameters)
+  assert.equal(prepared, undefined)
+})

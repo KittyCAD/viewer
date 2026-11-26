@@ -13,7 +13,7 @@ export const annotationLayer = 2
 /** Render semantic MBD references with the engine's layout and font rules.
  * Exported mesh indices are deliberately unused: labels and geometry are local.
  */
-export function annotationExtension(color: number, parameters: AnnotationParameters = new Map()): (parser: GLTFParser) => GLTFLoaderPlugin {
+export function annotationExtension(color: number, parameters: AnnotationParameters = { byFeature: new Map(), edgeOwners: new Map() }): (parser: GLTFParser) => GLTFLoaderPlugin {
   return (parser) => ({
     name: extensionName,
     createNodeAttachment(nodeIndex) {
