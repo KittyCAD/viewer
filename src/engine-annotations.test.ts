@@ -99,3 +99,56 @@ test('leaves ambiguous repeated annotations untouched instead of choosing a diff
     solid: 0, frames: [{ pointer: { aspect: 'face', index: 0 }, tolerances: [{ characteristic: 'flatness' }] }],
   }, collectAnnotationParameters(repeated, graph)), undefined)
 })
+
+// A preceding solid and unreferenced seam edges make global/loop edge indices
+// different from the engine's solid-local indices in annotation pointers.
+const edgeGraph = {
+  other: { type: 'segment', pathId: 'other-solid' },
+  perimeter: { type: 'segment', pathId: 'pin-solid', surfaceId: 'pin-side' },
+  pinSweep: { type: 'sweep', pathId: 'pin-solid' },
+  pinSeam: { type: 'sweepEdge', sweepId: 'pinSweep', commonSurfaceIds: ['pin-side'] },
+  pinRim: { type: 'sweepEdge', sweepId: 'pinSweep', commonSurfaceIds: ['pin-side', 'pin-top'] },
+  front: { type: 'segment', pathId: 'block-solid', surfaceId: 'block-front' },
+  blockSweep: { type: 'sweep', pathId: 'block-solid' },
+  frontTop: { type: 'sweepEdge', sweepId: 'blockSweep', commonSurfaceIds: ['block-front', 'block-top'] },
+}
+const edgeJson = { asset: json.asset, extensions: { KITTYCAD_boundary_representation: {
+  solids: [{ shells: [[0, 1]], extras: { KITTYCAD: { uuid: 'pin-solid' } } },
+    { shells: [[1, 1]], extras: { KITTYCAD: { uuid: 'block-solid' } } }],
+  shells: [{ faces: [[0, 1], [1, 1]] }, { faces: [[2, 1], [3, 1]] }],
+  faces: ['pin-side', 'pin-top', 'block-front', 'block-top'].map((uuid, i) => ({
+    loops: [[i, 1]], extras: { KITTYCAD: { uuid } },
+  })),
+  loops: [{ edges: [[1, 1], [3, -1]] }, { edges: [[3, 1]] },
+    { edges: [[4, 1], [5, -1]] }, { edges: [[5, 1]] }],
+  edges: ['other', 'perimeter', 'pinSeam', 'pinRim', 'front', 'frontTop'].map(uuid => ({ extras: { KITTYCAD: { uuid } } })),
+} } }
+const edgeReference = (a: string, b: string) => ({ type: 'Object', value: {
+  sideFaces: { type: 'Array', value: [a, b].map(artifact_id => ({ type: 'TagIdentifier', artifact_id })) },
+} })
+
+for (const example of [
+  { name: 'straightness', solid: 1, index: 1, faces: ['front', 'block-top'],
+    offset: [10, 20], feature: [0.04, 0, 0.02], label: [0.0585, 0, 0.04] },
+  { name: 'circularity', solid: 0, index: 2, faces: ['perimeter', 'pin-top'],
+    offset: [15, 15], feature: [0.122, 0.025, 0.045], label: [0.1455, 0.025, 0.06] },
+]) {
+  test(`places edge ${example.name} at the engine frame offset with its leader on the feature`, () => {
+    const parameters = collectAnnotationParameters({ 0: [{ type: 'StdLibCall', name: `gdt::${example.name}`, labeledArgs: {
+      edges: { value: { type: 'Array', value: [edgeReference(example.faces[1], example.faces[0])] } },
+      framePosition: { value: { type: 'Array', value: example.offset.map(value => length(value)) } },
+    } }] }, edgeGraph)
+    const prepared = prepareEngineAnnotation(edgeJson, { matrix: [1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, example.feature[2], 1] }, {
+      solid: example.solid, extras: { KITTYCAD: { lineHeight: 0.00405 } }, frames: [{
+        tolerances: [{ characteristic: example.name, value: { nominal: { value: 0.00005 } } }],
+        pointer: { aspect: 'edge', index: example.index, endpoint: example.feature.slice(0, 2) },
+      }],
+    }, parameters)
+    assert.ok(prepared, 'resolves the annotation to its tagged edge')
+    const layout = layoutOverlay(prepared.overlay)
+    const dot = new THREE.Vector3(...layout.dots[0].position, 0).applyMatrix4(prepared.matrix)
+    const label = new THREE.Vector3(...layout.labels[0].position, 0).applyMatrix4(prepared.matrix)
+    assert.ok(dot.distanceTo(new THREE.Vector3(...example.feature)) < 1e-9, 'leader stays on the actual feature')
+    assert.ok(label.distanceTo(new THREE.Vector3(...example.label)) < 1e-9, 'label uses the engine offset, landing and text padding')
+  })
+}
