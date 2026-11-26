@@ -584,7 +584,8 @@ export class Viewer {
     const extensions = isRecord(json?.extensions) ? json.extensions : undefined
     const hasMbd = isRecord(extensions?.KITTYCAD_model_based_definition)
     const gltf = await this.annotationLoader.parseAsync(toArrayBuffer(bytes), '')
-    const annotations = takeAnnotations(gltf.scene)
+    const engineCoordinates = isRecord(json?.asset) && json.asset.generator === 'Zoo Geometry Engine'
+    const annotations = takeAnnotations(gltf.scene, engineCoordinates)
     this.model.remove(this.annotations)
     this.disposeObject(this.annotations)
     this.annotations = annotations

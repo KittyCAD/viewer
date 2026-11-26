@@ -80,7 +80,7 @@ async function loadOverlay(parser: GLTFParser, overlay: Record<string, unknown>,
 }
 
 /** Detach annotations while retaining their complete glTF node world transforms. */
-export function takeAnnotations(scene: THREE.Group): THREE.Group {
+export function takeAnnotations(scene: THREE.Group, engineCoordinates = false): THREE.Group {
   const result = new THREE.Group()
   result.name = 'mbd-annotations'
   scene.updateMatrixWorld(true)
@@ -89,6 +89,12 @@ export function takeAnnotations(scene: THREE.Group): THREE.Group {
     if (child instanceof THREE.Group && child.userData.mbdAnnotation === true) roots.push(child)
   })
   for (const root of roots) result.attach(root)
+  if (engineCoordinates) {
+    // Current engine/bridge/src/export.rs converts solids to [x, z, -y],
+    // but exports annotation planes in engine coordinates. Correct only its
+    // annotation snapshot here; remove this when the exporter converts planes.
+    result.rotation.x = -Math.PI / 2
+  }
   return result
 }
 
