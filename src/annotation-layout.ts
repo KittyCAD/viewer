@@ -16,6 +16,7 @@ export interface AnnotationArrow { tip: Point; tail: Point; scale: number; datum
 export interface AnnotationLayout {
   segments: [Point, Point][]
   arrows: AnnotationArrow[]
+  dots: { position: Point; size: number }[]
   labels: AnnotationLabel[]
 }
 
@@ -97,16 +98,17 @@ export function layoutOverlay(value: unknown): AnnotationLayout {
   const height = metadata?.lineHeight === undefined ? 0.005 : finite(metadata.lineHeight, 'line height')
   if (height <= 0) throw new Error('GD&T line height must be positive')
   const precision = Math.max(0, Math.min(9, Math.trunc(typeof metadata?.precision === 'number' ? metadata.precision - 3 : 3)))
-  const layout: AnnotationLayout = { segments: [], arrows: [], labels: [] }
-  for (const frame of records(overlay.frames)) layoutFrame(layout, frame, height, precision)
-  for (const [id, datum] of Object.entries(record(overlay.datums) ?? {})) layoutDatum(layout, id, requiredRecord(datum, 'datum'), height)
+  const layout: AnnotationLayout = { segments: [], arrows: [], dots: [], labels: [] }
+  const leaderScale = typeof metadata?.leaderScale === 'number' ? metadata.leaderScale : undefined
+  for (const frame of records(overlay.frames)) layoutFrame(layout, frame, height, precision, leaderScale)
+  for (const [id, datum] of Object.entries(record(overlay.datums) ?? {})) layoutDatum(layout, id, requiredRecord(datum, 'datum'), height, leaderScale)
   for (const dimension of records(overlay.dimensions)) layoutDimension(layout, dimension, height, precision)
   for (const block of records(overlay.textBlocks)) {
     const placement = requiredRecord(block.placement, 'text placement')
     if (typeof block.content !== 'string') throw new Error('GD&T note has no text')
     const anchor = point(placement.anchor)
     const left = placement.attachment !== 'east'
-    label(layout, block.content, anchor, height, placement.attachment === 'center' ? 'center' : left ? 'left' : 'right')
+    label(layout, block.content, anchor, height, placement.attachment === 'center' ? 'center' : left ? 'left' : 'right', placement.vertical === 'top' ? 'top' : 'center')
     const endpoint = record(block.pointer)?.endpoint
     if (endpoint) leader(layout, point(endpoint), anchor, height, left)
     extension(layout, block.pointer)
@@ -121,14 +123,15 @@ function label(layout: AnnotationLayout, text: string, position: Point, height: 
 
 // setFeatureControl's leader, horizontal landing and text padding. The export
 // supplies the landing anchor; it already includes the engine's 15*fontScale offset.
-function leader(layout: AnnotationLayout, tip: Point, anchor: Point, height: number, left: boolean) {
+function leader(layout: AnnotationLayout, tip: Point, anchor: Point, height: number, left: boolean, leaderScale?: number) {
   const direction = left ? 1 : -1
   const elbow: Point = [anchor[0] - direction * 15 * fontScale(height), anchor[1]]
   layout.segments.push([tip, elbow], [elbow, anchor])
-  layout.arrows.push({ tip, tail: elbow, scale: 5 * fontScale(height) })
+  if (leaderScale === undefined) layout.arrows.push({ tip, tail: elbow, scale: 5 * fontScale(height) })
+  else layout.dots.push({ position: tip, size: 15.625 * leaderScale })
 }
 
-function layoutFrame(layout: AnnotationLayout, frame: Record<string, unknown>, height: number, precision: number) {
+function layoutFrame(layout: AnnotationLayout, frame: Record<string, unknown>, height: number, precision: number, leaderScale?: number) {
   const placement = requiredRecord(frame.placement, 'frame placement')
   const anchor = point(placement.anchor)
   const left = placement.attachment !== 'east'
@@ -152,11 +155,11 @@ function layoutFrame(layout: AnnotationLayout, frame: Record<string, unknown>, h
   const padding = 2 * fontScale(height)
   label(layout, lines.join('\n'), [anchor[0] + (left ? padding : -padding), anchor[1]], height, left ? 'left' : 'right')
   const endpoint = record(frame.pointer)?.endpoint
-  if (endpoint) leader(layout, point(endpoint), anchor, height, left)
+  if (endpoint) leader(layout, point(endpoint), anchor, height, left, leaderScale)
   extension(layout, frame.pointer)
 }
 
-function layoutDatum(layout: AnnotationLayout, id: string, datum: Record<string, unknown>, height: number) {
+function layoutDatum(layout: AnnotationLayout, id: string, datum: Record<string, unknown>, height: number, leaderScale?: number) {
   const placement = requiredRecord(datum.placement, 'datum placement')
   const anchor = point(placement.anchor)
   const text = s.boxStart + s.eighthSpace + id + s.letterUnderline + s.eighthSpace + s.boxEnd
@@ -168,7 +171,9 @@ function layoutDatum(layout: AnnotationLayout, id: string, datum: Record<string,
   if (endpoint) {
     const tip = point(endpoint)
     layout.segments.push([anchor, tip])
-    layout.arrows.push({ tip, tail: anchor, scale: height, datum: true })
+    const native = record(datum.extras)?.nativeDatum === true
+    layout.arrows.push({ tip, tail: native ? [tip[0], tip[1] + height] : anchor, scale: height, datum: true })
+    if (native && leaderScale !== undefined) layout.dots.push({ position: [0, 0], size: 15.625 * leaderScale })
   }
   extension(layout, datum.pointer)
 }
@@ -223,10 +228,11 @@ function layoutDimension(layout: AnnotationLayout, dimension: Record<string, unk
   extension(layout, dimension.to)
 }
 
-// Font::sizeOfString uses the 14pt default, doubled at 96 DPI, with 4px
+// KCL gdt.rs uses 36pt, doubled at 96 DPI, with 4px
 // padding. Recover the scale in scene meters from the exported line height.
-const fontPixels = Math.round((fontData.ascender - fontData.descender) / fontData.resolution * 28 * 96 / 72) + 4
-function fontScale(height: number) { return height / (0.5 * 0.03 * 5 * fontPixels) }
+const fontPixels = Math.round((fontData.ascender - fontData.descender) / fontData.resolution * 72 * 96 / 72) + 4
+export function engineFontScale(height: number) { return height / (0.5 * 0.03 * 5 * fontPixels) }
+const fontScale = engineFontScale
 
 function extension(layout: AnnotationLayout, value: unknown) {
   const points = array(record(value)?.extensionLine).map(point)

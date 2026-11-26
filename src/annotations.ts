@@ -4,6 +4,8 @@ import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js'
 import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js'
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js'
 import { annotationTextGeometry, layoutOverlay } from './annotation-layout'
+import { prepareEngineAnnotation } from './engine-annotations'
+import type { AnnotationParameters } from './engine-annotations'
 
 const extensionName = 'KITTYCAD_model_based_definition'
 export const annotationLayer = 2
@@ -11,7 +13,7 @@ export const annotationLayer = 2
 /** Render semantic MBD references with the engine's layout and font rules.
  * Exported mesh indices are deliberately unused: labels and geometry are local.
  */
-export function annotationExtension(color: number): (parser: GLTFParser) => GLTFLoaderPlugin {
+export function annotationExtension(color: number, parameters: AnnotationParameters = new Map()): (parser: GLTFParser) => GLTFLoaderPlugin {
   return (parser) => ({
     name: extensionName,
     createNodeAttachment(nodeIndex) {
@@ -28,7 +30,13 @@ export function annotationExtension(color: number): (parser: GLTFParser) => GLTF
       }
       const overlay = record(overlays[overlayIndex])
       if (!overlay) return Promise.reject(new Error(`Missing GD&T overlay ${overlayIndex}`))
-      return Promise.resolve(renderOverlay(overlay, color))
+      const prepared = prepareEngineAnnotation(json, node, overlay, parameters)
+      const group = renderOverlay(prepared?.overlay ?? overlay, color)
+      if (prepared && Array.isArray(node?.matrix)) {
+        const inverse = new THREE.Matrix4().fromArray(node.matrix).invert()
+        group.applyMatrix4(inverse.multiply(prepared.matrix))
+      }
+      return Promise.resolve(group)
     },
   })
 }
@@ -53,6 +61,18 @@ function renderOverlay(overlay: Record<string, unknown>, color: number) {
     material.polygonOffsetFactor = -1
     material.polygonOffsetUnits = -1
     add(new LineSegments2(geometry, material))
+  }
+  for (const dot of layout.dots) {
+    const geometry = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([...dot.position, 0], 3))
+    const material = new THREE.PointsMaterial({ color, size: dot.size, sizeAttenuation: false, toneMapped: false })
+    material.onBeforeCompile = shader => {
+      // Annotation::render brings surface point sprites 1 mm toward the camera.
+      shader.vertexShader = shader.vertexShader.replace('#include <project_vertex>',
+        '#include <project_vertex>\nvec4 biased = projectionMatrix * vec4(mvPosition.xyz + vec3(0., 0., 0.001), 1.);\ngl_Position.z = biased.z / biased.w * gl_Position.w;')
+      shader.fragmentShader = shader.fragmentShader.replace('#include <clipping_planes_fragment>',
+        '#include <clipping_planes_fragment>\nif (distance(gl_PointCoord, vec2(0.5)) > 0.5) discard;')
+    }
+    add(new THREE.Points(geometry, material))
   }
   // Graphics::Utils::Geometry::Arrow: (-.5, 2), (.5, 2), (0, 0).
   const triangles: number[] = []

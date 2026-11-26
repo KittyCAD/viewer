@@ -1,4 +1,5 @@
 import { annotationExtension, annotationLayer, takeAnnotations, updateAnnotations } from './annotations'
+import type { AnnotationParameters } from './engine-annotations'
 import { signal } from '@preact/signals-core'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
@@ -231,7 +232,6 @@ export class Viewer {
   private readonly cameraLight = new THREE.PointLight(0xffffff, 1)
   private readonly cameraDirLight = new THREE.DirectionalLight(0xffffff, 0.6)
   private readonly loader = new GLTFLoader()
-  private readonly annotationLoader = new GLTFLoader()
   private readonly lightCenter = new THREE.Vector3()
   private surfaceMapMode: 'depth' | 'normal' | undefined
   private readonly depthMapBounds = new THREE.Sphere(new THREE.Vector3(), 1)
@@ -274,13 +274,6 @@ export class Viewer {
 
   constructor(private readonly container: HTMLElement, options: ViewerOptions = {}) {
     this.edgeColor = options.edgeColor ?? 0xffffff
-    this.annotationLoader.register(annotationExtension(this.edgeColor))
-    // The annotation snapshot also contains solids. Keep their node transforms,
-    // but avoid loading another copy of every body mesh into the client.
-    this.annotationLoader.register(() => ({
-      name: 'Zoo_annotations_only',
-      createNodeMesh: () => Promise.resolve(new THREE.Group()),
-    }))
     // Zoo Design Studio overrides (modeling-app/src/lib/constants.ts):
     //   selection = #FFB727  rgb(255, 183, 39)  — amber/gold
     //   hover     = #B3801B  rgb(179, 128, 27)  — dark gold (70% of selection)
@@ -579,11 +572,14 @@ export class Viewer {
   /** Replace the annotation snapshot after KCL execution has finished.
    * Returns the overlay count, or undefined if the engine omitted MBD data.
    */
-  async loadGlbAnnotations(bytes: Uint8Array): Promise<number | undefined> {
+  async loadGlbAnnotations(bytes: Uint8Array, parameters?: AnnotationParameters): Promise<number | undefined> {
     const json = glbJson(bytes)
     const extensions = isRecord(json?.extensions) ? json.extensions : undefined
     const hasMbd = isRecord(extensions?.KITTYCAD_model_based_definition)
-    const gltf = await this.annotationLoader.parseAsync(toArrayBuffer(bytes), '')
+    const loader = new GLTFLoader().register(annotationExtension(this.edgeColor, parameters))
+    // Preserve node transforms without loading a second copy of the solids.
+    loader.register(() => ({ name: 'Zoo_annotations_only', createNodeMesh: () => Promise.resolve(new THREE.Group()) }))
+    const gltf = await loader.parseAsync(toArrayBuffer(bytes), '')
     const engineCoordinates = isRecord(json?.asset) && json.asset.generator === 'Zoo Geometry Engine'
     const annotations = takeAnnotations(gltf.scene, engineCoordinates)
     this.model.remove(this.annotations)

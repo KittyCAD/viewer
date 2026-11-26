@@ -9,6 +9,7 @@ import type { ArtifactGraph, CameraMode, SelectionInfo } from './viewer'
 import { namedViews } from './viewer'
 import { EngineResponseDecoder } from './engine-response'
 import { exportCommand } from './export-command'
+import { collectAnnotationParameters } from './engine-annotations'
 
 interface EngineSettings {
   baseUrl?: string
@@ -186,7 +187,8 @@ async function runKcl() {
       const response = parseMaybeJsonDeep(await exportGlb(wse, [], true))
       const glb = firstGlbFile(response)
       if (!glb) throw new Error(`No GLB returned for GD&T annotations.\n${summarize(response)}`)
-      const count = await viewer.loadGlbAnnotations(glb.bytes)
+      const parameters = collectAnnotationParameters(outcome?.operations, outcome?.artifactGraph)
+      const count = await viewer.loadGlbAnnotations(glb.bytes, parameters)
       await refreshSnapshots()
       setStatus(count === undefined
         ? `Loaded ${sceneBodyIds$.value.size} scene bodies. This engine did not provide GD&T data.`
@@ -1759,6 +1761,7 @@ interface ExecOutcome {
   artifactGraph: ArtifactGraph
   filenames: Map<number, string>
   variables: Record<string, unknown>
+  operations: unknown
 }
 
 function execOutcomeFromResponse(value: unknown): ExecOutcome | undefined {
@@ -1823,7 +1826,7 @@ function execOutcomeFromResponse(value: unknown): ExecOutcome | undefined {
     }
   }
 
-  return { artifactGraph: graph, filenames, variables }
+  return { artifactGraph: graph, filenames, variables, operations: outcome.operations }
 }
 
 function isModelingConnectionInterrupted(value: unknown): boolean {
