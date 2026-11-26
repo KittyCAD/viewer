@@ -7,7 +7,7 @@ import { annotationExtension, takeAnnotations, updateAnnotations } from './annot
 
 // Matches engine bridge/src/export.rs and gltf-json's MBD overlay schema.
 // Every item deliberately references the same mesh: its instances must remain independent.
-function annotationGlb(withMbd = true): ArrayBuffer {
+function annotationGlb(withMbd = true, overlayReference = 0): ArrayBuffer {
   const positions = new Float32Array([0, 0, 0, 2, 0, 0, 2, 0, 0, 2, 1, 0])
   const overlay = {
     part: 0, solid: 0,
@@ -21,8 +21,8 @@ function annotationGlb(withMbd = true): ArrayBuffer {
     nodes: [
       { translation: [10, 20, 30], children: [1, 2] },
       { matrix: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 3, 4, 5, 1],
-        extensions: withMbd ? { KITTYCAD_model_based_definition: { overlay: 0 } } : {} },
-      { translation: [-3, 0, 0], extensions: withMbd ? { KITTYCAD_model_based_definition: { overlay: 0 } } : {} },
+        extensions: withMbd ? { KITTYCAD_model_based_definition: { overlay: overlayReference } } : {} },
+      { translation: [-3, 0, 0], extensions: withMbd ? { KITTYCAD_model_based_definition: { overlay: overlayReference } } : {} },
     ],
     extensions: withMbd ? { KITTYCAD_model_based_definition: { overlays: [overlay] } } : {},
     buffers: [{ byteLength: positions.byteLength }],
@@ -75,7 +75,7 @@ test('hides annotations at grazing angles and restores them from either side in 
     for (const [position, expected] of [
       [[13, 24, 100], true], [[100, 24, 35], false], [[13, 24, -100], true],
     ] as const) {
-      camera.position.set(...position)
+      camera.position.set(position[0], position[1], position[2])
       camera.lookAt(13, 24, 35)
       camera.updateMatrixWorld(true)
       updateAnnotations(annotations, camera, 800, 600)
@@ -90,4 +90,9 @@ test('hides annotations at grazing angles and restores them from either side in 
 test('GLBs without MBD keep loading and contain no invented annotations', async () => {
   const { scene } = await load(false)
   assert.equal(takeAnnotations(scene).children.length, 0)
+})
+
+test('reports a missing overlay instead of silently discarding GD&T', async () => {
+  const loader = new GLTFLoader().register(annotationExtension(0xffffff))
+  await assert.rejects(loader.parseAsync(annotationGlb(true, 7), ''), /Missing GD&T overlay 7/)
 })
