@@ -19,6 +19,7 @@
     "bson": "^7.3.3",
     "cross-fetch": "^4.1.0",
     "fflate": "^0.8.3",
+    "fzstd": "0.1.1",
     "three": "^0.186.1"
   },
   "devDependencies": {

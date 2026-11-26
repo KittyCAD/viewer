@@ -1,12 +1,14 @@
 import { Client } from '@kittycad/lib'
 import { WebSocket as WebSocketEngine } from '@kittycad/lib-websocket-engine'
-import { encode as encodeMessagePack, decode as decodeMessagePack } from '@msgpack/msgpack'
+import { encode as encodeMessagePack } from '@msgpack/msgpack'
 import { unzipSync } from 'fflate'
 import { signal, effect } from '@preact/signals-core'
 import initKclWasm, { parse_wasm } from '@kittycad/kcl-wasm-lib'
 import { Viewer } from './viewer'
 import type { ArtifactGraph, CameraMode, SelectionInfo } from './viewer'
 import { namedViews } from './viewer'
+import { EngineResponseDecoder } from './engine-response'
+import { exportCommand } from './export-command'
 
 interface EngineSettings {
   baseUrl?: string
@@ -104,6 +106,7 @@ const els = {
 
 let viewer: Viewer
 let engine: WebSocketEngine | undefined
+const engineResponses = new EngineResponseDecoder()
 let engineKey = ''
 let faceNormalRequestGeneration = 0
 const selectedProject$ = signal<ProjectInput | undefined>(undefined)
@@ -201,6 +204,7 @@ async function getEngine(settings: EngineSettings): Promise<WebSocketEngine> {
   if (engine && nextKey === engineKey) return engine
 
   engine?.deconstructor()
+  engineResponses.dispose()
   const client = new Client({ token: settings.token, baseUrl: settings.baseUrl })
   engine = new WebSocketEngine({
     client,
@@ -262,20 +266,12 @@ function bytesToUuid(bytes: Uint8Array): string {
 }
 
 async function exportGlb(wse: WebSocketEngine, entityIds: string[], includeMbd = false): Promise<unknown> {
-  const command = {
-    type: 'modeling_cmd_req',
-    cmd_id: crypto.randomUUID(),
-    cmd: {
-      type: 'export',
-      entity_ids: entityIds,
-      format: {
-        type: 'gltf',
-        storage: 'binary',
-        presentation: 'compact',
-        extras: includeMbd ? ['mbd', 'geometry_uuids'] : ['geometry_uuids'],
-      },
-    },
-  }
+  const command = exportCommand(entityIds, {
+    type: 'gltf',
+    storage: 'binary',
+    presentation: 'compact',
+    extras: includeMbd ? ['mbd', 'geometry_uuids'] : ['geometry_uuids'],
+  })
 
   return sendModelingCommandAndWait(wse, command)
 }
@@ -392,15 +388,7 @@ async function exportModel(format: ExportFormat) {
     (btn as HTMLButtonElement).disabled = true
   }
   try {
-    const command = {
-      type: 'modeling_cmd_req',
-      cmd_id: crypto.randomUUID(),
-      cmd: {
-        type: 'export',
-        entity_ids: [],
-        format: outputFormatForExport(format),
-      },
-    }
+    const command = exportCommand([], outputFormatForExport(format))
     const response = parseMaybeJsonDeep(await sendModelingCommandAndWait(engine, command))
     const files = extractExportFiles(response)
     if (files.length === 0) throw new Error('No files returned.')
@@ -464,13 +452,21 @@ async function sendRequestAndWait(
   const response = new Promise<unknown>((resolve, reject) => {
     let timeout = 0
 
-    const onMessage = (ev: MessageEvent) => {
+    const onMessage = async (ev: MessageEvent) => {
       const msg = ev.data
       if (!isRecord(msg) || msg.from !== 'websocket' || !isRecord(msg.payload)) return
       const raw = msg.payload.data
-      const parsed = raw instanceof ArrayBuffer
-        ? decodeMessagePack(new Uint8Array(raw)) as Record<string, unknown>
-        : parseMaybeJsonDeep(raw)
+      let parsed: unknown
+      try {
+        parsed = raw instanceof ArrayBuffer
+          ? await engineResponses.decode(raw)
+          : parseMaybeJsonDeep(raw)
+      } catch (error) {
+        window.clearTimeout(timeout)
+        executor.removeEventListener(onMessage)
+        reject(error)
+        return
+      }
       if (!isRecord(parsed)) return
       const rid = parsed.request_id instanceof Uint8Array
         ? bytesToUuid(parsed.request_id)
@@ -916,6 +912,7 @@ function resetPendingCommands() {
 }
 
 function disconnectEngine() {
+  engineResponses.dispose()
   engine?.deconstructor()
   engine = undefined
   engineKey = ''

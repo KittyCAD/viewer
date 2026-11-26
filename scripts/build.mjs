@@ -35,11 +35,11 @@ const workerOptions = {
 const appOptions = {
   absWorkingDir: root,
   bundle: true,
-  entryPoints: [path.join(root, 'src', 'main.ts')],
+  entryPoints: [path.join(root, 'src', 'main.ts'), path.join(root, 'src', 'decode-response.worker.ts')],
   format: 'esm',
   logLevel: 'info',
   nodePaths: [path.join(root, 'node_modules')],
-  outfile: path.join(assetsDir, 'main.js'),
+  outdir: assetsDir,
   platform: 'browser',
   plugins: [kittycadSourcePlugin()],
   sourcemap: true,
