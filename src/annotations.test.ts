@@ -137,3 +137,63 @@ test('converts current engine annotation planes to the glTF axes used by its sol
   updateAnnotations(annotations, camera, 800, 600)
   assert.equal(annotations.children[0].visible, false)
 })
+
+// Numerical and placement examples are taken from engine Annotation::setDimensions,
+// Annotation::setFeatureControl, and Utils::MBD::formatTolerance.
+test('formats metadata in millimeters using the engine rounding and leading-zero rules', async () => {
+  const { layoutOverlay } = await import('./annotation-layout')
+  const layout = layoutOverlay({
+    extras: { KITTYCAD: { lineHeight: 0.008, precision: 6 } },
+    frames: [{ placement: { anchor: [0.1, 0.2], attachment: 'west' },
+      pointer: { endpoint: [0, 0] }, tolerances: [{ characteristic: 'parallelism',
+        value: { nominal: { value: 0.0005 } }, features: [{ references: [{ id: 'A' }] }] }] }],
+    dimensions: [{ placement: { anchor: [0.72, -0.08], attachment: 'center' },
+      from: { endpoint: [0, -0.08] }, to: { endpoint: [1.44368, -0.08] },
+      value: { nominal: { value: 1.44368 } } }],
+  })
+  assert.ok(layout.labels.some(label => label.text.includes('1443.680')))
+  assert.ok(layout.labels.some(label => label.text.includes('5')))
+  assert.ok(layout.labels.every(label => !label.text.includes('0.000500')))
+  assert.ok(layout.labels.some(label => label.text.includes(String.fromCharCode(183))))
+})
+
+test('leaves a gap around the measured text and points dimension arrows at the two endpoints', async () => {
+  const { layoutOverlay } = await import('./annotation-layout')
+  const layout = layoutOverlay({
+    extras: { KITTYCAD: { lineHeight: 0.008, precision: 6 } },
+    dimensions: [{ placement: { anchor: [0.5, 0.1], attachment: 'center' },
+      from: { endpoint: [0, 0.1], extensionLine: [[0, 0], [0, 0.125]] },
+      to: { endpoint: [1, 0.1], extensionLine: [[1, 0], [1, 0.125]] },
+      value: { nominal: { value: 1 } } }],
+  })
+  const label = layout.labels[0]
+  assert.equal(label.text, '1000.000')
+  assert.deepEqual(label.position, [0.5, 0.1])
+  assert.ok(layout.arrows.some(arrow => arrow.tip[0] === 0 && arrow.tip[1] === 0.1))
+  assert.ok(layout.arrows.some(arrow => arrow.tip[0] === 1 && arrow.tip[1] === 0.1))
+  assert.ok(layout.segments.every(([a, b]) => !(a[1] === 0.1 && b[1] === 0.1 && a[0] < 0.5 && b[0] > 0.5)))
+})
+
+test('moves narrow dimension text and arrows outside instead of crowding the measured feature', async () => {
+  const { layoutOverlay } = await import('./annotation-layout')
+  const layout = layoutOverlay({
+    extras: { KITTYCAD: { lineHeight: 0.008, precision: 6 } },
+    dimensions: [{ placement: { anchor: [0.005, 0.02], attachment: 'center' },
+      from: { endpoint: [0, 0.02] }, to: { endpoint: [0.01, 0.02] },
+      value: { nominal: { value: 0.01 } } }],
+  })
+  assert.ok(layout.labels[0].position[0] < 0 || layout.labels[0].position[0] > 0.01)
+  assert.ok(layout.arrows.every(arrow => arrow.tail[0] < 0 || arrow.tail[0] > 0.01))
+})
+
+test('renders semantic annotations even when the export has no visual mesh', async () => {
+  const { layoutOverlay } = await import('./annotation-layout')
+  const layout = layoutOverlay({
+    extras: { KITTYCAD: { lineHeight: 0.008, precision: 6 } },
+    textBlocks: [{ content: 'INSPECT', placement: { anchor: [0.1, 0.2], attachment: 'west' },
+      pointer: { endpoint: [0, 0] } }],
+  })
+  assert.equal(layout.labels[0].text, 'INSPECT')
+  assert.deepEqual(layout.labels[0].position, [0.1, 0.2])
+  assert.ok(layout.segments.length > 0)
+})
