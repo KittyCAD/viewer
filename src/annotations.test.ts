@@ -115,3 +115,25 @@ test('uses the exported annotation plane when deciding visibility', async () => 
   assert.equal(annotations.children[0].visible, false)
   assert.equal(annotations.children[1].visible, true)
 })
+
+test('converts current engine annotation planes to the glTF axes used by its solids', async () => {
+  const { scene } = await load()
+  const annotations = takeAnnotations(scene, true)
+  const box = new THREE.Box3().setFromObject(annotations)
+  // Engine [x, y, z] becomes glTF [x, z, -y], including translations.
+  for (const [actual, expected] of [
+    [box.min.toArray(), [7, 30, -25]],
+    [box.max.toArray(), [15, 35, -20]],
+  ]) {
+    actual.forEach((value, index) => assert.ok(Math.abs(value - expected[index]) < 1e-10))
+  }
+  const camera = new THREE.PerspectiveCamera()
+  camera.position.set(13, 100, -24)
+  camera.lookAt(13, 35, -24)
+  updateAnnotations(annotations, camera, 800, 600)
+  assert.equal(annotations.children[0].visible, true)
+  camera.position.set(13, 35, 100)
+  camera.lookAt(13, 35, -24)
+  updateAnnotations(annotations, camera, 800, 600)
+  assert.equal(annotations.children[0].visible, false)
+})
