@@ -1,3 +1,4 @@
+import { annotationExtension, annotationLayer, takeAnnotations, updateAnnotations } from './annotations'
 import { signal } from '@preact/signals-core'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
@@ -230,6 +231,7 @@ export class Viewer {
   private readonly cameraLight = new THREE.PointLight(0xffffff, 1)
   private readonly cameraDirLight = new THREE.DirectionalLight(0xffffff, 0.6)
   private readonly loader = new GLTFLoader()
+  private readonly annotationLoader = new GLTFLoader()
   private readonly lightCenter = new THREE.Vector3()
   private surfaceMapMode: 'depth' | 'normal' | undefined
   private readonly depthMapBounds = new THREE.Sphere(new THREE.Vector3(), 1)
@@ -267,10 +269,18 @@ export class Viewer {
   private readonly lightingMode$ = signal<LightingMode>('uniform')
   private snapshotRenderer: THREE.WebGLRenderer | undefined
   private readonly edgeLineWidth: number
+  private annotations = new THREE.Group()
   private model = new THREE.Group()
 
   constructor(private readonly container: HTMLElement, options: ViewerOptions = {}) {
     this.edgeColor = options.edgeColor ?? 0xffffff
+    this.annotationLoader.register(annotationExtension(this.edgeColor))
+    // The annotation snapshot also contains solids. Keep their node transforms,
+    // but avoid loading another copy of every body mesh into the client.
+    this.annotationLoader.register(() => ({
+      name: 'Zoo_annotations_only',
+      createNodeMesh: () => Promise.resolve(new THREE.Group()),
+    }))
     // Zoo Design Studio overrides (modeling-app/src/lib/constants.ts):
     //   selection = #FFB727  rgb(255, 183, 39)  — amber/gold
     //   hover     = #B3801B  rgb(179, 128, 27)  — dark gold (70% of selection)
@@ -306,6 +316,7 @@ export class Viewer {
     this.scene.add(this.light0, this.light1, this.cameraLight)
     this.scene.add(this.cameraDirLight, this.cameraDirLight.target)
     this.scene.add(this.model)
+    this.model.add(this.annotations)
     this.updateSceneLights()
 
     this.perspCamera = new THREE.PerspectiveCamera(45, 1, 0.01, 1000)
@@ -371,7 +382,7 @@ export class Viewer {
     ;(window as unknown as Record<string, unknown>).__zooDebugEdges = (enabled: boolean) => {
       let count = 0
       this.model.traverse((child) => {
-        if (!(child instanceof LineSegments2) || !(child.material instanceof LineMaterial)) return
+        if (child.userData.mbdAnnotation || !(child instanceof LineSegments2) || !(child.material instanceof LineMaterial)) return
         child.material.depthTest = !enabled
         child.material.color.setHex(enabled ? 0xff0000 : this.edgeColor)
         child.material.linewidth = enabled ? 3 : this.edgeLineWidth
@@ -565,6 +576,23 @@ export class Viewer {
     return true
   }
 
+  /** Replace the annotation snapshot after KCL execution has finished.
+   * Returns the overlay count, or undefined if the engine omitted MBD data.
+   */
+  async loadGlbAnnotations(bytes: Uint8Array): Promise<number | undefined> {
+    const json = glbJson(bytes)
+    const extensions = isRecord(json?.extensions) ? json.extensions : undefined
+    const hasMbd = isRecord(extensions?.KITTYCAD_model_based_definition)
+    const gltf = await this.annotationLoader.parseAsync(toArrayBuffer(bytes), '')
+    const annotations = takeAnnotations(gltf.scene)
+    this.model.remove(this.annotations)
+    this.disposeObject(this.annotations)
+    this.annotations = annotations
+    this.model.add(this.annotations)
+    this.fitModelOutwardSmooth()
+    return hasMbd ? this.annotations.children.length : undefined
+  }
+
   removeEntityIds(entityIds: string[]) {
     this.removeParts(entityIds)
   }
@@ -576,7 +604,7 @@ export class Viewer {
   setXray(enabled: boolean, opacity = 0.22) {
     const value = enabled ? opacity : 1
     this.model.traverse((child) => {
-      if (!isMesh(child)) return
+      if (!isMesh(child) || child.userData.mbdAnnotation) return
       const materials = Array.isArray(child.material) ? child.material : [child.material]
       for (const material of materials) {
         const transparent = value < 1
@@ -594,6 +622,7 @@ export class Viewer {
   setEdgeLinesVisible(visible: boolean) {
     this.edgeLinesVisible$.value = visible
     this.model.traverse((child) => {
+      if (child.userData.mbdAnnotation) return
       if (child.name === 'brep-surface-edge' || child.name === 'brep-seam-edge') {
         child.visible = visible
       }
@@ -909,6 +938,8 @@ export class Viewer {
     this.setHoveredFace(undefined)
     this.disposeObject(this.model)
     this.model.clear()
+    this.annotations = new THREE.Group()
+    this.model.add(this.annotations)
     this.partGroups.clear()
     this.hasFramedModel = false
     this.lightCenter.set(0, 0, 0)
@@ -970,6 +1001,7 @@ export class Viewer {
     const w = Math.max(this.container.clientWidth, 1)
     const h = Math.max(this.container.clientHeight, 1)
     this.model.traverse((child) => {
+      if (child.userData.mbdAnnotation) return
       if (child.name === 'brep-surface-edge' || child.name === 'brep-seam-edge') {
         child.layers.set(1)
         child.visible = this.edgeLinesVisible$.value
@@ -1149,9 +1181,12 @@ export class Viewer {
   }
 
   private renderScene(renderer: THREE.WebGLRenderer, camera: THREE.Camera) {
+    const size = renderer.getSize(new THREE.Vector2())
+    updateAnnotations(this.annotations, camera, size.x, size.y)
     const previousLayerMask = camera.layers.mask
     if (!this.surfaceMapMode) {
       camera.layers.enable(1)
+      camera.layers.enable(annotationLayer)
       renderer.render(this.scene, camera)
       camera.layers.mask = previousLayerMask
       return
@@ -1167,6 +1202,7 @@ export class Viewer {
 
     renderer.autoClear = false
     camera.layers.set(1)
+    camera.layers.enable(annotationLayer)
     this.scene.overrideMaterial = null
     this.scene.background = null
     this.scene.fog = null

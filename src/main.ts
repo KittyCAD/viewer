@@ -176,6 +176,19 @@ async function runKcl() {
       lastExecOutcome$.value = outcome
     }
     renderBodies()
+    if (sceneBodyIds$.value.size > 0) {
+      setStatus('Loading GD&T annotations...')
+      // MBD collection is scene-wide: a body subset can exclude a referenced solid.
+      // Fetch it once after the final body poll, regardless of body export mode.
+      const response = parseMaybeJsonDeep(await exportGlb(wse, [], true))
+      const glb = firstGlbFile(response)
+      if (!glb) throw new Error(`No GLB returned for GD&T annotations.\n${summarize(response)}`)
+      const count = await viewer.loadGlbAnnotations(glb.bytes)
+      await refreshSnapshots()
+      setStatus(count === undefined
+        ? `Loaded ${sceneBodyIds$.value.size} scene bodies. This engine did not provide GD&T data.`
+        : `Loaded ${sceneBodyIds$.value.size} scene bodies and ${count} GD&T overlays.`)
+    }
   } catch (error) {
     setStatus(error instanceof Error ? error.message : String(error))
   } finally {
@@ -248,7 +261,7 @@ function bytesToUuid(bytes: Uint8Array): string {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`
 }
 
-async function exportGlb(wse: WebSocketEngine, entityIds: string[]): Promise<unknown> {
+async function exportGlb(wse: WebSocketEngine, entityIds: string[], includeMbd = false): Promise<unknown> {
   const command = {
     type: 'modeling_cmd_req',
     cmd_id: crypto.randomUUID(),
@@ -259,6 +272,7 @@ async function exportGlb(wse: WebSocketEngine, entityIds: string[]): Promise<unk
         type: 'gltf',
         storage: 'binary',
         presentation: 'compact',
+        extras: includeMbd ? ['mbd', 'geometry_uuids'] : ['geometry_uuids'],
       },
     },
   }
@@ -361,8 +375,8 @@ const defaultExportCoords = {
 
 function outputFormatForExport(format: ExportFormat): Record<string, unknown> {
   switch (format) {
-    case 'glb': return { type: 'gltf', storage: 'binary', presentation: 'pretty' }
-    case 'gltf': return { type: 'gltf', storage: 'embedded', presentation: 'pretty' }
+    case 'glb': return { type: 'gltf', storage: 'binary', presentation: 'pretty', extras: ['mbd'] }
+    case 'gltf': return { type: 'gltf', storage: 'embedded', presentation: 'pretty', extras: ['mbd'] }
     case 'fbx': return { type: 'fbx', storage: 'binary' }
     case 'obj': return { type: 'obj', coords: defaultExportCoords, units: 'mm' }
     case 'ply': return { type: 'ply', coords: defaultExportCoords, units: 'mm', storage: 'ascii', selection: { type: 'default_scene' } }
