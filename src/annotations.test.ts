@@ -6,14 +6,18 @@ import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js'
 import { annotationExtension, takeAnnotations, updateAnnotations } from './annotations'
 
 // Matches engine bridge/src/export.rs and gltf-json's MBD overlay schema.
-// Every item deliberately references the same mesh: its instances must remain independent.
+// Deliberately invalid visual-mesh references prove rendering uses semantic data.
 function annotationGlb(withMbd = true, overlayReference = 0, rotatePlane = false): ArrayBuffer {
   const positions = new Float32Array([0, 0, 0, 2, 0, 0, 2, 0, 0, 2, 1, 0])
   const overlay = {
     part: 0, solid: 0,
     extras: { KITTYCAD: { lineHeight: 0.005, precision: 5 } },
-    frames: [{ mesh: 0 }], datums: { A: { mesh: 0 } },
-    dimensions: [{ mesh: 0 }], textBlocks: [{ mesh: 0, content: 'INSPECT' }],
+    frames: [{ mesh: 999, placement: { anchor: [0.1, 0.2], attachment: 'west' },
+      pointer: { endpoint: [0, 0] }, tolerances: [{ characteristic: 'parallelism', value: { nominal: { value: 0.0005 } } }] }],
+    datums: { A: { mesh: 999, placement: { anchor: [0, -0.1], attachment: 'north' }, pointer: { endpoint: [0, 0] } } },
+    dimensions: [{ mesh: 999, placement: { anchor: [0.5, -0.2], attachment: 'center' },
+      from: { endpoint: [0, -0.2] }, to: { endpoint: [1, -0.2] }, value: { nominal: { value: 1 } } }],
+    textBlocks: [{ mesh: 999, content: 'INSPECT', placement: { anchor: [0, 0.3], attachment: 'west' } }],
   }
   const json = {
     asset: { version: '2.0' }, scene: 0,
@@ -58,12 +62,17 @@ test('loads all annotation kinds and preserves each instance and its world place
   const { scene } = await load()
   const annotations = takeAnnotations(scene)
   assert.equal(annotations.children.length, 2)
-  assert.deepEqual(new THREE.Box3().setFromObject(annotations).min.toArray(), [7, 20, 30])
-  assert.deepEqual(new THREE.Box3().setFromObject(annotations).max.toArray(), [15, 25, 35])
+  annotations.updateMatrixWorld(true)
+  assert.deepEqual(annotations.children[0].getWorldPosition(new THREE.Vector3()).toArray(), [13, 24, 35])
+  assert.deepEqual(annotations.children[1].getWorldPosition(new THREE.Vector3()).toArray(), [7, 20, 30])
   const lines: LineSegments2[] = []
   annotations.traverse((object) => { if (object instanceof LineSegments2) lines.push(object) })
-  assert.equal(lines.length, 8)
-  assert.equal(new Set(lines).size, 8)
+  assert.equal(lines.length, 2)
+  assert.equal(new Set(lines.map(line => line.material)).size, 2)
+  const texts: string[] = []
+  annotations.traverse(object => { if (typeof object.userData.annotationText === 'string') texts.push(object.userData.annotationText) })
+  assert.equal(texts.filter(text => text === 'INSPECT').length, 2)
+  assert.equal(texts.length, 8)
   assert.ok(lines.every((line) => line.layers.isEnabled(2)))
   assert.ok(lines.every((line) => !line.layers.isEnabled(0)))
   // Taking annotations leaves solid loading free of annotation meshes.
@@ -119,11 +128,11 @@ test('uses the exported annotation plane when deciding visibility', async () => 
 test('converts current engine annotation planes to the glTF axes used by its solids', async () => {
   const { scene } = await load()
   const annotations = takeAnnotations(scene, true)
-  const box = new THREE.Box3().setFromObject(annotations)
+  annotations.updateMatrixWorld(true)
   // Engine [x, y, z] becomes glTF [x, z, -y], including translations.
   for (const [actual, expected] of [
-    [box.min.toArray(), [7, 30, -25]],
-    [box.max.toArray(), [15, 35, -20]],
+    [annotations.children[0].getWorldPosition(new THREE.Vector3()).toArray(), [13, 35, -24]],
+    [annotations.children[1].getWorldPosition(new THREE.Vector3()).toArray(), [7, 30, -20]],
   ]) {
     actual.forEach((value, index) => assert.ok(Math.abs(value - expected[index]) < 1e-10))
   }
@@ -152,7 +161,7 @@ test('formats metadata in millimeters using the engine rounding and leading-zero
       value: { nominal: { value: 1.44368 } } }],
   })
   assert.ok(layout.labels.some(label => label.text.includes('1443.680')))
-  assert.ok(layout.labels.some(label => label.text.includes('5')))
+  assert.ok(layout.labels.some(label => label.text.replace(/[\x60\x5c]/g, '').includes('.500')))
   assert.ok(layout.labels.every(label => !label.text.includes('0.000500')))
   assert.ok(layout.labels.some(label => label.text.includes(String.fromCharCode(183))))
 })
