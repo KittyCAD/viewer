@@ -305,6 +305,52 @@ test('recovers attached notes across all planes without merging repeats, duplica
   assert.equal(annotationCoverageWarning(fixture.operations, fixture.graph, notes.length), undefined)
   const positions = notes.filter(note => note.text === 'EDGE XZ').map(note => new THREE.Vector3().setFromMatrixPosition(note.matrix))
   assert.ok(positions[0].distanceTo(new THREE.Vector3(0.122, 0.025, 0.045)) < 1e-9)
+  for (const [plane, expectedNormal] of [
+    ['XY', new THREE.Vector3(0, 0, 1)],
+    ['XZ', new THREE.Vector3(0, -1, 0)],
+    ['YZ', new THREE.Vector3(1, 0, 0)],
+  ] as const) {
+    const note = notes.find(note => note.text === `EDGE ${plane}`)!
+    assert.ok(new THREE.Vector3().setFromMatrixColumn(note.matrix, 2).distanceTo(expectedNormal) < 1e-9)
+  }
   const face = notes.find(note => note.text === 'FACE XY')!
   assert.ok(new THREE.Vector3().setFromMatrixPosition(face.matrix).distanceTo(new THREE.Vector3(0.04, 0.025, 0.02)) < 1e-9)
+})
+
+
+test('counts an attached text note already provided by the exporter only once', async () => {
+  const { default: fixture } = await import('./fixtures/gdt-engine-export.json')
+  const { collectAnnotationParameters } = await import('./engine-annotations')
+  const mbd = fixture.json.extensions.KITTYCAD_model_based_definition
+  const frameOverlay = mbd.overlays.find(overlay => overlay.frames?.[0]?.tolerances[0].characteristic === 'circularity')!
+  const node = fixture.json.nodes.find(node => node.extensions?.KITTYCAD_model_based_definition?.overlay === mbd.overlays.indexOf(frameOverlay))!
+  const exportedNote = { solid: frameOverlay.solid,
+    extras: { KITTYCAD: { lineHeight: 0.00405 } },
+    textBlocks: [{ content: '0.5 X 45 DEG CHAMFER', placement: { anchor: [-0.0285, 0.01], attachment: 'east' },
+      pointer: frameOverlay.frames![0].pointer }],
+  }
+  const json = { ...fixture.json,
+    scenes: [{ nodes: [...fixture.json.scenes[0].nodes, fixture.json.nodes.length] }],
+    nodes: [...fixture.json.nodes, { ...node, extensions: { KITTYCAD_model_based_definition: { overlay: mbd.overlays.length } } }],
+    extensions: { ...fixture.json.extensions, KITTYCAD_model_based_definition: { ...mbd, overlays: [...mbd.overlays, exportedNote] } },
+  }
+  const loader = new GLTFLoader().register(annotationExtension(0xffffff, collectAnnotationParameters(fixture.operations, fixture.graph)))
+  const { scene } = await loader.parseAsync(JSON.stringify(json), '')
+  const annotations = takeAnnotations(scene, true)
+  const texts: string[] = []
+  annotations.traverse(object => { if (typeof object.userData.annotationText === 'string') texts.push(object.userData.annotationText) })
+  assert.equal(texts.filter(text => text === '0.5 X 45 DEG CHAMFER').length, 1)
+  assert.equal(texts.length, 23)
+})
+
+test('keeps missing-note reporting when the geometry needed for recovery is unavailable', async () => {
+  const { default: fixture } = await import('./fixtures/gdt-engine-export.json')
+  const { collectAnnotationParameters, annotationCoverageWarning } = await import('./engine-annotations')
+  const json = structuredClone(fixture.json)
+  json.extensions.KITTYCAD_boundary_representation.surfaces.length = 0
+  const loader = new GLTFLoader().register(annotationExtension(0xffffff, collectAnnotationParameters(fixture.operations, fixture.graph)))
+  const { scene } = await loader.parseAsync(JSON.stringify(json), '')
+  const annotations = takeAnnotations(scene, true)
+  assert.equal(annotations.children.length, 22)
+  assert.match(annotationCoverageWarning(fixture.operations, fixture.graph, annotations.children.length) ?? '', /1 GD&T annotation/)
 })

@@ -171,7 +171,7 @@ test('reports exports that omit visible annotations instead of accepting their o
   const graph = Object.fromEntries(['face-note', 'edge-note', 'free-note', 'hidden-note'].map(id => [id, { type: 'gdtAnnotation' }]))
   const operations = { 0: [{ type: 'StdLibCall', name: 'hide',
     unlabeledArg: { value: { type: 'GdtAnnotation', artifact_id: 'hidden-note' } } }] }
-  assert.match(annotationCoverageWarning(operations, graph, 1) ?? '', /2.*missing.*3.*expected.*1.*exported/i)
+  assert.match(annotationCoverageWarning(operations, graph, 1) ?? '', /2.*missing.*3.*expected.*1.*rendered/i)
   assert.equal(annotationCoverageWarning(operations, graph, 3), undefined)
 })
 
