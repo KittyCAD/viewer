@@ -198,3 +198,37 @@ test('keeps engine leader notes at their exported plane coordinates and uses the
   assert.deepEqual(layout.dots, [{ position: [0, 0], size: 31.25 }])
   assert.equal(layout.arrows.length, 0)
 })
+
+for (const [name, characteristic] of [
+  ['flatness', 'flatness'], ['straightness', 'straightness'], ['circularity', 'circularity'],
+  ['cylindricity', 'cylindricity'], ['concentricity', 'concentricity'], ['symmetry', 'symmetry'],
+  ['runout', 'runout'], ['position', 'position'], ['angularity', 'angularity'],
+  ['perpendicularity', 'perpendicularity'], ['parallelism', 'parallelism'],
+  ['profileLine', 'lineProfile'], ['profileSurface', 'surfaceProfile'],
+  ['profile', 'surfaceProfile'],
+]) {
+  for (const target of ['face', 'edge']) {
+    // Generic profile selects its characteristic from the target type.
+    const kind = name === 'profile' && target === 'edge' ? 'lineProfile' : characteristic
+    test(`preserves the ${name} ${target} variant and corrects its placement`, () => {
+      const args = target === 'face'
+        ? { faces: { value: { type: 'Array', value: [{ type: 'TagIdentifier', artifact_id: 'front' }] } } }
+        : { edges: { value: { type: 'Array', value: [edgeReference('front', 'block-top')] } } }
+      const parameters = collectAnnotationParameters({ 0: [{ type: 'StdLibCall', name: `gdt::${name}`, labeledArgs: {
+        ...args, framePosition: { value: { type: 'Array', value: [length(-20), length(30)] } },
+      } }] }, edgeGraph)
+      const prepared = prepareEngineAnnotation(edgeJson, { matrix: new THREE.Matrix4().toArray() }, {
+        solid: 1, extras: { KITTYCAD: { lineHeight: 0.00405 } }, frames: [{
+          tolerances: [{ characteristic: kind, value: { nominal: { value: 0.00005 } } }],
+          pointer: { aspect: target, index: target === 'face' ? 0 : 1, endpoint: [0.04, 0.02] },
+        }],
+      }, parameters)
+      assert.ok(prepared, 'matches the exported characteristic to the evaluated call')
+      const layout = layoutOverlay(prepared.overlay)
+      assert.equal(layout.labels.length, 1)
+      assert.equal(layout.labels[0].horizontal, 'right')
+      assert.equal(layout.labels[0].position[1], 0.03)
+      assert.deepEqual(layout.dots[0].position, [0, 0])
+    })
+  }
+}
