@@ -1,4 +1,6 @@
 import * as THREE from 'three'
+import { collectTextNotes } from './annotation-recovery'
+import type { EvaluatedTextNote } from './annotation-recovery'
 import { engineFontScale } from './annotation-layout'
 import type { Point } from './annotation-layout'
 
@@ -8,13 +10,21 @@ interface NativeAnnotation {
 }
 export interface AnnotationParameters {
   byFeature: ReadonlyMap<string, readonly NativeAnnotation[]>
+  textNotes?: readonly EvaluatedTextNote[]
   edgeOwners: ReadonlyMap<string, string>
 }
 
-/** Compare the exported snapshot with executed, visible annotation artifacts.
+/** Compare the rendered scene with executed, visible annotation artifacts.
  * Older engines can silently omit entire MBD variants while exporting solids.
  */
-export function annotationCoverageWarning(operations: unknown, graph: unknown, exported: number): string | undefined {
+export function annotationCoverageWarning(operations: unknown, graph: unknown, rendered: number): string | undefined {
+  const visible = visibleAnnotationIds(operations, graph)
+  return visible.size > rendered
+    ? `Warning: ${visible.size - rendered} GD&T annotations missing from the rendered scene (${visible.size} expected, ${rendered} rendered).`
+    : undefined
+}
+
+function visibleAnnotationIds(operations: unknown, graph: unknown) {
   const visible = new Set(Object.entries(record(graph) ?? {})
     .filter(([, artifact]) => record(artifact)?.type === 'gdtAnnotation').map(([id]) => id))
   const hide = (value: unknown) => {
@@ -33,9 +43,7 @@ export function annotationCoverageWarning(operations: unknown, graph: unknown, e
       }
     }
   }
-  return visible.size > exported
-    ? `Warning: ${visible.size - exported} GD&T annotations missing from engine export (${visible.size} expected, ${exported} exported).`
-    : undefined
+  return visible
 }
 
 /** Evaluated arguments recover offsets which bridge/src/export.rs currently drops.
@@ -99,7 +107,7 @@ export function collectAnnotationParameters(operations: unknown, graph: unknown)
       }
     }
   }
-  return { byFeature: parameters, edgeOwners }
+  return { byFeature: parameters, edgeOwners, textNotes: collectTextNotes(operations, graph, visibleAnnotationIds(operations, graph)) }
 }
 
 /** Normalize the engine's world-X/Y frame fields into a feature-local plane.
@@ -174,7 +182,7 @@ export function prepareEngineAnnotation(jsonValue: unknown, nodeValue: unknown,
   return { overlay: corrected, matrix }
 }
 
-function featureUuid(json: Record<string, unknown>, solidIndex: unknown,
+export function featureUuid(json: Record<string, unknown>, solidIndex: unknown,
   pointer: Record<string, unknown> | undefined, edgeOwners: ReadonlyMap<string, string>) {
   if (typeof pointer?.index !== 'number' || !Number.isInteger(pointer.index) || pointer.index < 0 || typeof solidIndex !== 'number') return undefined
   const brep = record(record(json.extensions)?.KITTYCAD_boundary_representation)

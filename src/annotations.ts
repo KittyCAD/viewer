@@ -4,7 +4,8 @@ import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js'
 import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js'
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js'
 import { annotationTextGeometry, layoutOverlay } from './annotation-layout'
-import { prepareEngineAnnotation } from './engine-annotations'
+import { recoverTextNotes } from './annotation-recovery'
+import { featureUuid, prepareEngineAnnotation } from './engine-annotations'
 import type { AnnotationParameters } from './engine-annotations'
 
 const extensionName = 'KITTYCAD_model_based_definition'
@@ -37,6 +38,42 @@ export function annotationExtension(color: number, parameters: AnnotationParamet
         group.applyMatrix4(inverse.multiply(prepared.matrix))
       }
       return Promise.resolve(group)
+    },
+    async afterRoot(gltf) {
+      if (!parameters.textNotes?.length) return
+      const json: unknown = parser.json
+      const solidMatrices = new Map<number, THREE.Matrix4>()
+      const existing = new Map<string, number>()
+      const ambiguous = new Set<string>()
+      gltf.scene.updateMatrixWorld(true)
+      gltf.scene.traverse(object => {
+        const solid = record(record(object.userData.gltfExtensions)?.KITTYCAD_boundary_representation)?.solid
+        if (typeof solid === 'number') solidMatrices.set(solid, object.matrixWorld.clone())
+        const overlay = record(object.userData.mbd)
+        for (const raw of Array.isArray(overlay?.textBlocks) ? overlay.textBlocks : []) {
+          const block = record(raw), pointer = record(block?.pointer)
+          if (!pointer) continue // A free note may have the very same text.
+          const uuid = featureUuid(record(json) ?? {}, overlay?.solid, pointer, parameters.edgeOwners)
+          if (typeof block?.content !== 'string') continue
+          if (uuid === undefined) { ambiguous.add(block.content); continue }
+          const key = `${uuid}/${block.content}`
+          existing.set(key, (existing.get(key) ?? 0) + 1)
+        }
+      })
+      const missing = parameters.textNotes.filter(note => {
+        if (ambiguous.has(note.text)) return false
+        const key = `${note.feature.aspect === 'edge' ? 'edge:' : ''}${note.feature.uuid}/${note.text}`
+        const count = existing.get(key) ?? 0
+        if (!count) return true
+        existing.set(key, count - 1)
+        return false
+      })
+      for (const recovered of recoverTextNotes(json, missing, solidMatrices)) {
+        const group = renderOverlay(recovered.overlay, color)
+        group.userData.annotationId = recovered.id
+        group.applyMatrix4(recovered.matrix)
+        gltf.scene.add(group)
+      }
     },
   })
 }

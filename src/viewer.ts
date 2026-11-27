@@ -3,7 +3,7 @@ import type { AnnotationParameters } from './engine-annotations'
 import { signal } from '@preact/signals-core'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
-import { calcBSplinePoint } from 'three/examples/jsm/curves/NURBSUtils.js'
+import { sampleBrepCurve } from './brep-curves'
 import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js'
 import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js'
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js'
@@ -587,7 +587,7 @@ export class Viewer {
     this.annotations = annotations
     this.model.add(this.annotations)
     this.fitModelOutwardSmooth()
-    return hasMbd ? this.annotations.children.length : undefined
+    return hasMbd || this.annotations.children.length ? this.annotations.children.length : undefined
   }
 
   removeEntityIds(entityIds: string[]) {
@@ -1795,60 +1795,6 @@ function recordFromValue(value: unknown): Record<string, unknown> | undefined {
   }
 }
 
-function sampleBrepCurve(curve: Record<string, unknown>, intervalValue: unknown): THREE.Vector3[] {
-  const interval = numberTuple(intervalValue, 2) ?? [0, 1]
-  const [start, end] = interval
-  const type = curve.type
-  const geometry = typeof type === 'string' && isRecord(curve[type]) ? curve[type] : undefined
-  if (!geometry) return []
-
-  if (type === 'line') {
-    const origin = vector3(geometry.origin) ?? new THREE.Vector3()
-    const direction = vector3(geometry.direction)
-    if (!direction) return []
-    return [origin.clone().addScaledVector(direction, start), origin.clone().addScaledVector(direction, end)]
-  }
-
-  if (type === 'circle') {
-    const origin = vector3(geometry.origin) ?? new THREE.Vector3()
-    const xAxis = vector3(geometry.xAxis) ?? new THREE.Vector3(1, 0, 0)
-    const yAxis = vector3(geometry.yAxis) ?? new THREE.Vector3(0, 1, 0)
-    if (typeof geometry.radius !== 'number') return []
-    const count = Math.max(8, Math.ceil(Math.abs(end - start) / (Math.PI * 2) * 64))
-    return Array.from({ length: count + 1 }, (_, index) => {
-      const t = THREE.MathUtils.lerp(start, end, index / count)
-      return origin
-        .clone()
-        .addScaledVector(xAxis, geometry.radius as number * Math.cos(t))
-        .addScaledVector(yAxis, geometry.radius as number * Math.sin(t))
-    })
-  }
-
-  if (type === 'nurbs') {
-    const order = geometry.order
-    const knots = numberArray(geometry.knotVector)
-    const points = Array.isArray(geometry.controlPoints) ? geometry.controlPoints : []
-    const weights = numberArray(geometry.weights)
-    if (typeof order !== 'number' || order < 2 || knots.length === 0 || points.length === 0) return []
-    const controls = points.flatMap((point, index) => {
-      const xyz = numberTuple(point, 3)
-      return xyz ? [new THREE.Vector4(xyz[0], xyz[1], xyz[2], weights[index] ?? 1)] : []
-    })
-    if (controls.length !== points.length) return []
-    try {
-      return Array.from({ length: 65 }, (_, index) => {
-        const u = THREE.MathUtils.lerp(start, end, index / 64)
-        const point = calcBSplinePoint(order - 1, knots, controls, u)
-        if (point.w !== 0 && point.w !== 1) point.divideScalar(point.w)
-        return new THREE.Vector3(point.x, point.y, point.z)
-      })
-    } catch {
-      return []
-    }
-  }
-
-  return []
-}
 
 function glbJson(bytes: Uint8Array): Record<string, unknown> | undefined {
   if (bytes.byteLength < 20) return undefined
