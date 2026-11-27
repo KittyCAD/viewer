@@ -354,3 +354,51 @@ test('keeps missing-note reporting when the geometry needed for recovery is unav
   assert.equal(annotations.children.length, 22)
   assert.match(annotationCoverageWarning(fixture.operations, fixture.graph, annotations.children.length) ?? '', /1 GD&T annotation/)
 })
+
+test('backs every label with an opaque rectangle covering the complete text from both sides', async () => {
+  const { scene } = await load()
+  const annotations = takeAnnotations(scene)
+  const labels: THREE.Object3D[] = []
+  annotations.traverse(object => { if (typeof object.userData.annotationText === 'string') labels.push(object) })
+  assert.equal(labels.length, 8)
+  for (const label of labels) {
+    const backing = label.children.find(child => child.userData.annotationBackground) as THREE.Mesh | undefined
+    assert.ok(backing instanceof THREE.Mesh, `missing backing for ${label.userData.annotationText}`)
+    const material = backing.material as THREE.MeshBasicMaterial
+    assert.equal(material.transparent, false)
+    assert.equal(material.opacity, 1)
+    assert.equal(material.color.getHex(), 0x1c1c1c)
+    const glyphs = label.children.find(child => child instanceof THREE.Mesh && !child.userData.annotationBackground) as THREE.Mesh
+    assert.ok(glyphs)
+    const bounds = new THREE.Box3().setFromObject(glyphs)
+    annotations.updateMatrixWorld(true)
+    for (const x of [bounds.min.x, bounds.max.x]) {
+      for (const y of [bounds.min.y, bounds.max.y]) {
+        for (const side of [-1, 1]) {
+          const ray = new THREE.Raycaster(new THREE.Vector3(x, y, bounds.min.z + side), new THREE.Vector3(0, 0, -side))
+          ray.layers.set(2)
+          assert.ok(ray.intersectObject(backing).length, 'the backing must fill the label bounds from either side')
+        }
+      }
+    }
+  }
+})
+
+test('keeps each label over its backing and draws nearer labels last as the camera crosses their planes', async () => {
+  const { scene } = await load()
+  const annotations = takeAnnotations(scene)
+  const camera = new THREE.PerspectiveCamera()
+  const labels = annotations.children.map(annotation => annotation.children.find(child => typeof child.userData.annotationText === 'string')!)
+  for (const side of [-1, 1]) {
+    camera.position.set(13, 24, side * 100)
+    camera.lookAt(13, 24, 35)
+    updateAnnotations(annotations, camera, 800, 600)
+    assert.equal(labels[0].renderOrder > labels[1].renderOrder, side === 1)
+    for (const label of labels) {
+      const backing = label.children.find(child => child.userData.annotationBackground)
+      const glyphs = label.children.find(child => child instanceof THREE.Mesh && !child.userData.annotationBackground)
+      assert.ok(backing && glyphs)
+      assert.ok(backing.renderOrder < glyphs.renderOrder)
+    }
+  }
+})
