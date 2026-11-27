@@ -206,3 +206,46 @@ test('renders semantic annotations even when the export has no visual mesh', asy
   assert.deepEqual(layout.labels[0].position, [0.1, 0.2])
   assert.ok(layout.segments.length > 0)
 })
+
+test('detects the leader notes missing from a real engine export while rendering every exported variant', async () => {
+  const { default: fixture } = await import('./fixtures/gdt-engine-export.json')
+  const { annotationCoverageWarning, collectAnnotationParameters } = await import('./engine-annotations')
+  const loader = new GLTFLoader().register(annotationExtension(0xffffff,
+    collectAnnotationParameters(fixture.operations, fixture.graph)))
+  const { scene } = await loader.parseAsync(JSON.stringify(fixture.json), '')
+  const annotations = takeAnnotations(scene, true)
+  const texts: string[] = []
+  annotations.traverse(object => {
+    if (typeof object.userData.annotationText === 'string') texts.push(object.userData.annotationText)
+  })
+  assert.equal(texts.length, 21)
+  assert.ok(texts.includes('ALL DIMENSIONS IN MM'))
+  assert.ok(!texts.includes('THIS NOTE IS HIDDEN'))
+  // Each characteristic's actual glyph must reach a text mesh, including both line profiles.
+  for (const code of [178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 191]) {
+    assert.ok(texts.some(text => text.includes(String.fromCharCode(code))), `missing characteristic glyph ${code}`)
+  }
+  assert.equal(texts.filter(text => text.includes(String.fromCharCode(185))).length, 2)
+  for (const id of ['A', 'B', 'C', 'D']) assert.ok(texts.some(text => text.startsWith('{') && text.includes(id)))
+  assert.ok(texts.some(text => text.includes('80.000') && text.includes('±')))
+  assert.ok(texts.some(text => text === '80.351'))
+  assert.match(annotationCoverageWarning(fixture.operations, fixture.graph, annotations.children.length) ?? '', /2 GD&T annotations missing/)
+})
+
+for (const leaderType of ['dot', 'arrow', 'none']) {
+  test(`preserves the engine's ${leaderType} text leader and its explicit path`, async () => {
+    const { layoutOverlay } = await import('./annotation-layout')
+    const path = [[0, 0], [-0.02, 0.01], [-0.0275, 0.01]]
+    const layout = layoutOverlay({
+      extras: { KITTYCAD: { lineHeight: 0.00405, leaderType, leaderPointSize: 31.25, leaderArrowScale: 0.006 } },
+      textBlocks: [{ content: 'CHAMFER', placement: { anchor: [-0.0285, 0.01], attachment: 'east' },
+        pointer: { endpoint: [0, 0], extensionLine: path } }],
+    })
+    assert.deepEqual(layout.segments, [[path[0], path[1]], [path[1], path[2]]])
+    assert.deepEqual(layout.labels[0].position, [-0.0285, 0.01])
+    assert.equal(layout.dots.length, leaderType === 'dot' ? 1 : 0)
+    assert.equal(layout.arrows.length, leaderType === 'arrow' ? 1 : 0)
+    if (leaderType === 'dot') assert.equal(layout.dots[0].size, 31.25)
+    if (leaderType === 'arrow') assert.equal(layout.arrows[0].scale, 0.006)
+  })
+}

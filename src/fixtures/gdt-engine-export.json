@@ -1,0 +1,4558 @@
+{
+  "provenance": "Live api.zoo.dev CPU engine export on 2026-11-27 of assets/tests/api/kcl/mbd-viewer-variants.kcl. Geometry buffers and visual meshes omitted; semantic annotations and evaluated references unchanged. This engine omits the two leader notes.",
+  "json": {
+    "asset": {
+      "generator": "Zoo Geometry Engine",
+      "version": "2.0"
+    },
+    "scene": 0,
+    "scenes": [
+      {
+        "name": "",
+        "nodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "extensions": {
+          "KITTYCAD_boundary_representation": {
+            "solid": 0
+          }
+        }
+      },
+      {
+        "extensions": {
+          "KITTYCAD_boundary_representation": {
+            "solid": 1
+          }
+        }
+      },
+      {
+        "extensions": {
+          "KITTYCAD_boundary_representation": {
+            "solid": 2
+          }
+        }
+      },
+      {
+        "extensions": {
+          "KITTYCAD_model_based_definition": {
+            "overlay": 0
+          }
+        },
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "extensions": {
+          "KITTYCAD_model_based_definition": {
+            "overlay": 1
+          }
+        },
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0.01,
+          1
+        ]
+      },
+      {
+        "extensions": {
+          "KITTYCAD_model_based_definition": {
+            "overlay": 2
+          }
+        },
+        "matrix": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.01,
+          1
+        ]
+      },
+      {
+        "extensions": {
+          "KITTYCAD_model_based_definition": {
+            "overlay": 3
+          }
+        },
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0.01,
+          1
+        ]
+      },
+      {
+        "extensions": {
+          "KITTYCAD_model_based_definition": {
+            "overlay": 4
+          }
+        },
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0.02,
+          1
+        ]
+      },
+      {
+        "extensions": {
+          "KITTYCAD_model_based_definition": {
+            "overlay": 5
+          }
+        },
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0.02,
+          1
+        ]
+      },
+      {
+        "extensions": {
+          "KITTYCAD_model_based_definition": {
+            "overlay": 6
+          }
+        },
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0.045,
+          1
+        ]
+      },
+      {
+        "extensions": {
+          "KITTYCAD_model_based_definition": {
+            "overlay": 7
+          }
+        },
+        "matrix": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.0325,
+          1
+        ]
+      },
+      {
+        "extensions": {
+          "KITTYCAD_model_based_definition": {
+            "overlay": 8
+          }
+        },
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0.01,
+          1
+        ]
+      },
+      {
+        "extensions": {
+          "KITTYCAD_model_based_definition": {
+            "overlay": 9
+          }
+        },
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0.01,
+          1
+        ]
+      },
+      {
+        "extensions": {
+          "KITTYCAD_model_based_definition": {
+            "overlay": 10
+          }
+        },
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0.01,
+          1
+        ]
+      },
+      {
+        "extensions": {
+          "KITTYCAD_model_based_definition": {
+            "overlay": 11
+          }
+        },
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0.01,
+          1
+        ]
+      },
+      {
+        "extensions": {
+          "KITTYCAD_model_based_definition": {
+            "overlay": 12
+          }
+        },
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0.0325,
+          1
+        ]
+      },
+      {
+        "extensions": {
+          "KITTYCAD_model_based_definition": {
+            "overlay": 13
+          }
+        },
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0.01,
+          1
+        ]
+      },
+      {
+        "extensions": {
+          "KITTYCAD_model_based_definition": {
+            "overlay": 14
+          }
+        },
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0.045,
+          1
+        ]
+      },
+      {
+        "extensions": {
+          "KITTYCAD_model_based_definition": {
+            "overlay": 15
+          }
+        },
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0.02,
+          1
+        ]
+      },
+      {
+        "extensions": {
+          "KITTYCAD_model_based_definition": {
+            "overlay": 16
+          }
+        },
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0.02,
+          1
+        ]
+      },
+      {
+        "extensions": {
+          "KITTYCAD_model_based_definition": {
+            "overlay": 17
+          }
+        },
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0.02,
+          1
+        ]
+      },
+      {
+        "extensions": {
+          "KITTYCAD_model_based_definition": {
+            "overlay": 18
+          }
+        },
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "extensions": {
+          "KITTYCAD_model_based_definition": {
+            "overlay": 19
+          }
+        },
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "extensions": {
+          "KITTYCAD_model_based_definition": {
+            "overlay": 20
+          }
+        },
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "extensions": {
+      "KITTYCAD_boundary_representation": {
+        "solids": [
+          {
+            "shells": [
+              [
+                0,
+                1
+              ]
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "material": 0,
+                "bbox": {
+                  "min": [
+                    0.122,
+                    0.017,
+                    0.02
+                  ],
+                  "max": [
+                    0.138,
+                    0.033,
+                    0.045
+                  ]
+                },
+                "uuid": "067ed736-8554-5b63-8bf6-a3fbc610eb7a"
+              }
+            }
+          },
+          {
+            "shells": [
+              [
+                1,
+                1
+              ]
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "material": 1,
+                "bbox": {
+                  "min": [
+                    0.115,
+                    0.01,
+                    0
+                  ],
+                  "max": [
+                    0.145,
+                    0.04,
+                    0.02
+                  ]
+                },
+                "uuid": "eedabccb-e42b-5224-a499-7c2981b239e5"
+              }
+            }
+          },
+          {
+            "shells": [
+              [
+                2,
+                1
+              ]
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "material": 2,
+                "bbox": {
+                  "min": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "max": [
+                    0.08,
+                    0.05,
+                    0.02
+                  ]
+                },
+                "uuid": "eb15cf8e-a943-5fe0-8d78-046893de64b7"
+              }
+            }
+          }
+        ],
+        "shells": [
+          {
+            "faces": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ]
+          },
+          {
+            "faces": [
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                1
+              ]
+            ]
+          },
+          {
+            "faces": [
+              [
+                6,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ],
+              [
+                9,
+                1
+              ],
+              [
+                10,
+                1
+              ],
+              [
+                11,
+                1
+              ],
+              [
+                12,
+                1
+              ]
+            ]
+          }
+        ],
+        "faces": [
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "8872a738-9eb1-5025-9b1d-501bf0716d92"
+              }
+            }
+          },
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "15babc08-f2f8-5d7e-a5b9-3e976207cb7d"
+              }
+            }
+          },
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "93018d76-8dfe-5fba-887e-4c279cca5ece"
+              }
+            }
+          },
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "87827096-4712-5c7e-9fa8-0c088ec65a03"
+              }
+            }
+          },
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "cd65f73d-2282-5b22-8533-f78e6a5bb5ca"
+              }
+            }
+          },
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "8079d1db-0c1a-5aab-864c-4ec7cf2863f9"
+              }
+            }
+          },
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "6096fa2d-1c62-5468-a8ae-2c14eb1c06f5"
+              }
+            }
+          },
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "89c75abd-12b2-5fd2-97aa-d3c082f6f9af"
+              }
+            }
+          },
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "49c20882-0e0a-5dcf-aad6-8d699fb78a5f"
+              }
+            }
+          },
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "55081615-983b-5ca6-9b14-6461738b085f"
+              }
+            }
+          },
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "82f869c0-49f7-5b69-9ef6-fb13a46cd95d"
+              }
+            }
+          },
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "a695e156-0235-5560-9c52-2e346cac70fa"
+              }
+            }
+          },
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "6853601d-751c-5cd1-9add-14e252e1242f"
+              }
+            }
+          }
+        ],
+        "edges": [
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "2258db0c-4e41-5818-9856-c9aee535914a"
+              }
+            }
+          },
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "7f5e0258-b0d7-594d-b457-06f60d920553"
+              }
+            }
+          },
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "e695934f-c6d4-5515-b481-ffb43c5e54fc"
+              }
+            }
+          },
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "de06675a-22ea-58f0-8413-18c53d9c17f9"
+              }
+            }
+          },
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "1c6f50c3-356c-5146-a59c-e8fc7a45aaae"
+              }
+            }
+          },
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "7337cce0-8c11-5e1e-8fac-6baaf617fc94"
+              }
+            }
+          },
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "51362daf-a6a5-5e9a-9c4a-e416e6fbbb76"
+              }
+            }
+          },
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "98ff084b-a146-53e8-9d87-3d8dac0c0173"
+              }
+            }
+          },
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "1502642b-32a2-5992-97b7-6fa67d6a2e7e"
+              }
+            }
+          },
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "28f7791a-5f48-5065-b727-81d4acd6d2f1"
+              }
+            }
+          },
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "2a614cd2-f2e3-5062-8a89-c9006926aaa7"
+              }
+            }
+          },
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "5c7987ee-4b40-5fcc-acce-5e1dca5b1f32"
+              }
+            }
+          },
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "14d66640-7eba-52be-8b44-4ec661a48fe4"
+              }
+            }
+          },
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "34db5201-0f75-508f-804e-106ad360604d"
+              }
+            }
+          },
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "0d83e72b-d210-5d4d-a253-f904e4e9d747"
+              }
+            }
+          },
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "cb7c3259-26da-563c-aad8-d5c90773abdb"
+              }
+            }
+          },
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "05207b79-1c85-57fe-9e12-22116b1994db"
+              }
+            }
+          },
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "c1a7c506-6610-528a-8ac9-95478cb52655"
+              }
+            }
+          },
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "984dc30b-c732-5023-924f-932f78da2132"
+              }
+            }
+          },
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "e2578acb-9802-5dad-be48-cabefb57348e"
+              }
+            }
+          },
+          {
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "c5aa3720-ca14-51e4-810b-c47fd9c335c3"
+              }
+            }
+          }
+        ]
+      },
+      "KITTYCAD_model_based_definition": {
+        "overlays": [
+          {
+            "part": 0,
+            "solid": 2,
+            "datums": {
+              "A": {
+                "placement": {
+                  "anchor": [
+                    0.0175,
+                    0.012850000724196436
+                  ],
+                  "attachment": "north"
+                },
+                "pointer": {
+                  "aspect": "face",
+                  "index": 5,
+                  "endpoint": [
+                    0.0175,
+                    0.025
+                  ],
+                  "extensionLine": [
+                    [
+                      0.04,
+                      0.025
+                    ],
+                    [
+                      0.025,
+                      0.025
+                    ],
+                    [
+                      0.0175,
+                      0.025
+                    ]
+                  ]
+                },
+                "mesh": 0
+              }
+            },
+            "extras": {
+              "KITTYCAD": {
+                "lineHeight": 0.004049999758601188,
+                "precision": 3
+              }
+            }
+          },
+          {
+            "part": 0,
+            "solid": 2,
+            "datums": {
+              "B": {
+                "placement": {
+                  "anchor": [
+                    0.0575,
+                    -0.027149999275803565
+                  ],
+                  "attachment": "north"
+                },
+                "pointer": {
+                  "aspect": "face",
+                  "index": 4,
+                  "endpoint": [
+                    0.0575,
+                    -0.015
+                  ],
+                  "extensionLine": [
+                    [
+                      0.04,
+                      0
+                    ],
+                    [
+                      0.05,
+                      -0.015
+                    ],
+                    [
+                      0.0575,
+                      -0.015
+                    ]
+                  ]
+                },
+                "mesh": 1
+              }
+            },
+            "extras": {
+              "KITTYCAD": {
+                "lineHeight": 0.004049999758601188,
+                "precision": 3
+              }
+            }
+          },
+          {
+            "part": 0,
+            "solid": 2,
+            "datums": {
+              "C": {
+                "placement": {
+                  "anchor": [
+                    0,
+                    -0.009649999275803565
+                  ],
+                  "attachment": "north"
+                },
+                "pointer": {
+                  "aspect": "face",
+                  "index": 3,
+                  "endpoint": [
+                    0,
+                    0.0025
+                  ],
+                  "extensionLine": [
+                    [
+                      0,
+                      0.025
+                    ],
+                    [
+                      0,
+                      0.01
+                    ],
+                    [
+                      0,
+                      0.0025
+                    ]
+                  ]
+                },
+                "mesh": 2
+              }
+            },
+            "extras": {
+              "KITTYCAD": {
+                "lineHeight": 0.004049999758601188,
+                "precision": 3
+              }
+            }
+          },
+          {
+            "part": 0,
+            "solid": 1,
+            "datums": {
+              "D": {
+                "placement": {
+                  "anchor": [
+                    0.1425,
+                    0.01285000072419644
+                  ],
+                  "attachment": "north"
+                },
+                "pointer": {
+                  "aspect": "face",
+                  "index": 0,
+                  "endpoint": [
+                    0.1425,
+                    0.025000000000000005
+                  ],
+                  "extensionLine": [
+                    [
+                      0.115,
+                      0.025000000000000005
+                    ],
+                    [
+                      0.135,
+                      0.025000000000000005
+                    ],
+                    [
+                      0.1425,
+                      0.025000000000000005
+                    ]
+                  ]
+                },
+                "mesh": 3
+              }
+            },
+            "extras": {
+              "KITTYCAD": {
+                "lineHeight": 0.004049999758601188,
+                "precision": 3
+              }
+            }
+          },
+          {
+            "part": 0,
+            "solid": 2,
+            "frames": [
+              {
+                "tolerances": [
+                  {
+                    "characteristic": "flatness",
+                    "value": {
+                      "nominal": {
+                        "value": 2e-05
+                      }
+                    }
+                  }
+                ],
+                "placement": {
+                  "anchor": [
+                    0.0025,
+                    0.025
+                  ],
+                  "attachment": "west"
+                },
+                "pointer": {
+                  "aspect": "face",
+                  "index": 6,
+                  "endpoint": [
+                    0.04,
+                    0.025
+                  ],
+                  "extensionLine": null
+                },
+                "mesh": 4
+              }
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "lineHeight": 0.004049999758601188,
+                "precision": 6
+              }
+            }
+          },
+          {
+            "part": 0,
+            "solid": 2,
+            "frames": [
+              {
+                "tolerances": [
+                  {
+                    "characteristic": "straightness",
+                    "value": {
+                      "nominal": {
+                        "value": 5e-05
+                      }
+                    }
+                  }
+                ],
+                "placement": {
+                  "anchor": [
+                    0.0575,
+                    0
+                  ],
+                  "attachment": "west"
+                },
+                "pointer": {
+                  "aspect": "edge",
+                  "index": 14,
+                  "endpoint": [
+                    0.04,
+                    0
+                  ],
+                  "extensionLine": null
+                },
+                "mesh": 5
+              }
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "lineHeight": 0.004049999758601188,
+                "precision": 6
+              }
+            }
+          },
+          {
+            "part": 0,
+            "solid": 0,
+            "frames": [
+              {
+                "tolerances": [
+                  {
+                    "characteristic": "circularity",
+                    "value": {
+                      "nominal": {
+                        "value": 1e-05
+                      }
+                    }
+                  }
+                ],
+                "placement": {
+                  "anchor": [
+                    0.1445,
+                    0.025
+                  ],
+                  "attachment": "west"
+                },
+                "pointer": {
+                  "aspect": "edge",
+                  "index": 2,
+                  "endpoint": [
+                    0.122,
+                    0.025
+                  ],
+                  "extensionLine": null
+                },
+                "mesh": 6
+              }
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "lineHeight": 0.004049999758601188,
+                "precision": 7
+              }
+            }
+          },
+          {
+            "part": 0,
+            "solid": 0,
+            "frames": [
+              {
+                "tolerances": [
+                  {
+                    "characteristic": "cylindricity",
+                    "value": {
+                      "nominal": {
+                        "value": 2e-05
+                      }
+                    }
+                  }
+                ],
+                "placement": {
+                  "anchor": [
+                    0.122,
+                    0.0525
+                  ],
+                  "attachment": "west"
+                },
+                "pointer": {
+                  "aspect": "face",
+                  "index": 0,
+                  "endpoint": [
+                    0.122,
+                    0.025
+                  ],
+                  "extensionLine": null
+                },
+                "mesh": 7
+              }
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "lineHeight": 0.004049999758601188,
+                "precision": 6
+              }
+            }
+          },
+          {
+            "part": 0,
+            "solid": 2,
+            "frames": [
+              {
+                "tolerances": [
+                  {
+                    "characteristic": "parallelism",
+                    "value": {
+                      "nominal": {
+                        "value": 5e-05
+                      }
+                    },
+                    "features": [
+                      {
+                        "references": [
+                          {
+                            "id": "B"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "placement": {
+                  "anchor": [
+                    0.005,
+                    0.07
+                  ],
+                  "attachment": "west"
+                },
+                "pointer": {
+                  "aspect": "face",
+                  "index": 2,
+                  "endpoint": [
+                    0.0325,
+                    0.05
+                  ],
+                  "extensionLine": null
+                },
+                "mesh": 8
+              }
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "lineHeight": 0.004049999758601188,
+                "precision": 6
+              }
+            }
+          },
+          {
+            "part": 0,
+            "solid": 2,
+            "frames": [
+              {
+                "tolerances": [
+                  {
+                    "characteristic": "perpendicularity",
+                    "value": {
+                      "nominal": {
+                        "value": 5e-05
+                      }
+                    },
+                    "features": [
+                      {
+                        "references": [
+                          {
+                            "id": "A"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "placement": {
+                  "anchor": [
+                    0.1025,
+                    0.0175
+                  ],
+                  "attachment": "west"
+                },
+                "pointer": {
+                  "aspect": "face",
+                  "index": 0,
+                  "endpoint": [
+                    0.08,
+                    0.0175
+                  ],
+                  "extensionLine": null
+                },
+                "mesh": 9
+              }
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "lineHeight": 0.004049999758601188,
+                "precision": 6
+              }
+            }
+          },
+          {
+            "part": 0,
+            "solid": 2,
+            "frames": [
+              {
+                "tolerances": [
+                  {
+                    "characteristic": "angularity",
+                    "value": {
+                      "nominal": {
+                        "value": 0.0001
+                      }
+                    },
+                    "features": [
+                      {
+                        "references": [
+                          {
+                            "id": "A"
+                          }
+                        ]
+                      },
+                      {
+                        "references": [
+                          {
+                            "id": "B"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "placement": {
+                  "anchor": [
+                    0.1,
+                    0.0625
+                  ],
+                  "attachment": "west"
+                },
+                "pointer": {
+                  "aspect": "face",
+                  "index": 1,
+                  "endpoint": [
+                    0.0725,
+                    0.0425
+                  ],
+                  "extensionLine": null
+                },
+                "mesh": 10
+              }
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "lineHeight": 0.004049999758601188,
+                "precision": 6
+              }
+            }
+          },
+          {
+            "part": 0,
+            "solid": 1,
+            "frames": [
+              {
+                "tolerances": [
+                  {
+                    "characteristic": "position",
+                    "value": {
+                      "nominal": {
+                        "value": 0.0001
+                      }
+                    },
+                    "features": [
+                      {
+                        "references": [
+                          {
+                            "id": "A"
+                          }
+                        ]
+                      },
+                      {
+                        "references": [
+                          {
+                            "id": "B"
+                          }
+                        ]
+                      },
+                      {
+                        "references": [
+                          {
+                            "id": "C"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "placement": {
+                  "anchor": [
+                    0.1475,
+                    0.05
+                  ],
+                  "attachment": "west"
+                },
+                "pointer": {
+                  "aspect": "face",
+                  "index": 0,
+                  "endpoint": [
+                    0.115,
+                    0.025000000000000005
+                  ],
+                  "extensionLine": null
+                },
+                "mesh": 11
+              }
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "lineHeight": 0.004049999758601188,
+                "precision": 6
+              }
+            }
+          },
+          {
+            "part": 0,
+            "solid": 0,
+            "frames": [
+              {
+                "tolerances": [
+                  {
+                    "measurement": "diameter",
+                    "characteristic": "concentricity",
+                    "value": {
+                      "nominal": {
+                        "value": 5e-05
+                      }
+                    },
+                    "features": [
+                      {
+                        "references": [
+                          {
+                            "id": "D"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "placement": {
+                  "anchor": [
+                    0.1545,
+                    0.025
+                  ],
+                  "attachment": "west"
+                },
+                "pointer": {
+                  "aspect": "face",
+                  "index": 0,
+                  "endpoint": [
+                    0.122,
+                    0.025
+                  ],
+                  "extensionLine": null
+                },
+                "mesh": 12
+              }
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "lineHeight": 0.004049999758601188,
+                "precision": 6
+              }
+            }
+          },
+          {
+            "part": 0,
+            "solid": 2,
+            "frames": [
+              {
+                "tolerances": [
+                  {
+                    "characteristic": "symmetry",
+                    "value": {
+                      "nominal": {
+                        "value": 0.0001
+                      }
+                    },
+                    "features": [
+                      {
+                        "references": [
+                          {
+                            "id": "C"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "placement": {
+                  "anchor": [
+                    0.1025,
+                    -0.0025
+                  ],
+                  "attachment": "west"
+                },
+                "pointer": {
+                  "aspect": "face",
+                  "index": 0,
+                  "endpoint": [
+                    0.08,
+                    0.0175
+                  ],
+                  "extensionLine": null
+                },
+                "mesh": 13
+              }
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "lineHeight": 0.004049999758601188,
+                "precision": 6
+              }
+            }
+          },
+          {
+            "part": 0,
+            "solid": 0,
+            "frames": [
+              {
+                "tolerances": [
+                  {
+                    "characteristic": "runout",
+                    "value": {
+                      "nominal": {
+                        "value": 2.9999999999999997e-05
+                      }
+                    },
+                    "features": [
+                      {
+                        "references": [
+                          {
+                            "id": "D"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "placement": {
+                  "anchor": [
+                    0.1475,
+                    0.025
+                  ],
+                  "attachment": "west"
+                },
+                "pointer": {
+                  "aspect": "face",
+                  "index": 2,
+                  "endpoint": [
+                    0.13,
+                    0.025
+                  ],
+                  "extensionLine": null
+                },
+                "mesh": 14
+              }
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "lineHeight": 0.004049999758601188,
+                "precision": 6
+              }
+            }
+          },
+          {
+            "part": 0,
+            "solid": 2,
+            "frames": [
+              {
+                "tolerances": [
+                  {
+                    "characteristic": "lineProfile",
+                    "value": {
+                      "nominal": {
+                        "value": 0.0002
+                      }
+                    },
+                    "features": [
+                      {
+                        "references": [
+                          {
+                            "id": "A"
+                          }
+                        ]
+                      },
+                      {
+                        "references": [
+                          {
+                            "id": "B"
+                          }
+                        ]
+                      },
+                      {
+                        "references": [
+                          {
+                            "id": "C"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "placement": {
+                  "anchor": [
+                    -0.0325,
+                    0.015
+                  ],
+                  "attachment": "west"
+                },
+                "pointer": {
+                  "aspect": "edge",
+                  "index": 12,
+                  "endpoint": [
+                    0,
+                    0.025
+                  ],
+                  "extensionLine": null
+                },
+                "mesh": 15
+              }
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "lineHeight": 0.004049999758601188,
+                "precision": 6
+              }
+            }
+          },
+          {
+            "part": 0,
+            "solid": 2,
+            "frames": [
+              {
+                "tolerances": [
+                  {
+                    "characteristic": "lineProfile",
+                    "value": {
+                      "nominal": {
+                        "value": 0.0001
+                      }
+                    },
+                    "features": [
+                      {
+                        "references": [
+                          {
+                            "id": "A"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "placement": {
+                  "anchor": [
+                    0.105,
+                    0.0475
+                  ],
+                  "attachment": "west"
+                },
+                "pointer": {
+                  "aspect": "edge",
+                  "index": 6,
+                  "endpoint": [
+                    0.0725,
+                    0.0425
+                  ],
+                  "extensionLine": null
+                },
+                "mesh": 16
+              }
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "lineHeight": 0.004049999758601188,
+                "precision": 6
+              }
+            }
+          },
+          {
+            "part": 0,
+            "solid": 1,
+            "frames": [
+              {
+                "tolerances": [
+                  {
+                    "characteristic": "surfaceProfile",
+                    "value": {
+                      "nominal": {
+                        "value": 5e-05
+                      }
+                    }
+                  }
+                ],
+                "placement": {
+                  "anchor": [
+                    0.0975,
+                    0.025
+                  ],
+                  "attachment": "west"
+                },
+                "pointer": {
+                  "aspect": "face",
+                  "index": 2,
+                  "endpoint": [
+                    0.13,
+                    0.025
+                  ],
+                  "extensionLine": null
+                },
+                "mesh": 17
+              }
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "lineHeight": 0.004049999758601188,
+                "precision": 6
+              }
+            }
+          },
+          {
+            "part": 0,
+            "solid": 2,
+            "dimensions": [
+              {
+                "value": {
+                  "symmetric": {
+                    "baseline": 0.08,
+                    "maxDeviation": 0.0001
+                  }
+                },
+                "placement": {
+                  "anchor": [
+                    0.04,
+                    0.032
+                  ],
+                  "attachment": "center"
+                },
+                "from": {
+                  "aspect": "edge",
+                  "index": 14,
+                  "endpoint": [
+                    0,
+                    0.032
+                  ],
+                  "extensionLine": [
+                    [
+                      0,
+                      0.02
+                    ],
+                    [
+                      0,
+                      0.035
+                    ]
+                  ]
+                },
+                "to": {
+                  "aspect": "edge",
+                  "index": 14,
+                  "endpoint": [
+                    0.08,
+                    0.032
+                  ],
+                  "extensionLine": [
+                    [
+                      0.08,
+                      0.02
+                    ],
+                    [
+                      0.08,
+                      0.035
+                    ]
+                  ]
+                },
+                "mesh": 18
+              }
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "lineHeight": 0.004049999758601188,
+                "precision": 6
+              }
+            }
+          },
+          {
+            "part": 0,
+            "solid": 2,
+            "dimensions": [
+              {
+                "value": {
+                  "nominal": {
+                    "value": 0.08035079339994099
+                  }
+                },
+                "placement": {
+                  "anchor": [
+                    0.03813318582613883,
+                    0.001337315478814237
+                  ],
+                  "attachment": "center"
+                },
+                "from": {
+                  "aspect": "face",
+                  "index": 3,
+                  "endpoint": [
+                    -0.0018668141738611655,
+                    0.005087315478814237
+                  ],
+                  "extensionLine": [
+                    [
+                      0,
+                      0.025
+                    ],
+                    [
+                      -0.0023335177173264567,
+                      0.00010914434851779647
+                    ]
+                  ]
+                },
+                "to": {
+                  "aspect": "face",
+                  "index": 0,
+                  "endpoint": [
+                    0.07813318582613883,
+                    -0.002412684521185763
+                  ],
+                  "extensionLine": [
+                    [
+                      0.08,
+                      0.0175
+                    ],
+                    [
+                      0.07766648228267355,
+                      -0.007390855651482203
+                    ]
+                  ]
+                },
+                "mesh": 19
+              }
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "lineHeight": 0.004049999758601188,
+                "precision": 4
+              }
+            }
+          },
+          {
+            "part": 0,
+            "solid": 0,
+            "textBlocks": [
+              {
+                "content": "ALL DIMENSIONS IN MM",
+                "placement": {
+                  "anchor": [
+                    0,
+                    -0.045
+                  ],
+                  "attachment": "center"
+                },
+                "mesh": 20
+              }
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "lineHeight": 0.006074999839067459,
+                "precision": 5
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "operations": {
+    "0": [
+      {
+        "type": "StdLibCall",
+        "name": "gdt::datum",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "face": {
+            "value": {
+              "type": "TagIdentifier",
+              "value": "blockBottom",
+              "artifact_id": "a695e156-0235-5560-9c52-2e346cac70fa"
+            }
+          },
+          "name": {
+            "value": {
+              "type": "String",
+              "value": "A"
+            }
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "3aeeb2db-cc07-5a1e-840d-baeb34ceb75a"
+            }
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": -15,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": -10,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::datum",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "face": {
+            "value": {
+              "type": "TagIdentifier",
+              "value": "front",
+              "artifact_id": "e2578acb-9802-5dad-be48-cabefb57348e"
+            }
+          },
+          "name": {
+            "value": {
+              "type": "String",
+              "value": "B"
+            }
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "400a2ed4-52ae-5786-967d-7fdba1bd0850"
+            }
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": 10,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": -15,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::datum",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "face": {
+            "value": {
+              "type": "TagIdentifier",
+              "value": "left",
+              "artifact_id": "05207b79-1c85-57fe-9e12-22116b1994db"
+            }
+          },
+          "name": {
+            "value": {
+              "type": "String",
+              "value": "C"
+            }
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "7c4571e0-7b14-576f-a82e-22280b05874d"
+            }
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": -15,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": 10,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::datum",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "face": {
+            "value": {
+              "type": "TagIdentifier",
+              "value": "perimeter",
+              "artifact_id": "de06675a-22ea-58f0-8413-18c53d9c17f9"
+            }
+          },
+          "name": {
+            "value": {
+              "type": "String",
+              "value": "D"
+            }
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "3aeeb2db-cc07-5a1e-840d-baeb34ceb75a"
+            }
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": 20,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": -10,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          },
+          "leaderScale": {
+            "value": {
+              "type": "Number",
+              "value": 2,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Count"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::flatness",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "faces": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "TagIdentifier",
+                  "value": "blockTop",
+                  "artifact_id": "6853601d-751c-5cd1-9add-14e252e1242f"
+                }
+              ]
+            }
+          },
+          "tolerance": {
+            "value": {
+              "type": "Number",
+              "value": 0.02,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "3aeeb2db-cc07-5a1e-840d-baeb34ceb75a"
+            }
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": -30,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": 25,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::straightness",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "edges": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Object",
+                  "value": {
+                    "sideFaces": {
+                      "type": "Array",
+                      "value": [
+                        {
+                          "type": "TagIdentifier",
+                          "value": "front",
+                          "artifact_id": "e2578acb-9802-5dad-be48-cabefb57348e"
+                        },
+                        {
+                          "type": "TagIdentifier",
+                          "value": "blockTop",
+                          "artifact_id": "6853601d-751c-5cd1-9add-14e252e1242f"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "tolerance": {
+            "value": {
+              "type": "Number",
+              "value": 0.05,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "3aeeb2db-cc07-5a1e-840d-baeb34ceb75a"
+            }
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": 10,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": 20,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::circularity",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "edges": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Object",
+                  "value": {
+                    "sideFaces": {
+                      "type": "Array",
+                      "value": [
+                        {
+                          "type": "TagIdentifier",
+                          "value": "perimeter",
+                          "artifact_id": "2258db0c-4e41-5818-9856-c9aee535914a"
+                        },
+                        {
+                          "type": "TagIdentifier",
+                          "value": "pinTop",
+                          "artifact_id": "93018d76-8dfe-5fba-887e-4c279cca5ece"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "tolerance": {
+            "value": {
+              "type": "Number",
+              "value": 0.01,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          },
+          "precision": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Count"
+                }
+              }
+            }
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "3aeeb2db-cc07-5a1e-840d-baeb34ceb75a"
+            }
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": 15,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": 15,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::cylindricity",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "faces": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "TagIdentifier",
+                  "value": "perimeter",
+                  "artifact_id": "2258db0c-4e41-5818-9856-c9aee535914a"
+                }
+              ]
+            }
+          },
+          "tolerance": {
+            "value": {
+              "type": "Number",
+              "value": 0.02,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "7c4571e0-7b14-576f-a82e-22280b05874d"
+            }
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": 20,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": 10,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::parallelism",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "faces": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "TagIdentifier",
+                  "value": "back",
+                  "artifact_id": "34db5201-0f75-508f-804e-106ad360604d"
+                }
+              ]
+            }
+          },
+          "tolerance": {
+            "value": {
+              "type": "Number",
+              "value": 0.05,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          },
+          "datums": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "String",
+                  "value": "B"
+                }
+              ]
+            }
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "400a2ed4-52ae-5786-967d-7fdba1bd0850"
+            }
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": -20,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": 20,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::perpendicularity",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "faces": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "TagIdentifier",
+                  "value": "right",
+                  "artifact_id": "51362daf-a6a5-5e9a-9c4a-e416e6fbbb76"
+                }
+              ]
+            }
+          },
+          "tolerance": {
+            "value": {
+              "type": "Number",
+              "value": 0.05,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          },
+          "datums": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "String",
+                  "value": "A"
+                }
+              ]
+            }
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "3aeeb2db-cc07-5a1e-840d-baeb34ceb75a"
+            }
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": 15,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": -15,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::angularity",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "faces": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "TagIdentifier",
+                  "value": "angled",
+                  "artifact_id": "2a614cd2-f2e3-5062-8a89-c9006926aaa7"
+                }
+              ]
+            }
+          },
+          "tolerance": {
+            "value": {
+              "type": "Number",
+              "value": 0.1,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          },
+          "datums": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "String",
+                  "value": "A"
+                },
+                {
+                  "type": "String",
+                  "value": "B"
+                }
+              ]
+            }
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "400a2ed4-52ae-5786-967d-7fdba1bd0850"
+            }
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": 20,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": 20,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::position",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "faces": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "TagIdentifier",
+                  "value": "perimeter",
+                  "artifact_id": "de06675a-22ea-58f0-8413-18c53d9c17f9"
+                }
+              ]
+            }
+          },
+          "tolerance": {
+            "value": {
+              "type": "Number",
+              "value": 0.1,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          },
+          "datums": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "String",
+                  "value": "A"
+                },
+                {
+                  "type": "String",
+                  "value": "B"
+                },
+                {
+                  "type": "String",
+                  "value": "C"
+                }
+              ]
+            }
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "400a2ed4-52ae-5786-967d-7fdba1bd0850"
+            }
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": 25,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": 25,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::concentricity",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "faces": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "TagIdentifier",
+                  "value": "perimeter",
+                  "artifact_id": "2258db0c-4e41-5818-9856-c9aee535914a"
+                }
+              ]
+            }
+          },
+          "tolerance": {
+            "value": {
+              "type": "Number",
+              "value": 0.05,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          },
+          "datums": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "String",
+                  "value": "D"
+                }
+              ]
+            }
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "3aeeb2db-cc07-5a1e-840d-baeb34ceb75a"
+            }
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": 25,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": 30,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::symmetry",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "faces": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "TagIdentifier",
+                  "value": "right",
+                  "artifact_id": "51362daf-a6a5-5e9a-9c4a-e416e6fbbb76"
+                }
+              ]
+            }
+          },
+          "tolerance": {
+            "value": {
+              "type": "Number",
+              "value": 0.1,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          },
+          "datums": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "String",
+                  "value": "C"
+                }
+              ]
+            }
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "400a2ed4-52ae-5786-967d-7fdba1bd0850"
+            }
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": 15,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": -20,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::runout",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "faces": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "TagIdentifier",
+                  "value": "pinTop",
+                  "artifact_id": "93018d76-8dfe-5fba-887e-4c279cca5ece"
+                }
+              ]
+            }
+          },
+          "tolerance": {
+            "value": {
+              "type": "Number",
+              "value": 0.03,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          },
+          "datums": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "String",
+                  "value": "D"
+                }
+              ]
+            }
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "3aeeb2db-cc07-5a1e-840d-baeb34ceb75a"
+            }
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": 10,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": 15,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::profile",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "edges": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Object",
+                  "value": {
+                    "sideFaces": {
+                      "type": "Array",
+                      "value": [
+                        {
+                          "type": "TagIdentifier",
+                          "value": "left",
+                          "artifact_id": "05207b79-1c85-57fe-9e12-22116b1994db"
+                        },
+                        {
+                          "type": "TagIdentifier",
+                          "value": "blockTop",
+                          "artifact_id": "6853601d-751c-5cd1-9add-14e252e1242f"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "tolerance": {
+            "value": {
+              "type": "Number",
+              "value": 0.2,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          },
+          "datums": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "String",
+                  "value": "A"
+                },
+                {
+                  "type": "String",
+                  "value": "B"
+                },
+                {
+                  "type": "String",
+                  "value": "C"
+                }
+              ]
+            }
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "400a2ed4-52ae-5786-967d-7fdba1bd0850"
+            }
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": -25,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": -10,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::profileLine",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "edges": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Object",
+                  "value": {
+                    "sideFaces": {
+                      "type": "Array",
+                      "value": [
+                        {
+                          "type": "TagIdentifier",
+                          "value": "angled",
+                          "artifact_id": "2a614cd2-f2e3-5062-8a89-c9006926aaa7"
+                        },
+                        {
+                          "type": "TagIdentifier",
+                          "value": "blockTop",
+                          "artifact_id": "6853601d-751c-5cd1-9add-14e252e1242f"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "tolerance": {
+            "value": {
+              "type": "Number",
+              "value": 0.1,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          },
+          "datums": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "String",
+                  "value": "A"
+                }
+              ]
+            }
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "400a2ed4-52ae-5786-967d-7fdba1bd0850"
+            }
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": 25,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": 5,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::profileSurface",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "faces": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "TagIdentifier",
+                  "value": "hubTop",
+                  "artifact_id": "8079d1db-0c1a-5aab-864c-4ec7cf2863f9"
+                }
+              ]
+            }
+          },
+          "tolerance": {
+            "value": {
+              "type": "Number",
+              "value": 0.05,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "3aeeb2db-cc07-5a1e-840d-baeb34ceb75a"
+            }
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": -25,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": 20,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::distance",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "edges": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Object",
+                  "value": {
+                    "sideFaces": {
+                      "type": "Array",
+                      "value": [
+                        {
+                          "type": "TagIdentifier",
+                          "value": "front",
+                          "artifact_id": "e2578acb-9802-5dad-be48-cabefb57348e"
+                        },
+                        {
+                          "type": "TagIdentifier",
+                          "value": "blockTop",
+                          "artifact_id": "6853601d-751c-5cd1-9add-14e252e1242f"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "tolerance": {
+            "value": {
+              "type": "Number",
+              "value": 0.1,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "3aeeb2db-cc07-5a1e-840d-baeb34ceb75a"
+            }
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": 0,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": 15,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::distance",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "from": {
+            "value": {
+              "type": "TagIdentifier",
+              "value": "left",
+              "artifact_id": "05207b79-1c85-57fe-9e12-22116b1994db"
+            }
+          },
+          "to": {
+            "value": {
+              "type": "TagIdentifier",
+              "value": "right",
+              "artifact_id": "51362daf-a6a5-5e9a-9c4a-e416e6fbbb76"
+            }
+          },
+          "precision": {
+            "value": {
+              "type": "Number",
+              "value": 1,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Count"
+                }
+              }
+            }
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "400a2ed4-52ae-5786-967d-7fdba1bd0850"
+            }
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": 0,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": -25,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::annotation",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "faces": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "TagIdentifier",
+                  "value": "back",
+                  "artifact_id": "34db5201-0f75-508f-804e-106ad360604d"
+                }
+              ]
+            }
+          },
+          "annotation": {
+            "value": {
+              "type": "String",
+              "value": "BREAK ALL SHARP EDGES"
+            }
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "400a2ed4-52ae-5786-967d-7fdba1bd0850"
+            }
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": -30,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": 15,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::annotation",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "edges": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Object",
+                  "value": {
+                    "sideFaces": {
+                      "type": "Array",
+                      "value": [
+                        {
+                          "type": "TagIdentifier",
+                          "value": "perimeter",
+                          "artifact_id": "2258db0c-4e41-5818-9856-c9aee535914a"
+                        },
+                        {
+                          "type": "TagIdentifier",
+                          "value": "pinTop",
+                          "artifact_id": "93018d76-8dfe-5fba-887e-4c279cca5ece"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "annotation": {
+            "value": {
+              "type": "String",
+              "value": "0.5 X 45 DEG CHAMFER"
+            }
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "3aeeb2db-cc07-5a1e-840d-baeb34ceb75a"
+            }
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": -20,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": 10,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::note",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "note": {
+            "value": {
+              "type": "String",
+              "value": "ALL DIMENSIONS IN MM"
+            }
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "400a2ed4-52ae-5786-967d-7fdba1bd0850"
+            }
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": 0,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": -45,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 6,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::note",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "note": {
+            "value": {
+              "type": "String",
+              "value": "THIS NOTE IS HIDDEN"
+            }
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "400a2ed4-52ae-5786-967d-7fdba1bd0850"
+            }
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": 0,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": -60,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "StdLibCall",
+        "name": "hide",
+        "unlabeledArg": {
+          "value": {
+            "type": "GdtAnnotation",
+            "artifact_id": "3312f826-b323-5332-871a-6a8a59a3ae93"
+          }
+        },
+        "labeledArgs": {}
+      }
+    ],
+    "1": [],
+    "2": [],
+    "3": [],
+    "6": [],
+    "7": [],
+    "8": [],
+    "9": [],
+    "10": [],
+    "17": [],
+    "19": []
+  },
+  "graph": {
+    "f7696437-0c54-515c-9a57-315967ca9a9d": {
+      "type": "plane"
+    },
+    "fc1035ae-3877-5cf6-9e94-7e1f3b755966": {
+      "type": "path"
+    },
+    "8868de97-0e2a-52f7-8e1a-8f0671a194e3": {
+      "type": "segment",
+      "pathId": "fc1035ae-3877-5cf6-9e94-7e1f3b755966",
+      "commonSurfaceIds": []
+    },
+    "91226189-7e64-5690-9203-67ee33a6eb03": {
+      "type": "segment",
+      "pathId": "fc1035ae-3877-5cf6-9e94-7e1f3b755966",
+      "commonSurfaceIds": []
+    },
+    "bbcd405a-3da3-5b6f-a7b5-95071e3f2d53": {
+      "type": "segment",
+      "pathId": "fc1035ae-3877-5cf6-9e94-7e1f3b755966",
+      "commonSurfaceIds": []
+    },
+    "efd1e3b2-5268-50fd-858e-26540f8146e5": {
+      "type": "segment",
+      "pathId": "fc1035ae-3877-5cf6-9e94-7e1f3b755966",
+      "commonSurfaceIds": []
+    },
+    "8a662fcd-9569-5482-8c42-aafff7b3f8d4": {
+      "type": "segment",
+      "pathId": "fc1035ae-3877-5cf6-9e94-7e1f3b755966",
+      "commonSurfaceIds": []
+    },
+    "eb15cf8e-a943-5fe0-8d78-046893de64b7": {
+      "type": "path",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c"
+    },
+    "e2578acb-9802-5dad-be48-cabefb57348e": {
+      "type": "segment",
+      "pathId": "eb15cf8e-a943-5fe0-8d78-046893de64b7",
+      "surfaceId": "82f869c0-49f7-5b69-9ef6-fb13a46cd95d",
+      "commonSurfaceIds": [
+        "82f869c0-49f7-5b69-9ef6-fb13a46cd95d",
+        "a695e156-0235-5560-9c52-2e346cac70fa"
+      ]
+    },
+    "51362daf-a6a5-5e9a-9c4a-e416e6fbbb76": {
+      "type": "segment",
+      "pathId": "eb15cf8e-a943-5fe0-8d78-046893de64b7",
+      "surfaceId": "6096fa2d-1c62-5468-a8ae-2c14eb1c06f5",
+      "commonSurfaceIds": [
+        "6096fa2d-1c62-5468-a8ae-2c14eb1c06f5",
+        "a695e156-0235-5560-9c52-2e346cac70fa"
+      ]
+    },
+    "2a614cd2-f2e3-5062-8a89-c9006926aaa7": {
+      "type": "segment",
+      "pathId": "eb15cf8e-a943-5fe0-8d78-046893de64b7",
+      "surfaceId": "89c75abd-12b2-5fd2-97aa-d3c082f6f9af",
+      "commonSurfaceIds": [
+        "89c75abd-12b2-5fd2-97aa-d3c082f6f9af",
+        "a695e156-0235-5560-9c52-2e346cac70fa"
+      ]
+    },
+    "34db5201-0f75-508f-804e-106ad360604d": {
+      "type": "segment",
+      "pathId": "eb15cf8e-a943-5fe0-8d78-046893de64b7",
+      "surfaceId": "49c20882-0e0a-5dcf-aad6-8d699fb78a5f",
+      "commonSurfaceIds": [
+        "49c20882-0e0a-5dcf-aad6-8d699fb78a5f",
+        "a695e156-0235-5560-9c52-2e346cac70fa"
+      ]
+    },
+    "05207b79-1c85-57fe-9e12-22116b1994db": {
+      "type": "segment",
+      "pathId": "eb15cf8e-a943-5fe0-8d78-046893de64b7",
+      "surfaceId": "55081615-983b-5ca6-9b14-6461738b085f",
+      "commonSurfaceIds": [
+        "55081615-983b-5ca6-9b14-6461738b085f",
+        "a695e156-0235-5560-9c52-2e346cac70fa"
+      ]
+    },
+    "1173902c-36a4-51e4-ba62-e51739ec2a5c": {
+      "type": "sweep",
+      "pathId": "eb15cf8e-a943-5fe0-8d78-046893de64b7"
+    },
+    "6096fa2d-1c62-5468-a8ae-2c14eb1c06f5": {
+      "type": "wall",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c"
+    },
+    "89c75abd-12b2-5fd2-97aa-d3c082f6f9af": {
+      "type": "wall",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c"
+    },
+    "49c20882-0e0a-5dcf-aad6-8d699fb78a5f": {
+      "type": "wall",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c"
+    },
+    "55081615-983b-5ca6-9b14-6461738b085f": {
+      "type": "wall",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c"
+    },
+    "82f869c0-49f7-5b69-9ef6-fb13a46cd95d": {
+      "type": "wall",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c"
+    },
+    "a695e156-0235-5560-9c52-2e346cac70fa": {
+      "type": "cap",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c"
+    },
+    "6853601d-751c-5cd1-9add-14e252e1242f": {
+      "type": "cap",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c"
+    },
+    "1502642b-32a2-5992-97b7-6fa67d6a2e7e": {
+      "type": "sweepEdge",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c",
+      "commonSurfaceIds": [
+        "6096fa2d-1c62-5468-a8ae-2c14eb1c06f5",
+        "6853601d-751c-5cd1-9add-14e252e1242f"
+      ]
+    },
+    "28f7791a-5f48-5065-b727-81d4acd6d2f1": {
+      "type": "sweepEdge",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c",
+      "commonSurfaceIds": [
+        "6096fa2d-1c62-5468-a8ae-2c14eb1c06f5",
+        "82f869c0-49f7-5b69-9ef6-fb13a46cd95d"
+      ]
+    },
+    "14d66640-7eba-52be-8b44-4ec661a48fe4": {
+      "type": "sweepEdge",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c",
+      "commonSurfaceIds": [
+        "89c75abd-12b2-5fd2-97aa-d3c082f6f9af",
+        "6853601d-751c-5cd1-9add-14e252e1242f"
+      ]
+    },
+    "98ff084b-a146-53e8-9d87-3d8dac0c0173": {
+      "type": "sweepEdge",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c",
+      "commonSurfaceIds": [
+        "6096fa2d-1c62-5468-a8ae-2c14eb1c06f5",
+        "89c75abd-12b2-5fd2-97aa-d3c082f6f9af"
+      ]
+    },
+    "cb7c3259-26da-563c-aad8-d5c90773abdb": {
+      "type": "sweepEdge",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c",
+      "commonSurfaceIds": [
+        "49c20882-0e0a-5dcf-aad6-8d699fb78a5f",
+        "6853601d-751c-5cd1-9add-14e252e1242f"
+      ]
+    },
+    "5c7987ee-4b40-5fcc-acce-5e1dca5b1f32": {
+      "type": "sweepEdge",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c",
+      "commonSurfaceIds": [
+        "89c75abd-12b2-5fd2-97aa-d3c082f6f9af",
+        "49c20882-0e0a-5dcf-aad6-8d699fb78a5f"
+      ]
+    },
+    "984dc30b-c732-5023-924f-932f78da2132": {
+      "type": "sweepEdge",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c",
+      "commonSurfaceIds": [
+        "55081615-983b-5ca6-9b14-6461738b085f",
+        "6853601d-751c-5cd1-9add-14e252e1242f"
+      ]
+    },
+    "0d83e72b-d210-5d4d-a253-f904e4e9d747": {
+      "type": "sweepEdge",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c",
+      "commonSurfaceIds": [
+        "49c20882-0e0a-5dcf-aad6-8d699fb78a5f",
+        "55081615-983b-5ca6-9b14-6461738b085f"
+      ]
+    },
+    "c5aa3720-ca14-51e4-810b-c47fd9c335c3": {
+      "type": "sweepEdge",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c",
+      "commonSurfaceIds": [
+        "82f869c0-49f7-5b69-9ef6-fb13a46cd95d",
+        "6853601d-751c-5cd1-9add-14e252e1242f"
+      ]
+    },
+    "c1a7c506-6610-528a-8ac9-95478cb52655": {
+      "type": "sweepEdge",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c",
+      "commonSurfaceIds": [
+        "55081615-983b-5ca6-9b14-6461738b085f",
+        "82f869c0-49f7-5b69-9ef6-fb13a46cd95d"
+      ]
+    },
+    "cc87388f-5797-5adb-95fb-8f68e65f73c1": {
+      "type": "plane"
+    },
+    "6023bee8-3980-5182-88ac-ac06420ce00f": {
+      "type": "path"
+    },
+    "8accf664-7097-5b74-b4cf-22cfff115a4f": {
+      "type": "segment",
+      "pathId": "6023bee8-3980-5182-88ac-ac06420ce00f",
+      "commonSurfaceIds": []
+    },
+    "eedabccb-e42b-5224-a499-7c2981b239e5": {
+      "type": "path",
+      "sweepId": "c4fac378-d3df-5505-98c1-308b81b0fd96"
+    },
+    "de06675a-22ea-58f0-8413-18c53d9c17f9": {
+      "type": "segment",
+      "pathId": "eedabccb-e42b-5224-a499-7c2981b239e5",
+      "surfaceId": "87827096-4712-5c7e-9fa8-0c088ec65a03",
+      "commonSurfaceIds": [
+        "87827096-4712-5c7e-9fa8-0c088ec65a03",
+        "cd65f73d-2282-5b22-8533-f78e6a5bb5ca"
+      ]
+    },
+    "c4fac378-d3df-5505-98c1-308b81b0fd96": {
+      "type": "sweep",
+      "pathId": "eedabccb-e42b-5224-a499-7c2981b239e5"
+    },
+    "87827096-4712-5c7e-9fa8-0c088ec65a03": {
+      "type": "wall",
+      "sweepId": "c4fac378-d3df-5505-98c1-308b81b0fd96"
+    },
+    "cd65f73d-2282-5b22-8533-f78e6a5bb5ca": {
+      "type": "cap",
+      "sweepId": "c4fac378-d3df-5505-98c1-308b81b0fd96"
+    },
+    "8079d1db-0c1a-5aab-864c-4ec7cf2863f9": {
+      "type": "cap",
+      "sweepId": "c4fac378-d3df-5505-98c1-308b81b0fd96"
+    },
+    "7337cce0-8c11-5e1e-8fac-6baaf617fc94": {
+      "type": "sweepEdge",
+      "sweepId": "c4fac378-d3df-5505-98c1-308b81b0fd96",
+      "commonSurfaceIds": [
+        "87827096-4712-5c7e-9fa8-0c088ec65a03",
+        "8079d1db-0c1a-5aab-864c-4ec7cf2863f9"
+      ]
+    },
+    "1c6f50c3-356c-5146-a59c-e8fc7a45aaae": {
+      "type": "sweepEdge",
+      "sweepId": "c4fac378-d3df-5505-98c1-308b81b0fd96",
+      "commonSurfaceIds": [
+        "87827096-4712-5c7e-9fa8-0c088ec65a03",
+        "87827096-4712-5c7e-9fa8-0c088ec65a03"
+      ]
+    },
+    "cf3baf1a-5582-5a3b-97c6-f5beb1dcc1a7": {
+      "type": "plane"
+    },
+    "ad4b4be8-b535-5c5c-bc14-07fc0c74a448": {
+      "type": "path"
+    },
+    "7d4c814d-f292-503d-a012-68ab58c77524": {
+      "type": "segment",
+      "pathId": "ad4b4be8-b535-5c5c-bc14-07fc0c74a448",
+      "commonSurfaceIds": []
+    },
+    "067ed736-8554-5b63-8bf6-a3fbc610eb7a": {
+      "type": "path",
+      "sweepId": "372890e3-2e6c-58b4-9c42-35f8d38804dc"
+    },
+    "2258db0c-4e41-5818-9856-c9aee535914a": {
+      "type": "segment",
+      "pathId": "067ed736-8554-5b63-8bf6-a3fbc610eb7a",
+      "surfaceId": "8872a738-9eb1-5025-9b1d-501bf0716d92",
+      "commonSurfaceIds": [
+        "8872a738-9eb1-5025-9b1d-501bf0716d92",
+        "15babc08-f2f8-5d7e-a5b9-3e976207cb7d"
+      ]
+    },
+    "372890e3-2e6c-58b4-9c42-35f8d38804dc": {
+      "type": "sweep",
+      "pathId": "067ed736-8554-5b63-8bf6-a3fbc610eb7a"
+    },
+    "8872a738-9eb1-5025-9b1d-501bf0716d92": {
+      "type": "wall",
+      "sweepId": "372890e3-2e6c-58b4-9c42-35f8d38804dc"
+    },
+    "15babc08-f2f8-5d7e-a5b9-3e976207cb7d": {
+      "type": "cap",
+      "sweepId": "372890e3-2e6c-58b4-9c42-35f8d38804dc"
+    },
+    "93018d76-8dfe-5fba-887e-4c279cca5ece": {
+      "type": "cap",
+      "sweepId": "372890e3-2e6c-58b4-9c42-35f8d38804dc"
+    },
+    "e695934f-c6d4-5515-b481-ffb43c5e54fc": {
+      "type": "sweepEdge",
+      "sweepId": "372890e3-2e6c-58b4-9c42-35f8d38804dc",
+      "commonSurfaceIds": [
+        "8872a738-9eb1-5025-9b1d-501bf0716d92",
+        "93018d76-8dfe-5fba-887e-4c279cca5ece"
+      ]
+    },
+    "7f5e0258-b0d7-594d-b457-06f60d920553": {
+      "type": "sweepEdge",
+      "sweepId": "372890e3-2e6c-58b4-9c42-35f8d38804dc",
+      "commonSurfaceIds": [
+        "8872a738-9eb1-5025-9b1d-501bf0716d92",
+        "8872a738-9eb1-5025-9b1d-501bf0716d92"
+      ]
+    },
+    "c5b43f3a-de89-5e69-93ff-c926dbe3c139": {
+      "type": "plane"
+    },
+    "fc8b23af-e276-5b5c-a7c2-b40c2f8d3f71": {
+      "type": "plane"
+    },
+    "0d2fa0a7-0d7c-5dcf-b9b9-f7010642f7b0": {
+      "type": "plane"
+    },
+    "468f6520-a683-5392-9492-de009fdcddef": {
+      "type": "plane"
+    },
+    "3eb4eacd-aa5c-58ee-841d-0c851c6c7c6b": {
+      "type": "plane"
+    },
+    "226ae769-fcaa-56af-ac65-5807ed297dad": {
+      "type": "plane"
+    },
+    "62f92a38-07e6-5321-9e56-be9dd50f1d7b": {
+      "type": "plane"
+    },
+    "20dfacb2-a19d-5f06-80d9-1dae939bbd58": {
+      "type": "plane"
+    },
+    "ec50dfc5-8660-5f82-906a-6429c34099eb": {
+      "type": "plane"
+    },
+    "6017d8cf-00f1-589a-82b7-0cc09717f0ab": {
+      "type": "plane"
+    },
+    "1a0ade6f-d355-5121-9adb-351976a78284": {
+      "type": "plane"
+    },
+    "14d4f28b-98bf-5f5d-9542-446598cbea13": {
+      "type": "plane"
+    },
+    "4af1ad3f-3b75-5b4f-bc50-687a353931be": {
+      "type": "plane"
+    },
+    "e7a8a6a2-61b2-5306-be83-76bb37bcaecf": {
+      "type": "plane"
+    },
+    "0f805c0b-b523-5978-a0dd-c17f7ac70690": {
+      "type": "plane"
+    },
+    "9be00e59-09ca-5d92-b815-256daf9fc98e": {
+      "type": "plane"
+    },
+    "4e2356a5-d19d-5536-bce9-94192c5d96fb": {
+      "type": "plane"
+    },
+    "e8637a6d-00c2-5b87-831e-2db8c2223948": {
+      "type": "plane"
+    },
+    "e442b4e0-3e58-50e0-9ed6-85e63a7afccf": {
+      "type": "plane"
+    },
+    "abebac7f-994f-53ad-bdfb-5f1e6cb19596": {
+      "type": "plane"
+    },
+    "c7e54a2d-6c3f-5b6d-b6b4-ecca6249a1d3": {
+      "type": "plane"
+    },
+    "94e50507-a449-5f71-8fce-fd2931e7c6c9": {
+      "type": "plane"
+    },
+    "724b87fd-c709-5232-b7a1-547c15affb9b": {
+      "type": "plane"
+    },
+    "f611456b-82df-55af-a95e-b0c5e1ba1457": {
+      "type": "plane"
+    },
+    "3c085bb9-a401-55d5-8042-5a9095193d55": {
+      "type": "sketchBlock",
+      "pathId": "fc1035ae-3877-5cf6-9e94-7e1f3b755966"
+    },
+    "89316223-2ea1-5731-9c72-0492bc30fbe2": {
+      "type": "sketchBlockConstraint"
+    },
+    "daa2fbb0-8c3a-525f-bc28-3b5a77c8094b": {
+      "type": "sketchBlockConstraint"
+    },
+    "523b9fc1-d681-5ef3-b407-128525533bfe": {
+      "type": "sketchBlockConstraint"
+    },
+    "41c630c9-9d44-581b-98af-caee575bea48": {
+      "type": "sketchBlockConstraint"
+    },
+    "ef8bf6bd-dce6-5443-b5a0-3d60dbd57f79": {
+      "type": "sketchBlockConstraint"
+    },
+    "deb86259-17a0-5782-a352-d25992246cc0": {
+      "type": "sketchBlock",
+      "pathId": "6023bee8-3980-5182-88ac-ac06420ce00f"
+    },
+    "f0c740f1-5055-5cce-95b9-6f1fba47290d": {
+      "type": "sketchBlock",
+      "pathId": "ad4b4be8-b535-5c5c-bc14-07fc0c74a448"
+    },
+    "da6695c0-7255-5538-b0f4-c4ea3977fe7d": {
+      "type": "gdtAnnotation"
+    },
+    "0917d07d-5996-5994-8a06-602d43e2b6f3": {
+      "type": "gdtAnnotation"
+    },
+    "1144ecbd-366d-5a7a-bb6c-2e169ba3c205": {
+      "type": "gdtAnnotation"
+    },
+    "4482cd0e-0ba6-5706-bd3a-a7e479e352c8": {
+      "type": "gdtAnnotation"
+    },
+    "4da16780-5d2e-5aa7-9a9e-c4891160dc60": {
+      "type": "gdtAnnotation"
+    },
+    "2269b169-b2b2-5ec2-a665-24cb3822e91f": {
+      "type": "gdtAnnotation"
+    },
+    "82295fd4-30e7-52f8-bbfa-45b71b8986dd": {
+      "type": "gdtAnnotation"
+    },
+    "6c096663-896a-5f49-b4a0-b5621e2f3b74": {
+      "type": "gdtAnnotation"
+    },
+    "4593843c-7d41-5ede-b7fa-ab9201f55957": {
+      "type": "gdtAnnotation"
+    },
+    "5f65350e-7a7d-5c6d-8c8c-58382da58899": {
+      "type": "gdtAnnotation"
+    },
+    "1cca8d80-f404-5b33-b6e0-cca169c4da48": {
+      "type": "gdtAnnotation"
+    },
+    "d5eaf678-0440-563f-ac19-e473850b9270": {
+      "type": "gdtAnnotation"
+    },
+    "d005938d-7477-557a-bef2-28dfc45d0fce": {
+      "type": "gdtAnnotation"
+    },
+    "7d8da150-b7c1-5e35-95ff-877c868e6b01": {
+      "type": "gdtAnnotation"
+    },
+    "5288de96-84bb-518a-848b-5092b5d33e48": {
+      "type": "gdtAnnotation"
+    },
+    "1da187cf-4f25-596d-a170-2007a75f41c6": {
+      "type": "gdtAnnotation"
+    },
+    "f88ee97f-bd8d-58c2-8a13-430790ee61a8": {
+      "type": "gdtAnnotation"
+    },
+    "0919e597-7112-50da-97bb-e5ba198e1dcd": {
+      "type": "gdtAnnotation"
+    },
+    "b1c16b58-be5f-5c43-aab8-81b97df08cbc": {
+      "type": "gdtAnnotation"
+    },
+    "1233ad6c-ef2a-5cf0-a663-cc9dd7ccebcd": {
+      "type": "gdtAnnotation"
+    },
+    "9d54d724-527e-5b4f-96a3-d09d0f4fca8a": {
+      "type": "gdtAnnotation"
+    },
+    "a54ad82c-be8d-599a-9764-c6498922dd5c": {
+      "type": "gdtAnnotation"
+    },
+    "c83dae2b-a4af-5f0a-ad34-f4e867b193ba": {
+      "type": "gdtAnnotation"
+    },
+    "3312f826-b323-5332-871a-6a8a59a3ae93": {
+      "type": "gdtAnnotation"
+    }
+  }
+}
