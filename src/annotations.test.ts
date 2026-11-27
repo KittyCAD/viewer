@@ -249,3 +249,33 @@ for (const leaderType of ['dot', 'arrow', 'none']) {
     if (leaderType === 'arrow') assert.equal(layout.arrows[0].scale, 0.006)
   })
 }
+
+test('retains a grouped frame characteristic when individual rows inherit it', async () => {
+  const { layoutOverlay } = await import('./annotation-layout')
+  const layout = layoutOverlay({ frames: [{ group: 'position', placement: { anchor: [0, 0] },
+    tolerances: [{ value: { nominal: { value: 0.0001 } } }] }] })
+  assert.ok(layout.labels[0].text.includes(String.fromCharCode(191)))
+})
+
+for (const [value, expected] of [
+  [{ nominal: { value: 0.01 } }, '10.000'],
+  [{ symmetric: { baseline: 0.01, maxDeviation: 0.0001 } }, '10.000'],
+  [{ explicit: { min: 0.009, max: 0.011 } }, '9.000-11.000'],
+  [{ bilateral: { baseline: 0.01, min: 0.0001, max: 0.0002 } }, '10.000 -.100 +.200'],
+] as const) {
+  test(`renders the ${Object.keys(value)[0]} dimension value without losing its limits`, async () => {
+    const { layoutOverlay } = await import('./annotation-layout')
+    const layout = layoutOverlay({ dimensions: [{ value, placement: { anchor: [0.5, 0.1] },
+      from: { endpoint: [0, 0.1] }, to: { endpoint: [1, 0.1] } }] })
+    assert.ok(layout.labels[0].text.includes(expected), layout.labels[0].text)
+    if ('symmetric' in value) {
+      assert.ok(layout.labels[0].text.includes('±'))
+      assert.ok(layout.labels[0].text.includes('.100'))
+    }
+  })
+}
+
+test('reports unsupported datum targets instead of counting them as rendered annotations', async () => {
+  const { layoutOverlay } = await import('./annotation-layout')
+  assert.throws(() => layoutOverlay({ targets: [{ size: '10', id: 'A', number: 1 }] }), /datum target/i)
+})

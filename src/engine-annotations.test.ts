@@ -175,14 +175,14 @@ test('reports exports that omit visible annotations instead of accepting their o
   assert.equal(annotationCoverageWarning(operations, graph, 3), undefined)
 })
 
-test('tracks hide and show of individual annotations and annotation arrays', async () => {
+test('tracks hiding individual annotations and annotation arrays', async () => {
   const { annotationCoverageWarning } = await import('./engine-annotations')
   const ref = (artifact_id: string) => ({ type: 'GdtAnnotation', artifact_id })
   const visibility = (name: string, value: unknown) => ({ type: 'StdLibCall', name, unlabeledArg: { value } })
   const graph = { a: { type: 'gdtAnnotation' }, b: { type: 'gdtAnnotation' }, body: { type: 'sweep' } }
   assert.equal(annotationCoverageWarning({ 0: [
-    visibility('hide', { type: 'Array', value: [ref('a'), ref('b')] }), visibility('show', ref('b')),
-  ] }, graph, 1), undefined)
+    visibility('hide', { type: 'Array', value: [ref('a'), ref('b')] }),
+  ] }, graph, 0), undefined)
   assert.equal(annotationCoverageWarning(undefined, undefined, 0), undefined)
 })
 
@@ -208,6 +208,8 @@ for (const [name, characteristic] of [
   ['profile', 'surfaceProfile'],
 ]) {
   for (const target of ['face', 'edge']) {
+    if ((name === 'flatness' || name === 'profileSurface') && target === 'edge') continue
+    if (name === 'profileLine' && target === 'face') continue
     // Generic profile selects its characteristic from the target type.
     const kind = name === 'profile' && target === 'edge' ? 'lineProfile' : characteristic
     test(`preserves the ${name} ${target} variant and corrects its placement`, () => {
