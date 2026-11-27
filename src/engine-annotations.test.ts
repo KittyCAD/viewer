@@ -165,3 +165,36 @@ test('does not shift edge indices when a seam is missing from the evaluated grap
   }, parameters)
   assert.equal(prepared, undefined)
 })
+
+test('reports exports that omit visible annotations instead of accepting their overlay count', async () => {
+  const { annotationCoverageWarning } = await import('./engine-annotations')
+  const graph = Object.fromEntries(['face-note', 'edge-note', 'free-note', 'hidden-note'].map(id => [id, { type: 'gdtAnnotation' }]))
+  const operations = { 0: [{ type: 'StdLibCall', name: 'hide',
+    unlabeledArg: { value: { type: 'GdtAnnotation', artifact_id: 'hidden-note' } } }] }
+  assert.match(annotationCoverageWarning(operations, graph, 1) ?? '', /2.*missing.*3.*expected.*1.*exported/i)
+  assert.equal(annotationCoverageWarning(operations, graph, 3), undefined)
+})
+
+test('tracks hide and show of individual annotations and annotation arrays', async () => {
+  const { annotationCoverageWarning } = await import('./engine-annotations')
+  const ref = (artifact_id: string) => ({ type: 'GdtAnnotation', artifact_id })
+  const visibility = (name: string, value: unknown) => ({ type: 'StdLibCall', name, unlabeledArg: { value } })
+  const graph = { a: { type: 'gdtAnnotation' }, b: { type: 'gdtAnnotation' }, body: { type: 'sweep' } }
+  assert.equal(annotationCoverageWarning({ 0: [
+    visibility('hide', { type: 'Array', value: [ref('a'), ref('b')] }), visibility('show', ref('b')),
+  ] }, graph, 1), undefined)
+  assert.equal(annotationCoverageWarning(undefined, undefined, 0), undefined)
+})
+
+test('keeps engine leader notes at their exported plane coordinates and uses their dot scale', () => {
+  const layout = layoutOverlay({
+    extras: { KITTYCAD: { lineHeight: 0.00405, leaderScale: 2 } },
+    textBlocks: [{ content: '0.5 X 45 DEG CHAMFER',
+      placement: { anchor: [-0.0285, 0.01], attachment: 'east' },
+      pointer: { aspect: 'edge', index: 2, endpoint: [0, 0] } }],
+  })
+  assert.equal(layout.labels[0].text, '0.5 X 45 DEG CHAMFER')
+  assert.equal(layout.labels[0].horizontal, 'right')
+  assert.deepEqual(layout.dots, [{ position: [0, 0], size: 31.25 }])
+  assert.equal(layout.arrows.length, 0)
+})
