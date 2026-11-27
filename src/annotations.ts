@@ -14,7 +14,7 @@ export const annotationLayer = 2
 /** Render semantic MBD references with the engine's layout and font rules.
  * Exported mesh indices are deliberately unused: labels and geometry are local.
  */
-export function annotationExtension(color: number, parameters: AnnotationParameters = { byFeature: new Map(), edgeOwners: new Map() }): (parser: GLTFParser) => GLTFLoaderPlugin {
+export function annotationExtension(color: number, parameters: AnnotationParameters = { byFeature: new Map(), edgeOwners: new Map() }, backgroundColor = 0x1c1c1c): (parser: GLTFParser) => GLTFLoaderPlugin {
   return (parser) => ({
     name: extensionName,
     createNodeAttachment(nodeIndex) {
@@ -32,7 +32,7 @@ export function annotationExtension(color: number, parameters: AnnotationParamet
       const overlay = record(overlays[overlayIndex])
       if (!overlay) return Promise.reject(new Error(`Missing GD&T overlay ${overlayIndex}`))
       const prepared = prepareEngineAnnotation(json, node, overlay, parameters)
-      const group = renderOverlay(prepared?.overlay ?? overlay, color)
+      const group = renderOverlay(prepared?.overlay ?? overlay, color, backgroundColor)
       if (prepared && Array.isArray(node?.matrix)) {
         const inverse = new THREE.Matrix4().fromArray(node.matrix).invert()
         group.applyMatrix4(inverse.multiply(prepared.matrix))
@@ -69,7 +69,7 @@ export function annotationExtension(color: number, parameters: AnnotationParamet
         return false
       })
       for (const recovered of recoverTextNotes(json, missing, solidMatrices)) {
-        const group = renderOverlay(recovered.overlay, color)
+        const group = renderOverlay(recovered.overlay, color, backgroundColor)
         group.userData.annotationId = recovered.id
         group.applyMatrix4(recovered.matrix)
         gltf.scene.add(group)
@@ -78,7 +78,7 @@ export function annotationExtension(color: number, parameters: AnnotationParamet
   })
 }
 
-function renderOverlay(overlay: Record<string, unknown>, color: number) {
+function renderOverlay(overlay: Record<string, unknown>, color: number, backgroundColor: number) {
   const group = new THREE.Group()
   group.name = 'mbd-annotation'
   group.userData.mbdAnnotation = true
@@ -146,10 +146,30 @@ function renderOverlay(overlay: Record<string, unknown>, color: number) {
     const x = label.horizontal === 'left' ? 0 : label.horizontal === 'right' ? -size.x : -size.x / 2
     const y = label.vertical === 'top' ? -size.y : label.vertical === 'bottom' ? 0 : -size.y / 2
     geometry.translate(x - bounds.min.x, y - bounds.min.y, 0)
-    const text = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, toneMapped: false }))
-    text.position.set(label.position[0], label.position[1], 0)
-    text.userData.annotationText = label.text
-    add(text)
+    const labelGroup = new THREE.Group()
+    labelGroup.position.set(label.position[0], label.position[1], 0)
+    labelGroup.userData.annotationLabel = true
+    labelGroup.userData.annotationText = label.text
+    const padding = label.height * 0.08
+    const backing = new THREE.Mesh(new THREE.PlaneGeometry(size.x + 2 * padding, size.y + 2 * padding),
+      new THREE.MeshBasicMaterial({ color: backgroundColor, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }))
+    // The viewer applies the engine's gamma curve to shaded geometry. Keep
+    // this UI fill in sRGB so it matches the scene's unshaded clear color.
+    backing.material.onBeforeCompile = shader => {
+      shader.fragmentShader = shader.fragmentShader.replace('#include <colorspace_fragment>',
+        'gl_FragColor = linearToOutputTexel( gl_FragColor );')
+    }
+    backing.position.set(x + size.x / 2, y + size.y / 2, 0)
+    backing.userData.annotationBackground = true
+    const text = new THREE.Mesh(geometry,
+      new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }))
+    text.renderOrder = 1
+    for (const object of [backing, text]) {
+      object.userData.mbdAnnotation = true
+      object.layers.set(annotationLayer)
+      labelGroup.add(object)
+    }
+    add(labelGroup)
   }
   return group
 }
@@ -160,7 +180,7 @@ export function takeAnnotations(scene: THREE.Group, engineCoordinates = false): 
   scene.updateMatrixWorld(true)
   const roots: THREE.Object3D[] = []
   scene.traverse((child) => {
-    if (child instanceof THREE.Group && child.userData.mbdAnnotation === true) roots.push(child)
+    if (child instanceof THREE.Group && child.userData.mbdAnnotation === true && !child.userData.annotationLabel) roots.push(child)
   })
   for (const root of roots) result.attach(root)
   if (engineCoordinates) {
@@ -180,15 +200,24 @@ export function updateAnnotations(annotations: THREE.Group, camera: THREE.Camera
   camera.updateWorldMatrix(true, false)
   const normal = new THREE.Vector3()
   const normalMatrix = new THREE.Matrix3()
+  const labels: { group: THREE.Group; depth: number }[] = []
   for (const group of annotations.children) {
     normalMatrix.getNormalMatrix(group.matrixWorld)
     normal.set(0, 0, 1).applyMatrix3(normalMatrix).normalize()
     normal.transformDirection(camera.matrixWorldInverse)
     group.visible = Math.abs(normal.z) >= 0.05
     group.traverse((child) => {
+      if (child instanceof THREE.Group && child.userData.annotationLabel) {
+        const position = child.getWorldPosition(new THREE.Vector3()).applyMatrix4(camera.matrixWorldInverse)
+        labels.push({ group: child, depth: position.z })
+      }
       if (child instanceof LineSegments2) child.material.resolution.set(width, height)
     })
   }
+  // Draw each opaque backing immediately before its glyphs. Far labels come
+  // first, so a nearer label masks leaders and labels behind it on either side.
+  labels.sort((a, b) => a.depth - b.depth)
+  labels.forEach((label, index) => { label.group.renderOrder = index + 1 })
 }
 
 function record(value: unknown): Record<string, unknown> | undefined {

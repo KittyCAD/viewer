@@ -576,7 +576,7 @@ export class Viewer {
     const json = glbJson(bytes)
     const extensions = isRecord(json?.extensions) ? json.extensions : undefined
     const hasMbd = isRecord(extensions?.KITTYCAD_model_based_definition)
-    const loader = new GLTFLoader().register(annotationExtension(this.edgeColor, parameters))
+    const loader = new GLTFLoader().register(annotationExtension(this.edgeColor, parameters, this.scene.background instanceof THREE.Color ? this.scene.background.getHex() : undefined))
     // Preserve node transforms without loading a second copy of the solids.
     loader.register(() => ({ name: 'Zoo_annotations_only', createNodeMesh: () => Promise.resolve(new THREE.Group()) }))
     const gltf = await loader.parseAsync(toArrayBuffer(bytes), '')
