@@ -207,7 +207,7 @@ test('renders semantic annotations even when the export has no visual mesh', asy
   assert.ok(layout.segments.length > 0)
 })
 
-test('detects the leader notes missing from a real engine export while rendering every exported variant', async () => {
+test('recovers both attached text notes from evaluated KCL alongside every exported variant', async () => {
   const { default: fixture } = await import('./fixtures/gdt-engine-export.json')
   const { annotationCoverageWarning, collectAnnotationParameters } = await import('./engine-annotations')
   const loader = new GLTFLoader().register(annotationExtension(0xffffff,
@@ -218,7 +218,9 @@ test('detects the leader notes missing from a real engine export while rendering
   annotations.traverse(object => {
     if (typeof object.userData.annotationText === 'string') texts.push(object.userData.annotationText)
   })
-  assert.equal(texts.length, 21)
+  assert.equal(texts.length, 23)
+  assert.ok(texts.includes('BREAK ALL SHARP EDGES'))
+  assert.ok(texts.includes('0.5 X 45 DEG CHAMFER'))
   assert.ok(texts.includes('ALL DIMENSIONS IN MM'))
   assert.ok(!texts.includes('THIS NOTE IS HIDDEN'))
   // Each characteristic's actual glyph must reach a text mesh, including both line profiles.
@@ -229,7 +231,8 @@ test('detects the leader notes missing from a real engine export while rendering
   for (const id of ['A', 'B', 'C', 'D']) assert.ok(texts.some(text => text.startsWith('{') && text.includes(id)))
   assert.ok(texts.some(text => text.includes('80.000') && text.includes('±')))
   assert.ok(texts.some(text => text === '80.351'))
-  assert.match(annotationCoverageWarning(fixture.operations, fixture.graph, annotations.children.length) ?? '', /2 GD&T annotations missing/)
+  assert.equal(annotationCoverageWarning(fixture.operations, fixture.graph, annotations.children.length), undefined)
+  assert.match(annotationCoverageWarning(fixture.operations, fixture.graph, 21) ?? '', /2 GD&T annotations missing/)
 })
 
 for (const leaderType of ['dot', 'arrow', 'none']) {
@@ -278,4 +281,30 @@ for (const [value, expected] of [
 test('reports unsupported datum targets instead of counting them as rendered annotations', async () => {
   const { layoutOverlay } = await import('./annotation-layout')
   assert.throws(() => layoutOverlay({ targets: [{ size: '10', id: 'A', number: 1 }] }), /datum target/i)
+})
+
+
+test('recovers attached notes across all planes without merging repeats, duplicating free notes, or showing hidden targets', async () => {
+  const { default: fixture } = await import('./fixtures/gdt-note-engine-export.json')
+  const { collectAnnotationParameters, annotationCoverageWarning } = await import('./engine-annotations')
+  const loader = new GLTFLoader().register(annotationExtension(0xffffff,
+    collectAnnotationParameters(fixture.operations, fixture.graph)))
+  const { scene } = await loader.parseAsync(JSON.stringify(fixture.json), '')
+  const annotations = takeAnnotations(scene, true)
+  const notes = annotations.children.map(object => ({
+    text: object.children.find(child => typeof child.userData.annotationText === 'string')?.userData.annotationText,
+    matrix: object.matrix,
+  }))
+  assert.equal(notes.length, 12)
+  for (const plane of ['XY', 'XZ', 'YZ']) {
+    for (const target of ['FACE', 'EDGE']) assert.equal(notes.filter(note => note.text === `${target} ${plane}`).length, 1)
+  }
+  assert.equal(notes.filter(note => note.text === 'REPEATED').length, 3)
+  assert.equal(notes.filter(note => note.text === 'MULTIPLE TARGETS').length, 3)
+  assert.ok(!notes.some(note => note.text === 'HIDDEN LEADER'))
+  assert.equal(annotationCoverageWarning(fixture.operations, fixture.graph, notes.length), undefined)
+  const positions = notes.filter(note => note.text === 'EDGE XZ').map(note => new THREE.Vector3().setFromMatrixPosition(note.matrix))
+  assert.ok(positions[0].distanceTo(new THREE.Vector3(0.122, 0.025, 0.045)) < 1e-9)
+  const face = notes.find(note => note.text === 'FACE XY')!
+  assert.ok(new THREE.Vector3().setFromMatrixPosition(face.matrix).distanceTo(new THREE.Vector3(0.04, 0.025, 0.02)) < 1e-9)
 })

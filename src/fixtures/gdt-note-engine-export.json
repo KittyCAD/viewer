@@ -1,0 +1,7299 @@
+{
+  "provenance": "Unmodified live api.zoo.dev CPU engine export on 2026-11-27. Geometry buffers and visual meshes omitted; BREP, semantic annotations, and evaluated references retained. Feature-attached text notes are absent from the export.",
+  "json": {
+    "asset": {
+      "generator": "Zoo Geometry Engine",
+      "version": "2.0"
+    },
+    "scene": 0,
+    "extensions": {
+      "KITTYCAD_boundary_representation": {
+        "solids": [
+          {
+            "shells": [
+              [
+                0,
+                1
+              ]
+            ],
+            "name": "",
+            "mesh": 1,
+            "extras": {
+              "KITTYCAD": {
+                "material": 0,
+                "bbox": {
+                  "min": [
+                    0.122,
+                    0.017,
+                    0.02
+                  ],
+                  "max": [
+                    0.138,
+                    0.033,
+                    0.045
+                  ]
+                },
+                "uuid": "067ed736-8554-5b63-8bf6-a3fbc610eb7a"
+              }
+            }
+          },
+          {
+            "shells": [
+              [
+                1,
+                1
+              ]
+            ],
+            "name": "",
+            "mesh": 2,
+            "extras": {
+              "KITTYCAD": {
+                "material": 1,
+                "bbox": {
+                  "min": [
+                    0.115,
+                    0.01,
+                    0
+                  ],
+                  "max": [
+                    0.145,
+                    0.04,
+                    0.02
+                  ]
+                },
+                "uuid": "eedabccb-e42b-5224-a499-7c2981b239e5"
+              }
+            }
+          },
+          {
+            "shells": [
+              [
+                2,
+                1
+              ]
+            ],
+            "name": "",
+            "mesh": 3,
+            "extras": {
+              "KITTYCAD": {
+                "material": 2,
+                "bbox": {
+                  "min": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "max": [
+                    0.08,
+                    0.05,
+                    0.02
+                  ]
+                },
+                "uuid": "eb15cf8e-a943-5fe0-8d78-046893de64b7"
+              }
+            }
+          }
+        ],
+        "shells": [
+          {
+            "faces": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ]
+          },
+          {
+            "faces": [
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                1
+              ]
+            ]
+          },
+          {
+            "faces": [
+              [
+                6,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ],
+              [
+                9,
+                1
+              ],
+              [
+                10,
+                1
+              ],
+              [
+                11,
+                1
+              ],
+              [
+                12,
+                1
+              ]
+            ]
+          }
+        ],
+        "faces": [
+          {
+            "surface": [
+              0,
+              1
+            ],
+            "loops": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "8872a738-9eb1-5025-9b1d-501bf0716d92"
+              }
+            }
+          },
+          {
+            "surface": [
+              1,
+              -1
+            ],
+            "loops": [
+              [
+                2,
+                1
+              ]
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "15babc08-f2f8-5d7e-a5b9-3e976207cb7d"
+              }
+            }
+          },
+          {
+            "surface": [
+              2,
+              1
+            ],
+            "loops": [
+              [
+                3,
+                1
+              ]
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "93018d76-8dfe-5fba-887e-4c279cca5ece"
+              }
+            }
+          },
+          {
+            "surface": [
+              3,
+              1
+            ],
+            "loops": [
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                1
+              ]
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "87827096-4712-5c7e-9fa8-0c088ec65a03"
+              }
+            }
+          },
+          {
+            "surface": [
+              4,
+              -1
+            ],
+            "loops": [
+              [
+                6,
+                1
+              ]
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "cd65f73d-2282-5b22-8533-f78e6a5bb5ca"
+              }
+            }
+          },
+          {
+            "surface": [
+              5,
+              1
+            ],
+            "loops": [
+              [
+                7,
+                1
+              ]
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "8079d1db-0c1a-5aab-864c-4ec7cf2863f9"
+              }
+            }
+          },
+          {
+            "surface": [
+              6,
+              1
+            ],
+            "loops": [
+              [
+                8,
+                1
+              ]
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "6096fa2d-1c62-5468-a8ae-2c14eb1c06f5"
+              }
+            }
+          },
+          {
+            "surface": [
+              7,
+              1
+            ],
+            "loops": [
+              [
+                9,
+                1
+              ]
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "89c75abd-12b2-5fd2-97aa-d3c082f6f9af"
+              }
+            }
+          },
+          {
+            "surface": [
+              8,
+              1
+            ],
+            "loops": [
+              [
+                10,
+                1
+              ]
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "49c20882-0e0a-5dcf-aad6-8d699fb78a5f"
+              }
+            }
+          },
+          {
+            "surface": [
+              9,
+              1
+            ],
+            "loops": [
+              [
+                11,
+                1
+              ]
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "55081615-983b-5ca6-9b14-6461738b085f"
+              }
+            }
+          },
+          {
+            "surface": [
+              10,
+              1
+            ],
+            "loops": [
+              [
+                12,
+                1
+              ]
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "82f869c0-49f7-5b69-9ef6-fb13a46cd95d"
+              }
+            }
+          },
+          {
+            "surface": [
+              11,
+              -1
+            ],
+            "loops": [
+              [
+                13,
+                1
+              ]
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "a695e156-0235-5560-9c52-2e346cac70fa"
+              }
+            }
+          },
+          {
+            "surface": [
+              12,
+              1
+            ],
+            "loops": [
+              [
+                14,
+                1
+              ]
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "6853601d-751c-5cd1-9add-14e252e1242f"
+              }
+            }
+          }
+        ],
+        "loops": [
+          {
+            "edges": [
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "edges": [
+              [
+                2,
+                -1
+              ]
+            ]
+          },
+          {
+            "edges": [
+              [
+                0,
+                -1
+              ]
+            ]
+          },
+          {
+            "edges": [
+              [
+                2,
+                1
+              ]
+            ]
+          },
+          {
+            "edges": [
+              [
+                3,
+                1
+              ]
+            ]
+          },
+          {
+            "edges": [
+              [
+                5,
+                -1
+              ]
+            ]
+          },
+          {
+            "edges": [
+              [
+                3,
+                -1
+              ]
+            ]
+          },
+          {
+            "edges": [
+              [
+                5,
+                1
+              ]
+            ]
+          },
+          {
+            "edges": [
+              [
+                6,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                -1
+              ],
+              [
+                9,
+                -1
+              ]
+            ]
+          },
+          {
+            "edges": [
+              [
+                10,
+                1
+              ],
+              [
+                11,
+                1
+              ],
+              [
+                12,
+                -1
+              ],
+              [
+                7,
+                -1
+              ]
+            ]
+          },
+          {
+            "edges": [
+              [
+                13,
+                1
+              ],
+              [
+                14,
+                1
+              ],
+              [
+                15,
+                -1
+              ],
+              [
+                11,
+                -1
+              ]
+            ]
+          },
+          {
+            "edges": [
+              [
+                16,
+                1
+              ],
+              [
+                17,
+                1
+              ],
+              [
+                18,
+                -1
+              ],
+              [
+                14,
+                -1
+              ]
+            ]
+          },
+          {
+            "edges": [
+              [
+                19,
+                1
+              ],
+              [
+                9,
+                1
+              ],
+              [
+                20,
+                -1
+              ],
+              [
+                17,
+                -1
+              ]
+            ]
+          },
+          {
+            "edges": [
+              [
+                19,
+                -1
+              ],
+              [
+                16,
+                -1
+              ],
+              [
+                13,
+                -1
+              ],
+              [
+                10,
+                -1
+              ],
+              [
+                6,
+                -1
+              ]
+            ]
+          },
+          {
+            "edges": [
+              [
+                8,
+                1
+              ],
+              [
+                12,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                18,
+                1
+              ],
+              [
+                20,
+                1
+              ]
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "curve": [
+              0,
+              1
+            ],
+            "start": 0,
+            "end": 0,
+            "t": [
+              0,
+              6.283185307179586
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "2258db0c-4e41-5818-9856-c9aee535914a"
+              }
+            }
+          },
+          {
+            "curve": [
+              1,
+              1
+            ],
+            "start": 0,
+            "end": 1,
+            "t": [
+              0,
+              0.025
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "7f5e0258-b0d7-594d-b457-06f60d920553"
+              }
+            }
+          },
+          {
+            "curve": [
+              2,
+              1
+            ],
+            "start": 1,
+            "end": 1,
+            "t": [
+              0,
+              6.283185307179586
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "e695934f-c6d4-5515-b481-ffb43c5e54fc"
+              }
+            }
+          },
+          {
+            "curve": [
+              3,
+              1
+            ],
+            "start": 2,
+            "end": 2,
+            "t": [
+              0,
+              6.283185307179586
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "de06675a-22ea-58f0-8413-18c53d9c17f9"
+              }
+            }
+          },
+          {
+            "curve": [
+              4,
+              1
+            ],
+            "start": 2,
+            "end": 3,
+            "t": [
+              0,
+              0.02
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "1c6f50c3-356c-5146-a59c-e8fc7a45aaae"
+              }
+            }
+          },
+          {
+            "curve": [
+              5,
+              1
+            ],
+            "start": 3,
+            "end": 3,
+            "t": [
+              0,
+              6.283185307179586
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "7337cce0-8c11-5e1e-8fac-6baaf617fc94"
+              }
+            }
+          },
+          {
+            "curve": [
+              6,
+              1
+            ],
+            "start": 4,
+            "end": 5,
+            "t": [
+              -0.25121320343559644,
+              -0.2162132034355964
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "51362daf-a6a5-5e9a-9c4a-e416e6fbbb76"
+              }
+            }
+          },
+          {
+            "curve": [
+              7,
+              1
+            ],
+            "start": 5,
+            "end": 6,
+            "t": [
+              0,
+              0.02
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "98ff084b-a146-53e8-9d87-3d8dac0c0173"
+              }
+            }
+          },
+          {
+            "curve": [
+              8,
+              1
+            ],
+            "start": 7,
+            "end": 6,
+            "t": [
+              -0.25121320343559644,
+              -0.2162132034355964
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "1502642b-32a2-5992-97b7-6fa67d6a2e7e"
+              }
+            }
+          },
+          {
+            "curve": [
+              9,
+              1
+            ],
+            "start": 4,
+            "end": 7,
+            "t": [
+              0,
+              0.02
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "28f7791a-5f48-5065-b727-81d4acd6d2f1"
+              }
+            }
+          },
+          {
+            "curve": [
+              10,
+              1
+            ],
+            "start": 5,
+            "end": 8,
+            "t": [
+              -0.2162132034355964,
+              -0.195
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "2a614cd2-f2e3-5062-8a89-c9006926aaa7"
+              }
+            }
+          },
+          {
+            "curve": [
+              11,
+              1
+            ],
+            "start": 8,
+            "end": 9,
+            "t": [
+              0,
+              0.02
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "5c7987ee-4b40-5fcc-acce-5e1dca5b1f32"
+              }
+            }
+          },
+          {
+            "curve": [
+              12,
+              1
+            ],
+            "start": 6,
+            "end": 9,
+            "t": [
+              -0.2162132034355964,
+              -0.195
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "14d66640-7eba-52be-8b44-4ec661a48fe4"
+              }
+            }
+          },
+          {
+            "curve": [
+              13,
+              1
+            ],
+            "start": 8,
+            "end": 10,
+            "t": [
+              -0.195,
+              -0.13
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "34db5201-0f75-508f-804e-106ad360604d"
+              }
+            }
+          },
+          {
+            "curve": [
+              14,
+              1
+            ],
+            "start": 10,
+            "end": 11,
+            "t": [
+              0,
+              0.02
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "0d83e72b-d210-5d4d-a253-f904e4e9d747"
+              }
+            }
+          },
+          {
+            "curve": [
+              15,
+              1
+            ],
+            "start": 9,
+            "end": 11,
+            "t": [
+              -0.195,
+              -0.13
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "cb7c3259-26da-563c-aad8-d5c90773abdb"
+              }
+            }
+          },
+          {
+            "curve": [
+              16,
+              1
+            ],
+            "start": 10,
+            "end": 12,
+            "t": [
+              -0.13,
+              -0.08
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "05207b79-1c85-57fe-9e12-22116b1994db"
+              }
+            }
+          },
+          {
+            "curve": [
+              17,
+              1
+            ],
+            "start": 12,
+            "end": 13,
+            "t": [
+              0,
+              0.02
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "c1a7c506-6610-528a-8ac9-95478cb52655"
+              }
+            }
+          },
+          {
+            "curve": [
+              18,
+              1
+            ],
+            "start": 11,
+            "end": 13,
+            "t": [
+              -0.13,
+              -0.08
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "984dc30b-c732-5023-924f-932f78da2132"
+              }
+            }
+          },
+          {
+            "curve": [
+              19,
+              1
+            ],
+            "start": 12,
+            "end": 4,
+            "t": [
+              -0.08,
+              0
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "e2578acb-9802-5dad-be48-cabefb57348e"
+              }
+            }
+          },
+          {
+            "curve": [
+              20,
+              1
+            ],
+            "start": 13,
+            "end": 7,
+            "t": [
+              -0.08,
+              0
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "c5aa3720-ca14-51e4-810b-c47fd9c335c3"
+              }
+            }
+          }
+        ],
+        "vertices": [
+          [
+            0.138,
+            0.02,
+            -0.025
+          ],
+          [
+            0.138,
+            0.045,
+            -0.025
+          ],
+          [
+            0.145,
+            0,
+            -0.025
+          ],
+          [
+            0.145,
+            0.02,
+            -0.025
+          ],
+          [
+            0.08,
+            0,
+            0
+          ],
+          [
+            0.08,
+            0,
+            -0.035
+          ],
+          [
+            0.08,
+            0.02,
+            -0.035
+          ],
+          [
+            0.08,
+            0.02,
+            0
+          ],
+          [
+            0.065,
+            0,
+            -0.05
+          ],
+          [
+            0.065,
+            0.02,
+            -0.05
+          ],
+          [
+            0,
+            0,
+            -0.05
+          ],
+          [
+            0,
+            0.02,
+            -0.05
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0.02,
+            0
+          ]
+        ],
+        "surfaces": [
+          {
+            "type": "cylinder",
+            "cylinder": {
+              "xAxis": [
+                1,
+                0,
+                1.7763568394002568e-15
+              ],
+              "yAxis": [
+                1.7763568394002568e-15,
+                0,
+                -1
+              ],
+              "origin": [
+                0.13000000000000003,
+                0.0325,
+                -0.025000000000000015
+              ],
+              "radius": 0.007999999999999972
+            },
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "8872a738-9eb1-5025-9b1d-501bf0716d92"
+              }
+            }
+          },
+          {
+            "type": "plane",
+            "plane": {
+              "xAxis": [
+                1,
+                0,
+                0
+              ],
+              "yAxis": [
+                0,
+                0,
+                -1
+              ],
+              "origin": [
+                0,
+                0.02,
+                0
+              ]
+            },
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "15babc08-f2f8-5d7e-a5b9-3e976207cb7d"
+              }
+            }
+          },
+          {
+            "type": "plane",
+            "plane": {
+              "xAxis": [
+                1,
+                0,
+                0
+              ],
+              "yAxis": [
+                0,
+                0,
+                -1
+              ],
+              "origin": [
+                0,
+                0.045,
+                0
+              ]
+            },
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "93018d76-8dfe-5fba-887e-4c279cca5ece"
+              }
+            }
+          },
+          {
+            "type": "cylinder",
+            "cylinder": {
+              "xAxis": [
+                1,
+                0,
+                2.3684757858670006e-16
+              ],
+              "yAxis": [
+                2.3684757858670006e-16,
+                0,
+                -1
+              ],
+              "origin": [
+                0.13,
+                0.01,
+                -0.025000000000000005
+              ],
+              "radius": 0.015
+            },
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "87827096-4712-5c7e-9fa8-0c088ec65a03"
+              }
+            }
+          },
+          {
+            "type": "plane",
+            "plane": {
+              "xAxis": [
+                1,
+                0,
+                0
+              ],
+              "yAxis": [
+                0,
+                0,
+                -1
+              ],
+              "origin": [
+                0,
+                0,
+                0
+              ]
+            },
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "cd65f73d-2282-5b22-8533-f78e6a5bb5ca"
+              }
+            }
+          },
+          {
+            "type": "plane",
+            "plane": {
+              "xAxis": [
+                1,
+                0,
+                0
+              ],
+              "yAxis": [
+                0,
+                0,
+                -1
+              ],
+              "origin": [
+                0,
+                0.02,
+                0
+              ]
+            },
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "8079d1db-0c1a-5aab-864c-4ec7cf2863f9"
+              }
+            }
+          },
+          {
+            "type": "plane",
+            "plane": {
+              "xAxis": [
+                0,
+                0,
+                -1
+              ],
+              "yAxis": [
+                0,
+                1,
+                0
+              ],
+              "origin": [
+                0.08,
+                0.01,
+                -0.0175
+              ]
+            },
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "6096fa2d-1c62-5468-a8ae-2c14eb1c06f5"
+              }
+            }
+          },
+          {
+            "type": "plane",
+            "plane": {
+              "xAxis": [
+                -0.7071067811865474,
+                0,
+                -0.7071067811865478
+              ],
+              "yAxis": [
+                0,
+                1,
+                0
+              ],
+              "origin": [
+                0.0725,
+                0.01,
+                -0.0425
+              ]
+            },
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "89c75abd-12b2-5fd2-97aa-d3c082f6f9af"
+              }
+            }
+          },
+          {
+            "type": "plane",
+            "plane": {
+              "xAxis": [
+                -1,
+                0,
+                0
+              ],
+              "yAxis": [
+                0,
+                1,
+                0
+              ],
+              "origin": [
+                0.0325,
+                0.01,
+                -0.05
+              ]
+            },
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "49c20882-0e0a-5dcf-aad6-8d699fb78a5f"
+              }
+            }
+          },
+          {
+            "type": "plane",
+            "plane": {
+              "xAxis": [
+                0,
+                0,
+                1
+              ],
+              "yAxis": [
+                0,
+                1,
+                0
+              ],
+              "origin": [
+                0,
+                0.01,
+                -0.025
+              ]
+            },
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "55081615-983b-5ca6-9b14-6461738b085f"
+              }
+            }
+          },
+          {
+            "type": "plane",
+            "plane": {
+              "xAxis": [
+                1,
+                0,
+                0
+              ],
+              "yAxis": [
+                0,
+                1,
+                0
+              ],
+              "origin": [
+                0.04,
+                0.01,
+                0
+              ]
+            },
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "82f869c0-49f7-5b69-9ef6-fb13a46cd95d"
+              }
+            }
+          },
+          {
+            "type": "plane",
+            "plane": {
+              "xAxis": [
+                1,
+                0,
+                0
+              ],
+              "yAxis": [
+                0,
+                0,
+                -1
+              ],
+              "origin": [
+                0,
+                0,
+                0
+              ]
+            },
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "a695e156-0235-5560-9c52-2e346cac70fa"
+              }
+            }
+          },
+          {
+            "type": "plane",
+            "plane": {
+              "xAxis": [
+                1,
+                0,
+                0
+              ],
+              "yAxis": [
+                0,
+                0,
+                -1
+              ],
+              "origin": [
+                0,
+                0.02,
+                0
+              ]
+            },
+            "extras": {
+              "KITTYCAD": {
+                "uuid": "6853601d-751c-5cd1-9add-14e252e1242f"
+              }
+            }
+          }
+        ],
+        "curves3D": [
+          {
+            "type": "circle",
+            "circle": {
+              "xAxis": [
+                1,
+                0,
+                1.7763568394002568e-15
+              ],
+              "yAxis": [
+                1.7763568394002568e-15,
+                0,
+                -1
+              ],
+              "origin": [
+                0.13000000000000003,
+                0.02,
+                -0.025000000000000015
+              ],
+              "radius": 0.007999999999999972
+            }
+          },
+          {
+            "type": "line",
+            "line": {
+              "origin": [
+                0.138,
+                0.02,
+                -0.025
+              ],
+              "direction": [
+                0,
+                0.9999999999999999,
+                0
+              ]
+            }
+          },
+          {
+            "type": "circle",
+            "circle": {
+              "xAxis": [
+                1,
+                0,
+                1.7763568394002568e-15
+              ],
+              "yAxis": [
+                1.7763568394002568e-15,
+                0,
+                -1
+              ],
+              "origin": [
+                0.13000000000000003,
+                0.045,
+                -0.025000000000000015
+              ],
+              "radius": 0.007999999999999972
+            }
+          },
+          {
+            "type": "circle",
+            "circle": {
+              "xAxis": [
+                1,
+                0,
+                2.3684757858670006e-16
+              ],
+              "yAxis": [
+                2.3684757858670006e-16,
+                0,
+                -1
+              ],
+              "origin": [
+                0.13,
+                0,
+                -0.025000000000000005
+              ],
+              "radius": 0.015
+            }
+          },
+          {
+            "type": "line",
+            "line": {
+              "origin": [
+                0.145,
+                0,
+                -0.025
+              ],
+              "direction": [
+                0,
+                1,
+                0
+              ]
+            }
+          },
+          {
+            "type": "circle",
+            "circle": {
+              "xAxis": [
+                1,
+                0,
+                2.3684757858670006e-16
+              ],
+              "yAxis": [
+                2.3684757858670006e-16,
+                0,
+                -1
+              ],
+              "origin": [
+                0.13,
+                0.02,
+                -0.025000000000000005
+              ],
+              "radius": 0.015
+            }
+          },
+          {
+            "type": "line",
+            "line": {
+              "origin": [
+                0.08,
+                0,
+                0
+              ],
+              "direction": [
+                0,
+                0,
+                -1
+              ]
+            }
+          },
+          {
+            "type": "line",
+            "line": {
+              "origin": [
+                0.08,
+                0,
+                -0.035
+              ],
+              "direction": [
+                0,
+                1,
+                0
+              ]
+            }
+          },
+          {
+            "type": "line",
+            "line": {
+              "origin": [
+                0.08,
+                0.02,
+                0
+              ],
+              "direction": [
+                0,
+                0,
+                -1
+              ]
+            }
+          },
+          {
+            "type": "line",
+            "line": {
+              "origin": [
+                0.08,
+                0,
+                0
+              ],
+              "direction": [
+                0,
+                1,
+                0
+              ]
+            }
+          },
+          {
+            "type": "line",
+            "line": {
+              "origin": [
+                0.08,
+                0,
+                -0.035
+              ],
+              "direction": [
+                -0.7071067811865475,
+                0,
+                -0.7071067811865475
+              ]
+            }
+          },
+          {
+            "type": "line",
+            "line": {
+              "origin": [
+                0.065,
+                0,
+                -0.05
+              ],
+              "direction": [
+                0,
+                1,
+                0
+              ]
+            }
+          },
+          {
+            "type": "line",
+            "line": {
+              "origin": [
+                0.08,
+                0.02,
+                -0.035
+              ],
+              "direction": [
+                -0.7071067811865475,
+                0,
+                -0.7071067811865475
+              ]
+            }
+          },
+          {
+            "type": "line",
+            "line": {
+              "origin": [
+                0.065,
+                0,
+                -0.05
+              ],
+              "direction": [
+                -1,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "type": "line",
+            "line": {
+              "origin": [
+                0,
+                0,
+                -0.05
+              ],
+              "direction": [
+                0,
+                1,
+                0
+              ]
+            }
+          },
+          {
+            "type": "line",
+            "line": {
+              "origin": [
+                0.065,
+                0.02,
+                -0.05
+              ],
+              "direction": [
+                -1,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "type": "line",
+            "line": {
+              "origin": [
+                0,
+                0,
+                -0.05
+              ],
+              "direction": [
+                0,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "type": "line",
+            "line": {
+              "origin": [
+                0,
+                0,
+                0
+              ],
+              "direction": [
+                0,
+                1,
+                0
+              ]
+            }
+          },
+          {
+            "type": "line",
+            "line": {
+              "origin": [
+                0,
+                0.02,
+                -0.05
+              ],
+              "direction": [
+                0,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "type": "line",
+            "line": {
+              "origin": [
+                0,
+                0,
+                0
+              ],
+              "direction": [
+                1,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "type": "line",
+            "line": {
+              "origin": [
+                0,
+                0.02,
+                0
+              ],
+              "direction": [
+                1,
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      },
+      "KITTYCAD_model_based_definition": {
+        "overlays": [
+          {
+            "part": 0,
+            "solid": 0,
+            "textBlocks": [
+              {
+                "content": "REPEATED",
+                "placement": {
+                  "anchor": [
+                    0,
+                    -0.045
+                  ],
+                  "attachment": "center"
+                }
+              }
+            ],
+            "extras": {
+              "KITTYCAD": {
+                "lineHeight": 0.004049999758601188,
+                "precision": 5
+              }
+            }
+          }
+        ]
+      },
+      "KITTYCAD_part": {
+        "parts": [
+          {
+            "solids": [
+              0,
+              1,
+              2
+            ],
+            "id": "067ed736-8554-5b63-8bf6-a3fbc610eb7a"
+          }
+        ]
+      }
+    },
+    "extensionsUsed": [
+      "KITTYCAD_boundary_representation",
+      "KITTYCAD_part"
+    ],
+    "nodes": [
+      {
+        "extensions": {
+          "KITTYCAD_boundary_representation": {
+            "solid": 1
+          }
+        }
+      },
+      {
+        "extensions": {
+          "KITTYCAD_boundary_representation": {
+            "solid": 2
+          }
+        }
+      },
+      {
+        "extensions": {
+          "KITTYCAD_boundary_representation": {
+            "solid": 0
+          }
+        }
+      },
+      {
+        "extensions": {
+          "KITTYCAD_model_based_definition": {
+            "overlay": 0
+          }
+        },
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "scenes": [
+      {
+        "name": "",
+        "nodes": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  "operations": {
+    "0": [
+      {
+        "type": "VariableDeclaration",
+        "name": "textSize",
+        "value": {
+          "type": "Number",
+          "value": 4,
+          "ty": {
+            "type": "Known",
+            "value": {
+              "type": "Length",
+              "value": "mm"
+            }
+          }
+        },
+        "visibility": "default",
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 0
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "sourceRange": [
+          64,
+          67,
+          0
+        ]
+      },
+      {
+        "type": "GroupBegin",
+        "group": {
+          "type": "SketchBlock",
+          "sketchId": 1
+        },
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 1
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "sourceRange": [
+          131,
+          699,
+          0
+        ]
+      },
+      {
+        "type": "StdLibCall",
+        "name": "line",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "start": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "SketchVar",
+                  "value": 0,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "SketchVar",
+                  "value": 0,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            },
+            "sourceRange": [
+              172,
+              190,
+              0
+            ]
+          },
+          "end": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "SketchVar",
+                  "value": 80,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "SketchVar",
+                  "value": 0,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            },
+            "sourceRange": [
+              198,
+              217,
+              0
+            ]
+          }
+        },
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 1
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            },
+            {
+              "type": "SketchBlockBody"
+            },
+            {
+              "type": "SketchBlockBodyItem",
+              "index": 0
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "sourceRange": [
+          159,
+          218,
+          0
+        ]
+      },
+      {
+        "type": "StdLibCall",
+        "name": "line",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "start": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "SketchVar",
+                  "value": 80,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "SketchVar",
+                  "value": 0,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            },
+            "sourceRange": [
+              242,
+              261,
+              0
+            ]
+          },
+          "end": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "SketchVar",
+                  "value": 80,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "SketchVar",
+                  "value": 35,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            },
+            "sourceRange": [
+              269,
+              289,
+              0
+            ]
+          }
+        },
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 1
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            },
+            {
+              "type": "SketchBlockBody"
+            },
+            {
+              "type": "SketchBlockBodyItem",
+              "index": 1
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "sourceRange": [
+          229,
+          290,
+          0
+        ]
+      },
+      {
+        "type": "StdLibCall",
+        "name": "line",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "start": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "SketchVar",
+                  "value": 80,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "SketchVar",
+                  "value": 35,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            },
+            "sourceRange": [
+              315,
+              335,
+              0
+            ]
+          },
+          "end": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "SketchVar",
+                  "value": 65,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "SketchVar",
+                  "value": 50,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            },
+            "sourceRange": [
+              343,
+              363,
+              0
+            ]
+          }
+        },
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 1
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            },
+            {
+              "type": "SketchBlockBody"
+            },
+            {
+              "type": "SketchBlockBodyItem",
+              "index": 2
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "sourceRange": [
+          302,
+          364,
+          0
+        ]
+      },
+      {
+        "type": "StdLibCall",
+        "name": "line",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "start": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "SketchVar",
+                  "value": 65,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "SketchVar",
+                  "value": 50,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            },
+            "sourceRange": [
+              387,
+              407,
+              0
+            ]
+          },
+          "end": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "SketchVar",
+                  "value": 0,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "SketchVar",
+                  "value": 50,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            },
+            "sourceRange": [
+              415,
+              434,
+              0
+            ]
+          }
+        },
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 1
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            },
+            {
+              "type": "SketchBlockBody"
+            },
+            {
+              "type": "SketchBlockBodyItem",
+              "index": 3
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "sourceRange": [
+          374,
+          435,
+          0
+        ]
+      },
+      {
+        "type": "StdLibCall",
+        "name": "line",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "start": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "SketchVar",
+                  "value": 0,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "SketchVar",
+                  "value": 50,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            },
+            "sourceRange": [
+              458,
+              477,
+              0
+            ]
+          },
+          "end": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "SketchVar",
+                  "value": 0,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "SketchVar",
+                  "value": 0,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            },
+            "sourceRange": [
+              485,
+              503,
+              0
+            ]
+          }
+        },
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 1
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            },
+            {
+              "type": "SketchBlockBody"
+            },
+            {
+              "type": "SketchBlockBodyItem",
+              "index": 4
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "sourceRange": [
+          445,
+          504,
+          0
+        ]
+      },
+      {
+        "type": "StdLibCall",
+        "name": "coincident",
+        "unlabeledArg": {
+          "value": {
+            "type": "Array",
+            "value": [
+              {
+                "type": "KclNone"
+              },
+              {
+                "type": "KclNone"
+              }
+            ]
+          },
+          "sourceRange": [
+            518,
+            542,
+            0
+          ]
+        },
+        "labeledArgs": {},
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 1
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            },
+            {
+              "type": "SketchBlockBody"
+            },
+            {
+              "type": "SketchBlockBodyItem",
+              "index": 5
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "sourceRange": [
+          507,
+          543,
+          0
+        ]
+      },
+      {
+        "type": "StdLibCall",
+        "name": "coincident",
+        "unlabeledArg": {
+          "value": {
+            "type": "Array",
+            "value": [
+              {
+                "type": "KclNone"
+              },
+              {
+                "type": "KclNone"
+              }
+            ]
+          },
+          "sourceRange": [
+            557,
+            582,
+            0
+          ]
+        },
+        "labeledArgs": {},
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 1
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            },
+            {
+              "type": "SketchBlockBody"
+            },
+            {
+              "type": "SketchBlockBodyItem",
+              "index": 6
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "sourceRange": [
+          546,
+          583,
+          0
+        ]
+      },
+      {
+        "type": "StdLibCall",
+        "name": "coincident",
+        "unlabeledArg": {
+          "value": {
+            "type": "Array",
+            "value": [
+              {
+                "type": "KclNone"
+              },
+              {
+                "type": "KclNone"
+              }
+            ]
+          },
+          "sourceRange": [
+            597,
+            621,
+            0
+          ]
+        },
+        "labeledArgs": {},
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 1
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            },
+            {
+              "type": "SketchBlockBody"
+            },
+            {
+              "type": "SketchBlockBodyItem",
+              "index": 7
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "sourceRange": [
+          586,
+          622,
+          0
+        ]
+      },
+      {
+        "type": "StdLibCall",
+        "name": "coincident",
+        "unlabeledArg": {
+          "value": {
+            "type": "Array",
+            "value": [
+              {
+                "type": "KclNone"
+              },
+              {
+                "type": "KclNone"
+              }
+            ]
+          },
+          "sourceRange": [
+            636,
+            658,
+            0
+          ]
+        },
+        "labeledArgs": {},
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 1
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            },
+            {
+              "type": "SketchBlockBody"
+            },
+            {
+              "type": "SketchBlockBodyItem",
+              "index": 8
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "sourceRange": [
+          625,
+          659,
+          0
+        ]
+      },
+      {
+        "type": "StdLibCall",
+        "name": "coincident",
+        "unlabeledArg": {
+          "value": {
+            "type": "Array",
+            "value": [
+              {
+                "type": "KclNone"
+              },
+              {
+                "type": "KclNone"
+              }
+            ]
+          },
+          "sourceRange": [
+            673,
+            696,
+            0
+          ]
+        },
+        "labeledArgs": {},
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 1
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            },
+            {
+              "type": "SketchBlockBody"
+            },
+            {
+              "type": "SketchBlockBodyItem",
+              "index": 9
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "sourceRange": [
+          662,
+          697,
+          0
+        ]
+      },
+      {
+        "type": "GroupEnd"
+      },
+      {
+        "type": "StdLibCall",
+        "name": "region",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "point": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": 40,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": 25,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            },
+            "sourceRange": [
+              729,
+              741,
+              0
+            ]
+          },
+          "sketch": {
+            "value": {
+              "type": "Object",
+              "value": {
+                "right": {
+                  "type": "Segment",
+                  "artifact_id": "91226189-7e64-5690-9203-67ee33a6eb03"
+                },
+                "back": {
+                  "type": "Segment",
+                  "artifact_id": "efd1e3b2-5268-50fd-858e-26540f8146e5"
+                },
+                "left": {
+                  "type": "Segment",
+                  "artifact_id": "8a662fcd-9569-5482-8c42-aafff7b3f8d4"
+                },
+                "front": {
+                  "type": "Segment",
+                  "artifact_id": "8868de97-0e2a-52f7-8e1a-8f0671a194e3"
+                },
+                "angled": {
+                  "type": "Segment",
+                  "artifact_id": "bbcd405a-3da3-5b6f-a7b5-95071e3f2d53"
+                },
+                "meta": {
+                  "type": "Object",
+                  "value": {
+                    "sketch": {
+                      "type": "Sketch",
+                      "value": {
+                        "artifactId": "fc1035ae-3877-5cf6-9e94-7e1f3b755966"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "sourceRange": [
+              752,
+              763,
+              0
+            ]
+          }
+        },
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 2
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "sourceRange": [
+          714,
+          764,
+          0
+        ]
+      },
+      {
+        "type": "StdLibCall",
+        "name": "extrude",
+        "unlabeledArg": {
+          "value": {
+            "type": "Sketch",
+            "value": {
+              "artifactId": "eb15cf8e-a943-5fe0-8d78-046893de64b7"
+            }
+          },
+          "sourceRange": [
+            781,
+            792,
+            0
+          ]
+        },
+        "labeledArgs": {
+          "length": {
+            "value": {
+              "type": "Number",
+              "value": 20,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            },
+            "sourceRange": [
+              803,
+              807,
+              0
+            ]
+          },
+          "tagStart": {
+            "value": {
+              "type": "TagDeclarator",
+              "name": "blockBottom"
+            },
+            "sourceRange": [
+              820,
+              832,
+              0
+            ]
+          },
+          "tagEnd": {
+            "value": {
+              "type": "TagDeclarator",
+              "name": "blockTop"
+            },
+            "sourceRange": [
+              843,
+              852,
+              0
+            ]
+          }
+        },
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 3
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "sourceRange": [
+          773,
+          853,
+          0
+        ]
+      },
+      {
+        "type": "GroupBegin",
+        "group": {
+          "type": "SketchBlock",
+          "sketchId": 23
+        },
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 4
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "sourceRange": [
+          947,
+          1050,
+          0
+        ]
+      },
+      {
+        "type": "StdLibCall",
+        "name": "circle",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "start": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "SketchVar",
+                  "value": 145,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "SketchVar",
+                  "value": 25,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            },
+            "sourceRange": [
+              994,
+              1015,
+              0
+            ]
+          },
+          "center": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "SketchVar",
+                  "value": 130,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "SketchVar",
+                  "value": 25,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            },
+            "sourceRange": [
+              1026,
+              1047,
+              0
+            ]
+          }
+        },
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 4
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            },
+            {
+              "type": "SketchBlockBody"
+            },
+            {
+              "type": "SketchBlockBodyItem",
+              "index": 0
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "sourceRange": [
+          979,
+          1048,
+          0
+        ]
+      },
+      {
+        "type": "GroupEnd"
+      },
+      {
+        "type": "StdLibCall",
+        "name": "region",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "segments": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Segment",
+                  "artifact_id": "8accf664-7097-5b74-b4cf-22cfff115a4f"
+                }
+              ]
+            },
+            "sourceRange": [
+              1083,
+              1104,
+              0
+            ]
+          }
+        },
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 5
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            },
+            {
+              "type": "CallKwUnlabeledArg"
+            }
+          ]
+        },
+        "sourceRange": [
+          1065,
+          1105,
+          0
+        ]
+      },
+      {
+        "type": "StdLibCall",
+        "name": "extrude",
+        "unlabeledArg": {
+          "value": {
+            "type": "Sketch",
+            "value": {
+              "artifactId": "eedabccb-e42b-5224-a499-7c2981b239e5"
+            }
+          },
+          "sourceRange": [
+            1065,
+            1105,
+            0
+          ]
+        },
+        "labeledArgs": {
+          "length": {
+            "value": {
+              "type": "Number",
+              "value": 20,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            },
+            "sourceRange": [
+              1116,
+              1120,
+              0
+            ]
+          },
+          "tagEnd": {
+            "value": {
+              "type": "TagDeclarator",
+              "name": "hubTop"
+            },
+            "sourceRange": [
+              1131,
+              1138,
+              0
+            ]
+          }
+        },
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 5
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "sourceRange": [
+          1057,
+          1139,
+          0
+        ]
+      },
+      {
+        "type": "StdLibCall",
+        "name": "offsetPlane",
+        "unlabeledArg": {
+          "value": {
+            "type": "Plane",
+            "artifact_id": "400a2ed4-52ae-5786-967d-7fdba1bd0850"
+          },
+          "sourceRange": [
+            1177,
+            1179,
+            0
+          ]
+        },
+        "labeledArgs": {
+          "offset": {
+            "value": {
+              "type": "Number",
+              "value": 20,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            },
+            "sourceRange": [
+              1190,
+              1194,
+              0
+            ]
+          }
+        },
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 6
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            },
+            {
+              "type": "SketchBlockArgs"
+            }
+          ]
+        },
+        "sourceRange": [
+          1165,
+          1195,
+          0
+        ]
+      },
+      {
+        "type": "GroupBegin",
+        "group": {
+          "type": "SketchBlock",
+          "sketchId": 28
+        },
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 6
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "sourceRange": [
+          1153,
+          1284,
+          0
+        ]
+      },
+      {
+        "type": "StdLibCall",
+        "name": "circle",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "start": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "SketchVar",
+                  "value": 138,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "SketchVar",
+                  "value": 25,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            },
+            "sourceRange": [
+              1228,
+              1249,
+              0
+            ]
+          },
+          "center": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "SketchVar",
+                  "value": 130,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "SketchVar",
+                  "value": 25,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            },
+            "sourceRange": [
+              1260,
+              1281,
+              0
+            ]
+          }
+        },
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 6
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            },
+            {
+              "type": "SketchBlockBody"
+            },
+            {
+              "type": "SketchBlockBodyItem",
+              "index": 0
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "sourceRange": [
+          1213,
+          1282,
+          0
+        ]
+      },
+      {
+        "type": "GroupEnd"
+      },
+      {
+        "type": "StdLibCall",
+        "name": "region",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "segments": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Segment",
+                  "artifact_id": "7d4c814d-f292-503d-a012-68ab58c77524"
+                }
+              ]
+            },
+            "sourceRange": [
+              1317,
+              1338,
+              0
+            ]
+          }
+        },
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 7
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            },
+            {
+              "type": "CallKwUnlabeledArg"
+            }
+          ]
+        },
+        "sourceRange": [
+          1299,
+          1339,
+          0
+        ]
+      },
+      {
+        "type": "StdLibCall",
+        "name": "extrude",
+        "unlabeledArg": {
+          "value": {
+            "type": "Sketch",
+            "value": {
+              "artifactId": "067ed736-8554-5b63-8bf6-a3fbc610eb7a"
+            }
+          },
+          "sourceRange": [
+            1299,
+            1339,
+            0
+          ]
+        },
+        "labeledArgs": {
+          "length": {
+            "value": {
+              "type": "Number",
+              "value": 25,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            },
+            "sourceRange": [
+              1350,
+              1354,
+              0
+            ]
+          },
+          "tagEnd": {
+            "value": {
+              "type": "TagDeclarator",
+              "name": "pinTop"
+            },
+            "sourceRange": [
+              1365,
+              1372,
+              0
+            ]
+          }
+        },
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 7
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "sourceRange": [
+          1291,
+          1373,
+          0
+        ]
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::annotation",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "faces": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "TagIdentifier",
+                  "value": "blockTop",
+                  "artifact_id": "6853601d-751c-5cd1-9add-14e252e1242f"
+                }
+              ]
+            },
+            "sourceRange": [
+              1748,
+              1758,
+              0
+            ]
+          },
+          "annotation": {
+            "value": {
+              "type": "String",
+              "value": "FACE XY"
+            },
+            "sourceRange": [
+              1773,
+              1782,
+              0
+            ]
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "400a2ed4-52ae-5786-967d-7fdba1bd0850"
+            },
+            "sourceRange": [
+              1797,
+              1799,
+              0
+            ]
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": -2,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "cm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": 0.01,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "m"
+                    }
+                  }
+                }
+              ]
+            },
+            "sourceRange": [
+              1817,
+              1830,
+              0
+            ]
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            },
+            "sourceRange": [
+              1843,
+              1846,
+              0
+            ]
+          }
+        },
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 12
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "sourceRange": [
+          1724,
+          1847,
+          0
+        ]
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::annotation",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "edges": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Object",
+                  "value": {
+                    "sideFaces": {
+                      "type": "Array",
+                      "value": [
+                        {
+                          "type": "TagIdentifier",
+                          "value": "perimeter",
+                          "artifact_id": "2258db0c-4e41-5818-9856-c9aee535914a"
+                        },
+                        {
+                          "type": "TagIdentifier",
+                          "value": "pinTop",
+                          "artifact_id": "93018d76-8dfe-5fba-887e-4c279cca5ece"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "sourceRange": [
+              1872,
+              1884,
+              0
+            ]
+          },
+          "annotation": {
+            "value": {
+              "type": "String",
+              "value": "EDGE XY"
+            },
+            "sourceRange": [
+              1899,
+              1908,
+              0
+            ]
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "400a2ed4-52ae-5786-967d-7fdba1bd0850"
+            },
+            "sourceRange": [
+              1923,
+              1925,
+              0
+            ]
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": -2,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "cm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": 0.01,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "m"
+                    }
+                  }
+                }
+              ]
+            },
+            "sourceRange": [
+              1943,
+              1956,
+              0
+            ]
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            },
+            "sourceRange": [
+              1969,
+              1972,
+              0
+            ]
+          }
+        },
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 13
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "sourceRange": [
+          1848,
+          1973,
+          0
+        ]
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::annotation",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "faces": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "TagIdentifier",
+                  "value": "blockTop",
+                  "artifact_id": "6853601d-751c-5cd1-9add-14e252e1242f"
+                }
+              ]
+            },
+            "sourceRange": [
+              1998,
+              2008,
+              0
+            ]
+          },
+          "annotation": {
+            "value": {
+              "type": "String",
+              "value": "FACE XZ"
+            },
+            "sourceRange": [
+              2023,
+              2032,
+              0
+            ]
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "3aeeb2db-cc07-5a1e-840d-baeb34ceb75a"
+            },
+            "sourceRange": [
+              2047,
+              2049,
+              0
+            ]
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": -2,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "cm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": 0.01,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "m"
+                    }
+                  }
+                }
+              ]
+            },
+            "sourceRange": [
+              2067,
+              2080,
+              0
+            ]
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            },
+            "sourceRange": [
+              2093,
+              2096,
+              0
+            ]
+          }
+        },
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 14
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "sourceRange": [
+          1974,
+          2097,
+          0
+        ]
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::annotation",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "edges": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Object",
+                  "value": {
+                    "sideFaces": {
+                      "type": "Array",
+                      "value": [
+                        {
+                          "type": "TagIdentifier",
+                          "value": "perimeter",
+                          "artifact_id": "2258db0c-4e41-5818-9856-c9aee535914a"
+                        },
+                        {
+                          "type": "TagIdentifier",
+                          "value": "pinTop",
+                          "artifact_id": "93018d76-8dfe-5fba-887e-4c279cca5ece"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "sourceRange": [
+              2122,
+              2134,
+              0
+            ]
+          },
+          "annotation": {
+            "value": {
+              "type": "String",
+              "value": "EDGE XZ"
+            },
+            "sourceRange": [
+              2149,
+              2158,
+              0
+            ]
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "3aeeb2db-cc07-5a1e-840d-baeb34ceb75a"
+            },
+            "sourceRange": [
+              2173,
+              2175,
+              0
+            ]
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": -2,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "cm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": 0.01,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "m"
+                    }
+                  }
+                }
+              ]
+            },
+            "sourceRange": [
+              2193,
+              2206,
+              0
+            ]
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            },
+            "sourceRange": [
+              2219,
+              2222,
+              0
+            ]
+          }
+        },
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 15
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "sourceRange": [
+          2098,
+          2223,
+          0
+        ]
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::annotation",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "faces": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "TagIdentifier",
+                  "value": "blockTop",
+                  "artifact_id": "6853601d-751c-5cd1-9add-14e252e1242f"
+                }
+              ]
+            },
+            "sourceRange": [
+              2248,
+              2258,
+              0
+            ]
+          },
+          "annotation": {
+            "value": {
+              "type": "String",
+              "value": "FACE YZ"
+            },
+            "sourceRange": [
+              2273,
+              2282,
+              0
+            ]
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "7c4571e0-7b14-576f-a82e-22280b05874d"
+            },
+            "sourceRange": [
+              2297,
+              2299,
+              0
+            ]
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": -2,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "cm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": 0.01,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "m"
+                    }
+                  }
+                }
+              ]
+            },
+            "sourceRange": [
+              2317,
+              2330,
+              0
+            ]
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            },
+            "sourceRange": [
+              2343,
+              2346,
+              0
+            ]
+          }
+        },
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 16
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "sourceRange": [
+          2224,
+          2347,
+          0
+        ]
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::annotation",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "edges": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Object",
+                  "value": {
+                    "sideFaces": {
+                      "type": "Array",
+                      "value": [
+                        {
+                          "type": "TagIdentifier",
+                          "value": "perimeter",
+                          "artifact_id": "2258db0c-4e41-5818-9856-c9aee535914a"
+                        },
+                        {
+                          "type": "TagIdentifier",
+                          "value": "pinTop",
+                          "artifact_id": "93018d76-8dfe-5fba-887e-4c279cca5ece"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "sourceRange": [
+              2372,
+              2384,
+              0
+            ]
+          },
+          "annotation": {
+            "value": {
+              "type": "String",
+              "value": "EDGE YZ"
+            },
+            "sourceRange": [
+              2399,
+              2408,
+              0
+            ]
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "7c4571e0-7b14-576f-a82e-22280b05874d"
+            },
+            "sourceRange": [
+              2423,
+              2425,
+              0
+            ]
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": -2,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "cm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": 0.01,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "m"
+                    }
+                  }
+                }
+              ]
+            },
+            "sourceRange": [
+              2443,
+              2456,
+              0
+            ]
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            },
+            "sourceRange": [
+              2469,
+              2472,
+              0
+            ]
+          }
+        },
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 17
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "sourceRange": [
+          2348,
+          2473,
+          0
+        ]
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::annotation",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "faces": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "TagIdentifier",
+                  "value": "blockTop",
+                  "artifact_id": "6853601d-751c-5cd1-9add-14e252e1242f"
+                }
+              ]
+            },
+            "sourceRange": [
+              2498,
+              2508,
+              0
+            ]
+          },
+          "annotation": {
+            "value": {
+              "type": "String",
+              "value": "REPEATED"
+            },
+            "sourceRange": [
+              2523,
+              2533,
+              0
+            ]
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "400a2ed4-52ae-5786-967d-7fdba1bd0850"
+            },
+            "sourceRange": [
+              2548,
+              2550,
+              0
+            ]
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": 10,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": 20,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            },
+            "sourceRange": [
+              2568,
+              2580,
+              0
+            ]
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            },
+            "sourceRange": [
+              2593,
+              2596,
+              0
+            ]
+          }
+        },
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 18
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "sourceRange": [
+          2474,
+          2597,
+          0
+        ]
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::annotation",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "faces": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "TagIdentifier",
+                  "value": "blockTop",
+                  "artifact_id": "6853601d-751c-5cd1-9add-14e252e1242f"
+                }
+              ]
+            },
+            "sourceRange": [
+              2622,
+              2632,
+              0
+            ]
+          },
+          "annotation": {
+            "value": {
+              "type": "String",
+              "value": "REPEATED"
+            },
+            "sourceRange": [
+              2647,
+              2657,
+              0
+            ]
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "400a2ed4-52ae-5786-967d-7fdba1bd0850"
+            },
+            "sourceRange": [
+              2672,
+              2674,
+              0
+            ]
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": -30,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": 40,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            },
+            "sourceRange": [
+              2692,
+              2705,
+              0
+            ]
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            },
+            "sourceRange": [
+              2718,
+              2721,
+              0
+            ]
+          }
+        },
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 19
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "sourceRange": [
+          2598,
+          2722,
+          0
+        ]
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::annotation",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "faces": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "TagIdentifier",
+                  "value": "blockTop",
+                  "artifact_id": "6853601d-751c-5cd1-9add-14e252e1242f"
+                },
+                {
+                  "type": "TagIdentifier",
+                  "value": "hubTop",
+                  "artifact_id": "8079d1db-0c1a-5aab-864c-4ec7cf2863f9"
+                }
+              ]
+            },
+            "sourceRange": [
+              2747,
+              2765,
+              0
+            ]
+          },
+          "edges": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Object",
+                  "value": {
+                    "sideFaces": {
+                      "type": "Array",
+                      "value": [
+                        {
+                          "type": "TagIdentifier",
+                          "value": "perimeter",
+                          "artifact_id": "2258db0c-4e41-5818-9856-c9aee535914a"
+                        },
+                        {
+                          "type": "TagIdentifier",
+                          "value": "pinTop",
+                          "artifact_id": "93018d76-8dfe-5fba-887e-4c279cca5ece"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "sourceRange": [
+              2775,
+              2787,
+              0
+            ]
+          },
+          "annotation": {
+            "value": {
+              "type": "String",
+              "value": "MULTIPLE TARGETS"
+            },
+            "sourceRange": [
+              2802,
+              2820,
+              0
+            ]
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "3aeeb2db-cc07-5a1e-840d-baeb34ceb75a"
+            },
+            "sourceRange": [
+              2835,
+              2837,
+              0
+            ]
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            },
+            "sourceRange": [
+              2850,
+              2853,
+              0
+            ]
+          }
+        },
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 20
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "sourceRange": [
+          2723,
+          2854,
+          0
+        ]
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::note",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "note": {
+            "value": {
+              "type": "String",
+              "value": "REPEATED"
+            },
+            "sourceRange": [
+              2872,
+              2882,
+              0
+            ]
+          },
+          "framePlane": {
+            "value": {
+              "type": "Plane",
+              "artifact_id": "400a2ed4-52ae-5786-967d-7fdba1bd0850"
+            },
+            "sourceRange": [
+              2897,
+              2899,
+              0
+            ]
+          },
+          "framePosition": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Number",
+                  "value": 0,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                },
+                {
+                  "type": "Number",
+                  "value": -45,
+                  "ty": {
+                    "type": "Known",
+                    "value": {
+                      "type": "Length",
+                      "value": "mm"
+                    }
+                  }
+                }
+              ]
+            },
+            "sourceRange": [
+              2917,
+              2929,
+              0
+            ]
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            },
+            "sourceRange": [
+              2942,
+              2945,
+              0
+            ]
+          }
+        },
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 21
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "sourceRange": [
+          2855,
+          2946,
+          0
+        ]
+      },
+      {
+        "type": "StdLibCall",
+        "name": "gdt::annotation",
+        "unlabeledArg": null,
+        "labeledArgs": {
+          "faces": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "TagIdentifier",
+                  "value": "blockTop",
+                  "artifact_id": "6853601d-751c-5cd1-9add-14e252e1242f"
+                }
+              ]
+            },
+            "sourceRange": [
+              2987,
+              2997,
+              0
+            ]
+          },
+          "edges": {
+            "value": {
+              "type": "Array",
+              "value": [
+                {
+                  "type": "Object",
+                  "value": {
+                    "sideFaces": {
+                      "type": "Array",
+                      "value": [
+                        {
+                          "type": "TagIdentifier",
+                          "value": "perimeter",
+                          "artifact_id": "2258db0c-4e41-5818-9856-c9aee535914a"
+                        },
+                        {
+                          "type": "TagIdentifier",
+                          "value": "pinTop",
+                          "artifact_id": "93018d76-8dfe-5fba-887e-4c279cca5ece"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "sourceRange": [
+              3007,
+              3019,
+              0
+            ]
+          },
+          "annotation": {
+            "value": {
+              "type": "String",
+              "value": "HIDDEN LEADER"
+            },
+            "sourceRange": [
+              3034,
+              3049,
+              0
+            ]
+          },
+          "fontSize": {
+            "value": {
+              "type": "Number",
+              "value": 4,
+              "ty": {
+                "type": "Known",
+                "value": {
+                  "type": "Length",
+                  "value": "mm"
+                }
+              }
+            },
+            "sourceRange": [
+              3062,
+              3065,
+              0
+            ]
+          }
+        },
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 22
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "sourceRange": [
+          2963,
+          3066,
+          0
+        ]
+      },
+      {
+        "type": "StdLibCall",
+        "name": "hide",
+        "unlabeledArg": {
+          "value": {
+            "type": "Array",
+            "value": [
+              {
+                "type": "GdtAnnotation",
+                "artifact_id": "d5eaf678-0440-563f-ac19-e473850b9270"
+              },
+              {
+                "type": "GdtAnnotation",
+                "artifact_id": "4af1ad3f-3b75-5b4f-bc50-687a353931be"
+              }
+            ]
+          },
+          "sourceRange": [
+            3072,
+            3085,
+            0
+          ]
+        },
+        "labeledArgs": {},
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 23
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "sourceRange": [
+          3067,
+          3086,
+          0
+        ]
+      }
+    ],
+    "1": [
+      {
+        "type": "VariableDeclaration",
+        "name": "START",
+        "value": {
+          "type": "String",
+          "value": "start"
+        },
+        "visibility": "export",
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 24
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "sourceRange": [
+          2287,
+          2306,
+          1
+        ]
+      },
+      {
+        "type": "VariableDeclaration",
+        "name": "END",
+        "value": {
+          "type": "String",
+          "value": "end"
+        },
+        "visibility": "export",
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 25
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "sourceRange": [
+          2413,
+          2430,
+          1
+        ]
+      },
+      {
+        "type": "VariableDeclaration",
+        "name": "NEW",
+        "value": {
+          "type": "String",
+          "value": "new"
+        },
+        "visibility": "export",
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 26
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "sourceRange": [
+          2506,
+          2519,
+          1
+        ]
+      },
+      {
+        "type": "VariableDeclaration",
+        "name": "MERGE",
+        "value": {
+          "type": "String",
+          "value": "merge"
+        },
+        "visibility": "export",
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 27
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "sourceRange": [
+          2675,
+          2690,
+          1
+        ]
+      },
+      {
+        "type": "VariableDeclaration",
+        "name": "SOLID",
+        "value": {
+          "type": "String",
+          "value": "solid"
+        },
+        "visibility": "export",
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 28
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "sourceRange": [
+          2798,
+          2813,
+          1
+        ]
+      },
+      {
+        "type": "VariableDeclaration",
+        "name": "SURFACE",
+        "value": {
+          "type": "String",
+          "value": "surface"
+        },
+        "visibility": "export",
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 29
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "sourceRange": [
+          2946,
+          2963,
+          1
+        ]
+      },
+      {
+        "type": "VariableDeclaration",
+        "name": "CCW",
+        "value": {
+          "type": "String",
+          "value": "ccw"
+        },
+        "visibility": "export",
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 30
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "sourceRange": [
+          3049,
+          3062,
+          1
+        ]
+      },
+      {
+        "type": "VariableDeclaration",
+        "name": "CW",
+        "value": {
+          "type": "String",
+          "value": "cw"
+        },
+        "visibility": "export",
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 31
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "sourceRange": [
+          3140,
+          3152,
+          1
+        ]
+      }
+    ],
+    "2": [],
+    "3": [],
+    "6": [],
+    "7": [
+      {
+        "type": "VariableDeclaration",
+        "name": "PI",
+        "value": {
+          "type": "Number",
+          "value": 3.141592653589793,
+          "ty": {
+            "type": "Unknown"
+          }
+        },
+        "visibility": "export",
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 1
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "sourceRange": [
+          1114,
+          1153,
+          7
+        ]
+      },
+      {
+        "type": "VariableDeclaration",
+        "name": "E",
+        "value": {
+          "type": "Number",
+          "value": 2.718281828459045,
+          "ty": {
+            "type": "Known",
+            "value": {
+              "type": "Count"
+            }
+          }
+        },
+        "visibility": "export",
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 2
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "sourceRange": [
+          1497,
+          1535,
+          7
+        ]
+      },
+      {
+        "type": "VariableDeclaration",
+        "name": "TAU",
+        "value": {
+          "type": "Number",
+          "value": 6.283185307179586,
+          "ty": {
+            "type": "Known",
+            "value": {
+              "type": "Count"
+            }
+          }
+        },
+        "visibility": "export",
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 3
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "sourceRange": [
+          1909,
+          1947,
+          7
+        ]
+      }
+    ],
+    "8": [],
+    "9": [],
+    "10": [],
+    "17": [],
+    "19": []
+  },
+  "graph": {
+    "f7696437-0c54-515c-9a57-315967ca9a9d": {
+      "type": "plane",
+      "codeRef": {
+        "range": [
+          131,
+          699,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 1
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "pathToNode": []
+      },
+      "planeInfo": {
+        "origin": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "units": "mm"
+        },
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0,
+          "units": null
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "units": null
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1,
+          "units": null
+        }
+      }
+    },
+    "fc1035ae-3877-5cf6-9e94-7e1f3b755966": {
+      "type": "path",
+      "codeRef": {
+        "range": [
+          131,
+          699,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 1
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "pathToNode": []
+      }
+    },
+    "8868de97-0e2a-52f7-8e1a-8f0671a194e3": {
+      "type": "segment",
+      "pathId": "fc1035ae-3877-5cf6-9e94-7e1f3b755966",
+      "codeRef": {
+        "range": [
+          159,
+          218,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 1
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            },
+            {
+              "type": "SketchBlockBody"
+            },
+            {
+              "type": "SketchBlockBodyItem",
+              "index": 0
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "pathToNode": []
+      },
+      "commonSurfaceIds": []
+    },
+    "91226189-7e64-5690-9203-67ee33a6eb03": {
+      "type": "segment",
+      "pathId": "fc1035ae-3877-5cf6-9e94-7e1f3b755966",
+      "codeRef": {
+        "range": [
+          229,
+          290,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 1
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            },
+            {
+              "type": "SketchBlockBody"
+            },
+            {
+              "type": "SketchBlockBodyItem",
+              "index": 1
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "pathToNode": []
+      },
+      "commonSurfaceIds": []
+    },
+    "bbcd405a-3da3-5b6f-a7b5-95071e3f2d53": {
+      "type": "segment",
+      "pathId": "fc1035ae-3877-5cf6-9e94-7e1f3b755966",
+      "codeRef": {
+        "range": [
+          302,
+          364,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 1
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            },
+            {
+              "type": "SketchBlockBody"
+            },
+            {
+              "type": "SketchBlockBodyItem",
+              "index": 2
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "pathToNode": []
+      },
+      "commonSurfaceIds": []
+    },
+    "efd1e3b2-5268-50fd-858e-26540f8146e5": {
+      "type": "segment",
+      "pathId": "fc1035ae-3877-5cf6-9e94-7e1f3b755966",
+      "codeRef": {
+        "range": [
+          374,
+          435,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 1
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            },
+            {
+              "type": "SketchBlockBody"
+            },
+            {
+              "type": "SketchBlockBodyItem",
+              "index": 3
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "pathToNode": []
+      },
+      "commonSurfaceIds": []
+    },
+    "8a662fcd-9569-5482-8c42-aafff7b3f8d4": {
+      "type": "segment",
+      "pathId": "fc1035ae-3877-5cf6-9e94-7e1f3b755966",
+      "codeRef": {
+        "range": [
+          445,
+          504,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 1
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            },
+            {
+              "type": "SketchBlockBody"
+            },
+            {
+              "type": "SketchBlockBodyItem",
+              "index": 4
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "pathToNode": []
+      },
+      "commonSurfaceIds": []
+    },
+    "eb15cf8e-a943-5fe0-8d78-046893de64b7": {
+      "type": "path",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c",
+      "codeRef": {
+        "range": [
+          714,
+          764,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 2
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "pathToNode": []
+      }
+    },
+    "e2578acb-9802-5dad-be48-cabefb57348e": {
+      "type": "segment",
+      "pathId": "eb15cf8e-a943-5fe0-8d78-046893de64b7",
+      "surfaceId": "82f869c0-49f7-5b69-9ef6-fb13a46cd95d",
+      "codeRef": {
+        "range": [
+          714,
+          764,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 2
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "pathToNode": []
+      },
+      "commonSurfaceIds": [
+        "82f869c0-49f7-5b69-9ef6-fb13a46cd95d",
+        "a695e156-0235-5560-9c52-2e346cac70fa"
+      ]
+    },
+    "51362daf-a6a5-5e9a-9c4a-e416e6fbbb76": {
+      "type": "segment",
+      "pathId": "eb15cf8e-a943-5fe0-8d78-046893de64b7",
+      "surfaceId": "6096fa2d-1c62-5468-a8ae-2c14eb1c06f5",
+      "codeRef": {
+        "range": [
+          714,
+          764,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 2
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "pathToNode": []
+      },
+      "commonSurfaceIds": [
+        "6096fa2d-1c62-5468-a8ae-2c14eb1c06f5",
+        "a695e156-0235-5560-9c52-2e346cac70fa"
+      ]
+    },
+    "2a614cd2-f2e3-5062-8a89-c9006926aaa7": {
+      "type": "segment",
+      "pathId": "eb15cf8e-a943-5fe0-8d78-046893de64b7",
+      "surfaceId": "89c75abd-12b2-5fd2-97aa-d3c082f6f9af",
+      "codeRef": {
+        "range": [
+          714,
+          764,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 2
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "pathToNode": []
+      },
+      "commonSurfaceIds": [
+        "89c75abd-12b2-5fd2-97aa-d3c082f6f9af",
+        "a695e156-0235-5560-9c52-2e346cac70fa"
+      ]
+    },
+    "34db5201-0f75-508f-804e-106ad360604d": {
+      "type": "segment",
+      "pathId": "eb15cf8e-a943-5fe0-8d78-046893de64b7",
+      "surfaceId": "49c20882-0e0a-5dcf-aad6-8d699fb78a5f",
+      "codeRef": {
+        "range": [
+          714,
+          764,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 2
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "pathToNode": []
+      },
+      "commonSurfaceIds": [
+        "49c20882-0e0a-5dcf-aad6-8d699fb78a5f",
+        "a695e156-0235-5560-9c52-2e346cac70fa"
+      ]
+    },
+    "05207b79-1c85-57fe-9e12-22116b1994db": {
+      "type": "segment",
+      "pathId": "eb15cf8e-a943-5fe0-8d78-046893de64b7",
+      "surfaceId": "55081615-983b-5ca6-9b14-6461738b085f",
+      "codeRef": {
+        "range": [
+          714,
+          764,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 2
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "pathToNode": []
+      },
+      "commonSurfaceIds": [
+        "55081615-983b-5ca6-9b14-6461738b085f",
+        "a695e156-0235-5560-9c52-2e346cac70fa"
+      ]
+    },
+    "1173902c-36a4-51e4-ba62-e51739ec2a5c": {
+      "type": "sweep",
+      "pathId": "eb15cf8e-a943-5fe0-8d78-046893de64b7",
+      "codeRef": {
+        "range": [
+          773,
+          853,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 3
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "pathToNode": []
+      }
+    },
+    "6096fa2d-1c62-5468-a8ae-2c14eb1c06f5": {
+      "type": "wall",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c"
+    },
+    "89c75abd-12b2-5fd2-97aa-d3c082f6f9af": {
+      "type": "wall",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c"
+    },
+    "49c20882-0e0a-5dcf-aad6-8d699fb78a5f": {
+      "type": "wall",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c"
+    },
+    "55081615-983b-5ca6-9b14-6461738b085f": {
+      "type": "wall",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c"
+    },
+    "82f869c0-49f7-5b69-9ef6-fb13a46cd95d": {
+      "type": "wall",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c"
+    },
+    "a695e156-0235-5560-9c52-2e346cac70fa": {
+      "type": "cap",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c"
+    },
+    "6853601d-751c-5cd1-9add-14e252e1242f": {
+      "type": "cap",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c"
+    },
+    "1502642b-32a2-5992-97b7-6fa67d6a2e7e": {
+      "type": "sweepEdge",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c",
+      "commonSurfaceIds": [
+        "6096fa2d-1c62-5468-a8ae-2c14eb1c06f5",
+        "6853601d-751c-5cd1-9add-14e252e1242f"
+      ]
+    },
+    "28f7791a-5f48-5065-b727-81d4acd6d2f1": {
+      "type": "sweepEdge",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c",
+      "commonSurfaceIds": [
+        "6096fa2d-1c62-5468-a8ae-2c14eb1c06f5",
+        "82f869c0-49f7-5b69-9ef6-fb13a46cd95d"
+      ]
+    },
+    "14d66640-7eba-52be-8b44-4ec661a48fe4": {
+      "type": "sweepEdge",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c",
+      "commonSurfaceIds": [
+        "89c75abd-12b2-5fd2-97aa-d3c082f6f9af",
+        "6853601d-751c-5cd1-9add-14e252e1242f"
+      ]
+    },
+    "98ff084b-a146-53e8-9d87-3d8dac0c0173": {
+      "type": "sweepEdge",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c",
+      "commonSurfaceIds": [
+        "6096fa2d-1c62-5468-a8ae-2c14eb1c06f5",
+        "89c75abd-12b2-5fd2-97aa-d3c082f6f9af"
+      ]
+    },
+    "cb7c3259-26da-563c-aad8-d5c90773abdb": {
+      "type": "sweepEdge",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c",
+      "commonSurfaceIds": [
+        "49c20882-0e0a-5dcf-aad6-8d699fb78a5f",
+        "6853601d-751c-5cd1-9add-14e252e1242f"
+      ]
+    },
+    "5c7987ee-4b40-5fcc-acce-5e1dca5b1f32": {
+      "type": "sweepEdge",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c",
+      "commonSurfaceIds": [
+        "89c75abd-12b2-5fd2-97aa-d3c082f6f9af",
+        "49c20882-0e0a-5dcf-aad6-8d699fb78a5f"
+      ]
+    },
+    "984dc30b-c732-5023-924f-932f78da2132": {
+      "type": "sweepEdge",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c",
+      "commonSurfaceIds": [
+        "55081615-983b-5ca6-9b14-6461738b085f",
+        "6853601d-751c-5cd1-9add-14e252e1242f"
+      ]
+    },
+    "0d83e72b-d210-5d4d-a253-f904e4e9d747": {
+      "type": "sweepEdge",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c",
+      "commonSurfaceIds": [
+        "49c20882-0e0a-5dcf-aad6-8d699fb78a5f",
+        "55081615-983b-5ca6-9b14-6461738b085f"
+      ]
+    },
+    "c5aa3720-ca14-51e4-810b-c47fd9c335c3": {
+      "type": "sweepEdge",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c",
+      "commonSurfaceIds": [
+        "82f869c0-49f7-5b69-9ef6-fb13a46cd95d",
+        "6853601d-751c-5cd1-9add-14e252e1242f"
+      ]
+    },
+    "c1a7c506-6610-528a-8ac9-95478cb52655": {
+      "type": "sweepEdge",
+      "sweepId": "1173902c-36a4-51e4-ba62-e51739ec2a5c",
+      "commonSurfaceIds": [
+        "55081615-983b-5ca6-9b14-6461738b085f",
+        "82f869c0-49f7-5b69-9ef6-fb13a46cd95d"
+      ]
+    },
+    "cc87388f-5797-5adb-95fb-8f68e65f73c1": {
+      "type": "plane",
+      "codeRef": {
+        "range": [
+          947,
+          1050,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 4
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "pathToNode": []
+      },
+      "planeInfo": {
+        "origin": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "units": "mm"
+        },
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0,
+          "units": null
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "units": null
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1,
+          "units": null
+        }
+      }
+    },
+    "6023bee8-3980-5182-88ac-ac06420ce00f": {
+      "type": "path",
+      "codeRef": {
+        "range": [
+          947,
+          1050,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 4
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "pathToNode": []
+      }
+    },
+    "8accf664-7097-5b74-b4cf-22cfff115a4f": {
+      "type": "segment",
+      "pathId": "6023bee8-3980-5182-88ac-ac06420ce00f",
+      "codeRef": {
+        "range": [
+          979,
+          1048,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 4
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            },
+            {
+              "type": "SketchBlockBody"
+            },
+            {
+              "type": "SketchBlockBodyItem",
+              "index": 0
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "pathToNode": []
+      },
+      "commonSurfaceIds": []
+    },
+    "eedabccb-e42b-5224-a499-7c2981b239e5": {
+      "type": "path",
+      "sweepId": "c4fac378-d3df-5505-98c1-308b81b0fd96",
+      "codeRef": {
+        "range": [
+          1065,
+          1105,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 5
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            },
+            {
+              "type": "CallKwUnlabeledArg"
+            }
+          ]
+        },
+        "pathToNode": []
+      }
+    },
+    "de06675a-22ea-58f0-8413-18c53d9c17f9": {
+      "type": "segment",
+      "pathId": "eedabccb-e42b-5224-a499-7c2981b239e5",
+      "surfaceId": "87827096-4712-5c7e-9fa8-0c088ec65a03",
+      "codeRef": {
+        "range": [
+          1065,
+          1105,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 5
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            },
+            {
+              "type": "CallKwUnlabeledArg"
+            }
+          ]
+        },
+        "pathToNode": []
+      },
+      "commonSurfaceIds": [
+        "87827096-4712-5c7e-9fa8-0c088ec65a03",
+        "cd65f73d-2282-5b22-8533-f78e6a5bb5ca"
+      ]
+    },
+    "c4fac378-d3df-5505-98c1-308b81b0fd96": {
+      "type": "sweep",
+      "pathId": "eedabccb-e42b-5224-a499-7c2981b239e5",
+      "codeRef": {
+        "range": [
+          1057,
+          1139,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 5
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "pathToNode": []
+      }
+    },
+    "87827096-4712-5c7e-9fa8-0c088ec65a03": {
+      "type": "wall",
+      "sweepId": "c4fac378-d3df-5505-98c1-308b81b0fd96"
+    },
+    "cd65f73d-2282-5b22-8533-f78e6a5bb5ca": {
+      "type": "cap",
+      "sweepId": "c4fac378-d3df-5505-98c1-308b81b0fd96"
+    },
+    "8079d1db-0c1a-5aab-864c-4ec7cf2863f9": {
+      "type": "cap",
+      "sweepId": "c4fac378-d3df-5505-98c1-308b81b0fd96"
+    },
+    "7337cce0-8c11-5e1e-8fac-6baaf617fc94": {
+      "type": "sweepEdge",
+      "sweepId": "c4fac378-d3df-5505-98c1-308b81b0fd96",
+      "commonSurfaceIds": [
+        "87827096-4712-5c7e-9fa8-0c088ec65a03",
+        "8079d1db-0c1a-5aab-864c-4ec7cf2863f9"
+      ]
+    },
+    "1c6f50c3-356c-5146-a59c-e8fc7a45aaae": {
+      "type": "sweepEdge",
+      "sweepId": "c4fac378-d3df-5505-98c1-308b81b0fd96",
+      "commonSurfaceIds": [
+        "87827096-4712-5c7e-9fa8-0c088ec65a03",
+        "87827096-4712-5c7e-9fa8-0c088ec65a03"
+      ]
+    },
+    "cf3baf1a-5582-5a3b-97c6-f5beb1dcc1a7": {
+      "type": "plane",
+      "codeRef": {
+        "range": [
+          1165,
+          1195,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 6
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            },
+            {
+              "type": "SketchBlockArgs"
+            }
+          ]
+        },
+        "pathToNode": []
+      },
+      "planeInfo": {
+        "origin": {
+          "x": 0,
+          "y": 0,
+          "z": 20,
+          "units": "mm"
+        },
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0,
+          "units": null
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "units": null
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1,
+          "units": null
+        }
+      }
+    },
+    "ad4b4be8-b535-5c5c-bc14-07fc0c74a448": {
+      "type": "path",
+      "codeRef": {
+        "range": [
+          1153,
+          1284,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 6
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "pathToNode": []
+      }
+    },
+    "7d4c814d-f292-503d-a012-68ab58c77524": {
+      "type": "segment",
+      "pathId": "ad4b4be8-b535-5c5c-bc14-07fc0c74a448",
+      "codeRef": {
+        "range": [
+          1213,
+          1282,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 6
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            },
+            {
+              "type": "SketchBlockBody"
+            },
+            {
+              "type": "SketchBlockBodyItem",
+              "index": 0
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "pathToNode": []
+      },
+      "commonSurfaceIds": []
+    },
+    "067ed736-8554-5b63-8bf6-a3fbc610eb7a": {
+      "type": "path",
+      "sweepId": "372890e3-2e6c-58b4-9c42-35f8d38804dc",
+      "codeRef": {
+        "range": [
+          1299,
+          1339,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 7
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            },
+            {
+              "type": "CallKwUnlabeledArg"
+            }
+          ]
+        },
+        "pathToNode": []
+      }
+    },
+    "2258db0c-4e41-5818-9856-c9aee535914a": {
+      "type": "segment",
+      "pathId": "067ed736-8554-5b63-8bf6-a3fbc610eb7a",
+      "surfaceId": "8872a738-9eb1-5025-9b1d-501bf0716d92",
+      "codeRef": {
+        "range": [
+          1299,
+          1339,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 7
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            },
+            {
+              "type": "CallKwUnlabeledArg"
+            }
+          ]
+        },
+        "pathToNode": []
+      },
+      "commonSurfaceIds": [
+        "8872a738-9eb1-5025-9b1d-501bf0716d92",
+        "15babc08-f2f8-5d7e-a5b9-3e976207cb7d"
+      ]
+    },
+    "372890e3-2e6c-58b4-9c42-35f8d38804dc": {
+      "type": "sweep",
+      "pathId": "067ed736-8554-5b63-8bf6-a3fbc610eb7a",
+      "codeRef": {
+        "range": [
+          1291,
+          1373,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 7
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "pathToNode": []
+      }
+    },
+    "8872a738-9eb1-5025-9b1d-501bf0716d92": {
+      "type": "wall",
+      "sweepId": "372890e3-2e6c-58b4-9c42-35f8d38804dc"
+    },
+    "15babc08-f2f8-5d7e-a5b9-3e976207cb7d": {
+      "type": "cap",
+      "sweepId": "372890e3-2e6c-58b4-9c42-35f8d38804dc"
+    },
+    "93018d76-8dfe-5fba-887e-4c279cca5ece": {
+      "type": "cap",
+      "sweepId": "372890e3-2e6c-58b4-9c42-35f8d38804dc"
+    },
+    "e695934f-c6d4-5515-b481-ffb43c5e54fc": {
+      "type": "sweepEdge",
+      "sweepId": "372890e3-2e6c-58b4-9c42-35f8d38804dc",
+      "commonSurfaceIds": [
+        "8872a738-9eb1-5025-9b1d-501bf0716d92",
+        "93018d76-8dfe-5fba-887e-4c279cca5ece"
+      ]
+    },
+    "7f5e0258-b0d7-594d-b457-06f60d920553": {
+      "type": "sweepEdge",
+      "sweepId": "372890e3-2e6c-58b4-9c42-35f8d38804dc",
+      "commonSurfaceIds": [
+        "8872a738-9eb1-5025-9b1d-501bf0716d92",
+        "8872a738-9eb1-5025-9b1d-501bf0716d92"
+      ]
+    },
+    "c5b43f3a-de89-5e69-93ff-c926dbe3c139": {
+      "type": "plane",
+      "codeRef": {
+        "range": [
+          1724,
+          1847,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 12
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "pathToNode": []
+      },
+      "planeInfo": {
+        "origin": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "units": "mm"
+        },
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0,
+          "units": null
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "units": null
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1,
+          "units": null
+        }
+      }
+    },
+    "fc8b23af-e276-5b5c-a7c2-b40c2f8d3f71": {
+      "type": "plane",
+      "codeRef": {
+        "range": [
+          1848,
+          1973,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 13
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "pathToNode": []
+      },
+      "planeInfo": {
+        "origin": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "units": "mm"
+        },
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0,
+          "units": null
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "units": null
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1,
+          "units": null
+        }
+      }
+    },
+    "0d2fa0a7-0d7c-5dcf-b9b9-f7010642f7b0": {
+      "type": "plane",
+      "codeRef": {
+        "range": [
+          1974,
+          2097,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 14
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "pathToNode": []
+      },
+      "planeInfo": {
+        "origin": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "units": "mm"
+        },
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0,
+          "units": null
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1,
+          "units": null
+        },
+        "zAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0,
+          "units": null
+        }
+      }
+    },
+    "468f6520-a683-5392-9492-de009fdcddef": {
+      "type": "plane",
+      "codeRef": {
+        "range": [
+          2098,
+          2223,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 15
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "pathToNode": []
+      },
+      "planeInfo": {
+        "origin": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "units": "mm"
+        },
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0,
+          "units": null
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1,
+          "units": null
+        },
+        "zAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0,
+          "units": null
+        }
+      }
+    },
+    "3eb4eacd-aa5c-58ee-841d-0c851c6c7c6b": {
+      "type": "plane",
+      "codeRef": {
+        "range": [
+          2224,
+          2347,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 16
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "pathToNode": []
+      },
+      "planeInfo": {
+        "origin": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "units": "mm"
+        },
+        "xAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "units": null
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1,
+          "units": null
+        },
+        "zAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0,
+          "units": null
+        }
+      }
+    },
+    "226ae769-fcaa-56af-ac65-5807ed297dad": {
+      "type": "plane",
+      "codeRef": {
+        "range": [
+          2348,
+          2473,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 17
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "pathToNode": []
+      },
+      "planeInfo": {
+        "origin": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "units": "mm"
+        },
+        "xAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "units": null
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1,
+          "units": null
+        },
+        "zAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0,
+          "units": null
+        }
+      }
+    },
+    "62f92a38-07e6-5321-9e56-be9dd50f1d7b": {
+      "type": "plane",
+      "codeRef": {
+        "range": [
+          2474,
+          2597,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 18
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "pathToNode": []
+      },
+      "planeInfo": {
+        "origin": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "units": "mm"
+        },
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0,
+          "units": null
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "units": null
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1,
+          "units": null
+        }
+      }
+    },
+    "20dfacb2-a19d-5f06-80d9-1dae939bbd58": {
+      "type": "plane",
+      "codeRef": {
+        "range": [
+          2598,
+          2722,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 19
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "pathToNode": []
+      },
+      "planeInfo": {
+        "origin": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "units": "mm"
+        },
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0,
+          "units": null
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "units": null
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1,
+          "units": null
+        }
+      }
+    },
+    "ec50dfc5-8660-5f82-906a-6429c34099eb": {
+      "type": "plane",
+      "codeRef": {
+        "range": [
+          2723,
+          2854,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 20
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "pathToNode": []
+      },
+      "planeInfo": {
+        "origin": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "units": "mm"
+        },
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0,
+          "units": null
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1,
+          "units": null
+        },
+        "zAxis": {
+          "x": 0,
+          "y": -1,
+          "z": 0,
+          "units": null
+        }
+      }
+    },
+    "1a0ade6f-d355-5121-9adb-351976a78284": {
+      "type": "plane",
+      "codeRef": {
+        "range": [
+          2855,
+          2946,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 21
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "pathToNode": []
+      },
+      "planeInfo": {
+        "origin": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "units": "mm"
+        },
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0,
+          "units": null
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "units": null
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1,
+          "units": null
+        }
+      }
+    },
+    "14d4f28b-98bf-5f5d-9542-446598cbea13": {
+      "type": "plane",
+      "codeRef": {
+        "range": [
+          2963,
+          3066,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 22
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "pathToNode": []
+      },
+      "planeInfo": {
+        "origin": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "units": "mm"
+        },
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0,
+          "units": null
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "units": null
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1,
+          "units": null
+        }
+      }
+    },
+    "3c085bb9-a401-55d5-8042-5a9095193d55": {
+      "type": "sketchBlock",
+      "planeInfo": {
+        "origin": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "units": "mm"
+        },
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0,
+          "units": null
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "units": null
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1,
+          "units": null
+        }
+      },
+      "pathId": "fc1035ae-3877-5cf6-9e94-7e1f3b755966",
+      "codeRef": {
+        "range": [
+          131,
+          699,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 1
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "pathToNode": []
+      }
+    },
+    "89316223-2ea1-5731-9c72-0492bc30fbe2": {
+      "type": "sketchBlockConstraint",
+      "codeRef": {
+        "range": [
+          507,
+          543,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 1
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            },
+            {
+              "type": "SketchBlockBody"
+            },
+            {
+              "type": "SketchBlockBodyItem",
+              "index": 5
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "pathToNode": []
+      }
+    },
+    "daa2fbb0-8c3a-525f-bc28-3b5a77c8094b": {
+      "type": "sketchBlockConstraint",
+      "codeRef": {
+        "range": [
+          546,
+          583,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 1
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            },
+            {
+              "type": "SketchBlockBody"
+            },
+            {
+              "type": "SketchBlockBodyItem",
+              "index": 6
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "pathToNode": []
+      }
+    },
+    "523b9fc1-d681-5ef3-b407-128525533bfe": {
+      "type": "sketchBlockConstraint",
+      "codeRef": {
+        "range": [
+          586,
+          622,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 1
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            },
+            {
+              "type": "SketchBlockBody"
+            },
+            {
+              "type": "SketchBlockBodyItem",
+              "index": 7
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "pathToNode": []
+      }
+    },
+    "41c630c9-9d44-581b-98af-caee575bea48": {
+      "type": "sketchBlockConstraint",
+      "codeRef": {
+        "range": [
+          625,
+          659,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 1
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            },
+            {
+              "type": "SketchBlockBody"
+            },
+            {
+              "type": "SketchBlockBodyItem",
+              "index": 8
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "pathToNode": []
+      }
+    },
+    "ef8bf6bd-dce6-5443-b5a0-3d60dbd57f79": {
+      "type": "sketchBlockConstraint",
+      "codeRef": {
+        "range": [
+          662,
+          697,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 1
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            },
+            {
+              "type": "SketchBlockBody"
+            },
+            {
+              "type": "SketchBlockBodyItem",
+              "index": 9
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "pathToNode": []
+      }
+    },
+    "deb86259-17a0-5782-a352-d25992246cc0": {
+      "type": "sketchBlock",
+      "planeInfo": {
+        "origin": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "units": "mm"
+        },
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0,
+          "units": null
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "units": null
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1,
+          "units": null
+        }
+      },
+      "pathId": "6023bee8-3980-5182-88ac-ac06420ce00f",
+      "codeRef": {
+        "range": [
+          947,
+          1050,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 4
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "pathToNode": []
+      }
+    },
+    "f0c740f1-5055-5cce-95b9-6f1fba47290d": {
+      "type": "sketchBlock",
+      "planeInfo": {
+        "origin": {
+          "x": 0,
+          "y": 0,
+          "z": 20,
+          "units": "mm"
+        },
+        "xAxis": {
+          "x": 1,
+          "y": 0,
+          "z": 0,
+          "units": null
+        },
+        "yAxis": {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "units": null
+        },
+        "zAxis": {
+          "x": 0,
+          "y": 0,
+          "z": 1,
+          "units": null
+        }
+      },
+      "pathId": "ad4b4be8-b535-5c5c-bc14-07fc0c74a448",
+      "codeRef": {
+        "range": [
+          1153,
+          1284,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 6
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "pathToNode": []
+      }
+    },
+    "da6695c0-7255-5538-b0f4-c4ea3977fe7d": {
+      "type": "gdtAnnotation",
+      "codeRef": {
+        "range": [
+          1724,
+          1847,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 12
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "pathToNode": []
+      }
+    },
+    "0917d07d-5996-5994-8a06-602d43e2b6f3": {
+      "type": "gdtAnnotation",
+      "codeRef": {
+        "range": [
+          1848,
+          1973,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 13
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "pathToNode": []
+      }
+    },
+    "1144ecbd-366d-5a7a-bb6c-2e169ba3c205": {
+      "type": "gdtAnnotation",
+      "codeRef": {
+        "range": [
+          1974,
+          2097,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 14
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "pathToNode": []
+      }
+    },
+    "4482cd0e-0ba6-5706-bd3a-a7e479e352c8": {
+      "type": "gdtAnnotation",
+      "codeRef": {
+        "range": [
+          2098,
+          2223,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 15
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "pathToNode": []
+      }
+    },
+    "4da16780-5d2e-5aa7-9a9e-c4891160dc60": {
+      "type": "gdtAnnotation",
+      "codeRef": {
+        "range": [
+          2224,
+          2347,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 16
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "pathToNode": []
+      }
+    },
+    "2269b169-b2b2-5ec2-a665-24cb3822e91f": {
+      "type": "gdtAnnotation",
+      "codeRef": {
+        "range": [
+          2348,
+          2473,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 17
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "pathToNode": []
+      }
+    },
+    "82295fd4-30e7-52f8-bbfa-45b71b8986dd": {
+      "type": "gdtAnnotation",
+      "codeRef": {
+        "range": [
+          2474,
+          2597,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 18
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "pathToNode": []
+      }
+    },
+    "6c096663-896a-5f49-b4a0-b5621e2f3b74": {
+      "type": "gdtAnnotation",
+      "codeRef": {
+        "range": [
+          2598,
+          2722,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 19
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "pathToNode": []
+      }
+    },
+    "4593843c-7d41-5ede-b7fa-ab9201f55957": {
+      "type": "gdtAnnotation",
+      "codeRef": {
+        "range": [
+          2723,
+          2854,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 20
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "pathToNode": []
+      }
+    },
+    "6017d8cf-00f1-589a-82b7-0cc09717f0ab": {
+      "type": "gdtAnnotation",
+      "codeRef": {
+        "range": [
+          2723,
+          2854,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 20
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "pathToNode": []
+      }
+    },
+    "5f65350e-7a7d-5c6d-8c8c-58382da58899": {
+      "type": "gdtAnnotation",
+      "codeRef": {
+        "range": [
+          2723,
+          2854,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 20
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "pathToNode": []
+      }
+    },
+    "1cca8d80-f404-5b33-b6e0-cca169c4da48": {
+      "type": "gdtAnnotation",
+      "codeRef": {
+        "range": [
+          2855,
+          2946,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 21
+            },
+            {
+              "type": "ExpressionStatementExpr"
+            }
+          ]
+        },
+        "pathToNode": []
+      }
+    },
+    "d5eaf678-0440-563f-ac19-e473850b9270": {
+      "type": "gdtAnnotation",
+      "codeRef": {
+        "range": [
+          2963,
+          3066,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 22
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "pathToNode": []
+      }
+    },
+    "4af1ad3f-3b75-5b4f-bc50-687a353931be": {
+      "type": "gdtAnnotation",
+      "codeRef": {
+        "range": [
+          2963,
+          3066,
+          0
+        ],
+        "nodePath": {
+          "steps": [
+            {
+              "type": "ProgramBodyItem",
+              "index": 22
+            },
+            {
+              "type": "VariableDeclarationDeclaration"
+            },
+            {
+              "type": "VariableDeclarationInit"
+            }
+          ]
+        },
+        "pathToNode": []
+      }
+    }
+  }
+}
