@@ -1,0 +1,78 @@
+// Production API audit, 2026-11-27: 24 created, 23 visible, 21 exported.
+// Both feature-attached text notes are absent from the export.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+textSize = 4mm
+
+// Block, 80 x 50 x 20, with one angled corner.
+blockSketch = sketch(on = XY) {
+  front = line(start = [var 0mm, var 0mm], end = [var 80mm, var 0mm])
+  right = line(start = [var 80mm, var 0mm], end = [var 80mm, var 35mm])
+  angled = line(start = [var 80mm, var 35mm], end = [var 65mm, var 50mm])
+  back = line(start = [var 65mm, var 50mm], end = [var 0mm, var 50mm])
+  left = line(start = [var 0mm, var 50mm], end = [var 0mm, var 0mm])
+  coincident([front.end, right.start])
+  coincident([right.end, angled.start])
+  coincident([angled.end, back.start])
+  coincident([back.end, left.start])
+  coincident([left.end, front.start])
+}
+blockRegion = region(point = [40mm, 25mm], sketch = blockSketch)
+block = extrude(blockRegion, length = 20mm, tagStart = $blockBottom, tagEnd = $blockTop)
+
+// Stepped shaft next to the block: hub (r15, h20) with a pin (r8, h25) on top.
+hubSketch = sketch(on = XY) {
+  perimeter = circle(start = [var 145mm, var 25mm], center = [var 130mm, var 25mm])
+}
+hub = extrude(region(segments = [hubSketch.perimeter]), length = 20mm, tagEnd = $hubTop)
+
+pinSketch = sketch(on = offsetPlane(XY, offset = 20mm)) {
+  perimeter = circle(start = [var 138mm, var 25mm], center = [var 130mm, var 25mm])
+}
+pin = extrude(region(segments = [pinSketch.perimeter]), length = 25mm, tagEnd = $pinTop)
+
+frontTopEdge = { sideFaces = [blockRegion.tags.front, blockTop] }
+leftTopEdge = { sideFaces = [blockRegion.tags.left, blockTop] }
+angledTopEdge = { sideFaces = [blockRegion.tags.angled, blockTop] }
+pinTopEdge = { sideFaces = [pin.sketch.tags.perimeter, pinTop] }
+
+// Datums: three planar, one cylindrical, on three different frame planes.
+datumA = gdt::datum(face = blockBottom, name = "A", framePlane = XZ, framePosition = [-15mm, -10mm], fontSize = textSize)
+datumB = gdt::datum(face = blockRegion.tags.front, name = "B", framePlane = XY, framePosition = [10mm, -15mm], fontSize = textSize)
+datumC = gdt::datum(face = blockRegion.tags.left, name = "C", framePlane = YZ, framePosition = [-15mm, 10mm], fontSize = textSize)
+datumD = gdt::datum(face = hub.sketch.tags.perimeter, name = "D", framePlane = XZ, framePosition = [20mm, -10mm], fontSize = textSize, leaderScale = 2)
+
+// Form (no datums); face and edge targets.
+gdt::flatness(faces = [blockTop], tolerance = 0.02mm, framePlane = XZ, framePosition = [-30mm, 25mm], fontSize = textSize)
+gdt::straightness(edges = [frontTopEdge], tolerance = 0.05mm, framePlane = XZ, framePosition = [10mm, 20mm], fontSize = textSize)
+gdt::circularity(edges = [pinTopEdge], tolerance = 0.01mm, precision = 4, framePlane = XZ, framePosition = [15mm, 15mm], fontSize = textSize)
+gdt::cylindricity(faces = [pin.sketch.tags.perimeter], tolerance = 0.02mm, framePlane = YZ, framePosition = [20mm, 10mm], fontSize = textSize)
+
+// Orientation; one and two datums.
+gdt::parallelism(faces = [blockRegion.tags.back], tolerance = 0.05mm, datums = ["B"], framePlane = XY, framePosition = [-20mm, 20mm], fontSize = textSize)
+gdt::perpendicularity(faces = [blockRegion.tags.right], tolerance = 0.05mm, datums = ["A"], framePlane = XZ, framePosition = [15mm, -15mm], fontSize = textSize)
+gdt::angularity(faces = [blockRegion.tags.angled], tolerance = 0.1mm, datums = ["A", "B"], framePlane = XY, framePosition = [20mm, 20mm], fontSize = textSize)
+
+// Location; full three-datum reference frame.
+gdt::position(faces = [hub.sketch.tags.perimeter], tolerance = 0.1mm, datums = ["A", "B", "C"], framePlane = XY, framePosition = [25mm, 25mm], fontSize = textSize)
+gdt::concentricity(faces = [pin.sketch.tags.perimeter], tolerance = 0.05mm, datums = ["D"], framePlane = XZ, framePosition = [25mm, 30mm], fontSize = textSize)
+gdt::symmetry(faces = [blockRegion.tags.right], tolerance = 0.1mm, datums = ["C"], framePlane = XY, framePosition = [15mm, -20mm], fontSize = textSize)
+
+// Runout.
+gdt::runout(faces = [pinTop], tolerance = 0.03mm, datums = ["D"], framePlane = XZ, framePosition = [10mm, 15mm], fontSize = textSize)
+
+// Profile: generic (edge), line, surface.
+gdt::profile(edges = [leftTopEdge], tolerance = 0.2mm, datums = ["A", "B", "C"], framePlane = XY, framePosition = [-25mm, -10mm], fontSize = textSize)
+gdt::profileLine(edges = [angledTopEdge], tolerance = 0.1mm, datums = ["A"], framePlane = XY, framePosition = [25mm, 5mm], fontSize = textSize)
+gdt::profileSurface(faces = [hubTop], tolerance = 0.05mm, framePlane = XZ, framePosition = [-25mm, 20mm], fontSize = textSize)
+
+// Dimensions: edge length with tolerance; face-to-face without tolerance.
+gdt::distance(edges = [frontTopEdge], tolerance = 0.1mm, framePlane = XZ, framePosition = [0mm, 15mm], fontSize = textSize)
+gdt::distance(from = blockRegion.tags.left, to = blockRegion.tags.right, precision = 1, framePlane = XY, framePosition = [0mm, -25mm], fontSize = textSize)
+
+// Text: leader notes on a face and an edge, a free note, and a hidden note.
+gdt::annotation(faces = [blockRegion.tags.back], annotation = "BREAK ALL SHARP EDGES", framePlane = XY, framePosition = [-30mm, 15mm], fontSize = textSize)
+gdt::annotation(edges = [pinTopEdge], annotation = "0.5 X 45 DEG CHAMFER", framePlane = XZ, framePosition = [-20mm, 10mm], fontSize = textSize)
+gdt::note(note = "ALL DIMENSIONS IN MM", framePlane = XY, framePosition = [0mm, -45mm], fontSize = 6mm)
+hiddenNote = gdt::note(note = "THIS NOTE IS HIDDEN", framePlane = XY, framePosition = [0mm, -60mm], fontSize = textSize)
+hide(hiddenNote)

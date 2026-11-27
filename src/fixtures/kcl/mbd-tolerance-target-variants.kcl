@@ -1,0 +1,64 @@
+// Production API audit, 2026-11-27: all 26 visible annotations exported.
+// Covers every supported KCL tolerance/target combination, plus datum A.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+textSize = 4mm
+
+// Block, 80 x 50 x 20, with one angled corner.
+blockSketch = sketch(on = XY) {
+  front = line(start = [var 0mm, var 0mm], end = [var 80mm, var 0mm])
+  right = line(start = [var 80mm, var 0mm], end = [var 80mm, var 35mm])
+  angled = line(start = [var 80mm, var 35mm], end = [var 65mm, var 50mm])
+  back = line(start = [var 65mm, var 50mm], end = [var 0mm, var 50mm])
+  left = line(start = [var 0mm, var 50mm], end = [var 0mm, var 0mm])
+  coincident([front.end, right.start])
+  coincident([right.end, angled.start])
+  coincident([angled.end, back.start])
+  coincident([back.end, left.start])
+  coincident([left.end, front.start])
+}
+blockRegion = region(point = [40mm, 25mm], sketch = blockSketch)
+block = extrude(blockRegion, length = 20mm, tagStart = $blockBottom, tagEnd = $blockTop)
+
+// Stepped shaft next to the block: hub (r15, h20) with a pin (r8, h25) on top.
+hubSketch = sketch(on = XY) {
+  perimeter = circle(start = [var 145mm, var 25mm], center = [var 130mm, var 25mm])
+}
+hub = extrude(region(segments = [hubSketch.perimeter]), length = 20mm, tagEnd = $hubTop)
+
+pinSketch = sketch(on = offsetPlane(XY, offset = 20mm)) {
+  perimeter = circle(start = [var 138mm, var 25mm], center = [var 130mm, var 25mm])
+}
+pin = extrude(region(segments = [pinSketch.perimeter]), length = 25mm, tagEnd = $pinTop)
+
+frontTopEdge = { sideFaces = [blockRegion.tags.front, blockTop] }
+leftTopEdge = { sideFaces = [blockRegion.tags.left, blockTop] }
+angledTopEdge = { sideFaces = [blockRegion.tags.angled, blockTop] }
+pinTopEdge = { sideFaces = [pin.sketch.tags.perimeter, pinTop] }
+
+gdt::datum(face = blockTop, name = "A", framePosition = [10mm, -20mm], framePlane = XZ, fontSize = 4mm)
+gdt::flatness(faces = [blockTop], tolerance = 0.05mm, framePlane = XZ, framePosition = [-20mm, 30mm], fontSize = 4mm)
+gdt::straightness(faces = [blockTop], tolerance = 0.05mm, framePlane = XZ, framePosition = [-20mm, 30mm], fontSize = 4mm)
+gdt::straightness(edges = [frontTopEdge], tolerance = 0.05mm, framePlane = YZ, framePosition = [-20mm, 30mm], fontSize = 4mm)
+gdt::circularity(faces = [blockTop], tolerance = 0.05mm, framePlane = XZ, framePosition = [-20mm, 30mm], fontSize = 4mm)
+gdt::circularity(edges = [frontTopEdge], tolerance = 0.05mm, framePlane = YZ, framePosition = [-20mm, 30mm], fontSize = 4mm)
+gdt::cylindricity(faces = [blockTop], tolerance = 0.05mm, framePlane = XZ, framePosition = [-20mm, 30mm], fontSize = 4mm)
+gdt::cylindricity(edges = [frontTopEdge], tolerance = 0.05mm, framePlane = YZ, framePosition = [-20mm, 30mm], fontSize = 4mm)
+gdt::concentricity(faces = [blockTop], tolerance = 0.05mm, datums = ["A"], framePlane = XZ, framePosition = [-20mm, 30mm], fontSize = 4mm)
+gdt::concentricity(edges = [frontTopEdge], tolerance = 0.05mm, datums = ["A"], framePlane = YZ, framePosition = [-20mm, 30mm], fontSize = 4mm)
+gdt::symmetry(faces = [blockTop], tolerance = 0.05mm, datums = ["A"], framePlane = XZ, framePosition = [-20mm, 30mm], fontSize = 4mm)
+gdt::symmetry(edges = [frontTopEdge], tolerance = 0.05mm, datums = ["A"], framePlane = YZ, framePosition = [-20mm, 30mm], fontSize = 4mm)
+gdt::runout(faces = [blockTop], tolerance = 0.05mm, datums = ["A"], framePlane = XZ, framePosition = [-20mm, 30mm], fontSize = 4mm)
+gdt::runout(edges = [frontTopEdge], tolerance = 0.05mm, datums = ["A"], framePlane = YZ, framePosition = [-20mm, 30mm], fontSize = 4mm)
+gdt::position(faces = [blockTop], tolerance = 0.05mm, datums = ["A"], framePlane = XZ, framePosition = [-20mm, 30mm], fontSize = 4mm)
+gdt::position(edges = [frontTopEdge], tolerance = 0.05mm, datums = ["A"], framePlane = YZ, framePosition = [-20mm, 30mm], fontSize = 4mm)
+gdt::angularity(faces = [blockTop], tolerance = 0.05mm, datums = ["A"], framePlane = XZ, framePosition = [-20mm, 30mm], fontSize = 4mm)
+gdt::angularity(edges = [frontTopEdge], tolerance = 0.05mm, datums = ["A"], framePlane = YZ, framePosition = [-20mm, 30mm], fontSize = 4mm)
+gdt::perpendicularity(faces = [blockTop], tolerance = 0.05mm, datums = ["A"], framePlane = XZ, framePosition = [-20mm, 30mm], fontSize = 4mm)
+gdt::perpendicularity(edges = [frontTopEdge], tolerance = 0.05mm, datums = ["A"], framePlane = YZ, framePosition = [-20mm, 30mm], fontSize = 4mm)
+gdt::parallelism(faces = [blockTop], tolerance = 0.05mm, datums = ["A"], framePlane = XZ, framePosition = [-20mm, 30mm], fontSize = 4mm)
+gdt::parallelism(edges = [frontTopEdge], tolerance = 0.05mm, datums = ["A"], framePlane = YZ, framePosition = [-20mm, 30mm], fontSize = 4mm)
+gdt::profileLine(edges = [frontTopEdge], tolerance = 0.05mm, datums = ["A"], framePlane = YZ, framePosition = [-20mm, 30mm], fontSize = 4mm)
+gdt::profileSurface(faces = [blockTop], tolerance = 0.05mm, datums = ["A"], framePlane = XZ, framePosition = [-20mm, 30mm], fontSize = 4mm)
+gdt::profile(faces = [blockTop], tolerance = 0.05mm, datums = ["A"], framePlane = XZ, framePosition = [-20mm, 30mm], fontSize = 4mm)
+gdt::profile(edges = [frontTopEdge], tolerance = 0.05mm, datums = ["A"], framePlane = YZ, framePosition = [-20mm, 30mm], fontSize = 4mm)

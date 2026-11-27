@@ -1,0 +1,52 @@
+// Production API audit, 2026-11-27: 14 created, 12 visible, 1 exported.
+// All 11 visible feature-attached notes are absent; the free note is exported.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+textSize = 4mm
+
+// Block, 80 x 50 x 20, with one angled corner.
+blockSketch = sketch(on = XY) {
+  front = line(start = [var 0mm, var 0mm], end = [var 80mm, var 0mm])
+  right = line(start = [var 80mm, var 0mm], end = [var 80mm, var 35mm])
+  angled = line(start = [var 80mm, var 35mm], end = [var 65mm, var 50mm])
+  back = line(start = [var 65mm, var 50mm], end = [var 0mm, var 50mm])
+  left = line(start = [var 0mm, var 50mm], end = [var 0mm, var 0mm])
+  coincident([front.end, right.start])
+  coincident([right.end, angled.start])
+  coincident([angled.end, back.start])
+  coincident([back.end, left.start])
+  coincident([left.end, front.start])
+}
+blockRegion = region(point = [40mm, 25mm], sketch = blockSketch)
+block = extrude(blockRegion, length = 20mm, tagStart = $blockBottom, tagEnd = $blockTop)
+
+// Stepped shaft next to the block: hub (r15, h20) with a pin (r8, h25) on top.
+hubSketch = sketch(on = XY) {
+  perimeter = circle(start = [var 145mm, var 25mm], center = [var 130mm, var 25mm])
+}
+hub = extrude(region(segments = [hubSketch.perimeter]), length = 20mm, tagEnd = $hubTop)
+
+pinSketch = sketch(on = offsetPlane(XY, offset = 20mm)) {
+  perimeter = circle(start = [var 138mm, var 25mm], center = [var 130mm, var 25mm])
+}
+pin = extrude(region(segments = [pinSketch.perimeter]), length = 25mm, tagEnd = $pinTop)
+
+frontTopEdge = { sideFaces = [blockRegion.tags.front, blockTop] }
+leftTopEdge = { sideFaces = [blockRegion.tags.left, blockTop] }
+angledTopEdge = { sideFaces = [blockRegion.tags.angled, blockTop] }
+pinTopEdge = { sideFaces = [pin.sketch.tags.perimeter, pinTop] }
+
+
+// Exercise target, plane, repetition, visibility, and evaluated-argument variants.
+gdt::annotation(faces = [blockTop], annotation = "FACE XY", framePlane = XY, framePosition = [-2cm, 0.01m], fontSize = 4mm)
+gdt::annotation(edges = [pinTopEdge], annotation = "EDGE XY", framePlane = XY, framePosition = [-2cm, 0.01m], fontSize = 4mm)
+gdt::annotation(faces = [blockTop], annotation = "FACE XZ", framePlane = XZ, framePosition = [-2cm, 0.01m], fontSize = 4mm)
+gdt::annotation(edges = [pinTopEdge], annotation = "EDGE XZ", framePlane = XZ, framePosition = [-2cm, 0.01m], fontSize = 4mm)
+gdt::annotation(faces = [blockTop], annotation = "FACE YZ", framePlane = YZ, framePosition = [-2cm, 0.01m], fontSize = 4mm)
+gdt::annotation(edges = [pinTopEdge], annotation = "EDGE YZ", framePlane = YZ, framePosition = [-2cm, 0.01m], fontSize = 4mm)
+gdt::annotation(faces = [blockTop], annotation = "REPEATED", framePlane = XY, framePosition = [10mm, 20mm], fontSize = 4mm)
+gdt::annotation(faces = [blockTop], annotation = "REPEATED", framePlane = XY, framePosition = [-30mm, 40mm], fontSize = 4mm)
+gdt::annotation(faces = [blockTop, hubTop], edges = [pinTopEdge], annotation = "MULTIPLE TARGETS", framePlane = XZ, fontSize = 4mm)
+gdt::note(note = "REPEATED", framePlane = XY, framePosition = [0mm, -45mm], fontSize = 4mm)
+hiddenLeaders = gdt::annotation(faces = [blockTop], edges = [pinTopEdge], annotation = "HIDDEN LEADER", fontSize = 4mm)
+hide(hiddenLeaders)
