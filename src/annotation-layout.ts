@@ -77,7 +77,7 @@ function valueText(value: unknown, precision: number): string {
   }
   if (data.explicit) {
     const v = requiredRecord(data.explicit, 'explicit value')
-    return number(v.min) + '–' + number(v.max)
+    return number(v.min) + '-' + number(v.max)
   }
   if (data.bilateral) {
     const v = requiredRecord(data.bilateral, 'bilateral value')
@@ -94,6 +94,7 @@ function symbol(value: unknown, symbols: Record<string, number>): string {
 
 export function layoutOverlay(value: unknown): AnnotationLayout {
   const overlay = requiredRecord(value, 'overlay')
+  if (array(overlay.targets).length) throw new Error('GD&T datum target rendering is not supported')
   const metadata = record(record(overlay.extras)?.KITTYCAD)
   const height = metadata?.lineHeight === undefined ? 0.005 : finite(metadata.lineHeight, 'line height')
   if (height <= 0) throw new Error('GD&T line height must be positive')
@@ -109,8 +110,18 @@ export function layoutOverlay(value: unknown): AnnotationLayout {
     const anchor = point(placement.anchor)
     const left = placement.attachment !== 'east'
     label(layout, block.content, anchor, height, placement.attachment === 'center' ? 'center' : left ? 'left' : 'right', placement.vertical === 'top' ? 'top' : 'center')
-    const endpoint = record(block.pointer)?.endpoint
-    if (endpoint) leader(layout, point(endpoint), anchor, height, left)
+    const pointer = record(block.pointer)
+    const endpoint = pointer?.endpoint
+    const path = array(pointer?.extensionLine).map(point)
+    if (endpoint && path.length > 1) {
+      const tip = point(endpoint)
+      if (metadata?.leaderType === 'dot') {
+        layout.dots.push({ position: tip, size: finite(metadata.leaderPointSize, 'leader point size') })
+      } else if (metadata?.leaderType !== 'none') {
+        layout.arrows.push({ tip, tail: path[1], scale: metadata?.leaderArrowScale === undefined
+          ? 5 * fontScale(height) : finite(metadata.leaderArrowScale, 'leader arrow scale') })
+      }
+    } else if (endpoint) leader(layout, point(endpoint), anchor, height, left, leaderScale)
     extension(layout, block.pointer)
   }
   return layout
@@ -137,7 +148,7 @@ function layoutFrame(layout: AnnotationLayout, frame: Record<string, unknown>, h
   const left = placement.attachment !== 'east'
   const lines = records(frame.tolerances).map(tolerance => {
     const value = requiredRecord(requiredRecord(tolerance.value, 'tolerance value').nominal, 'nominal tolerance').value
-    let text = s.boxStart + symbol(tolerance.characteristic, characteristics) + s.letterUnderline + s.bar
+    let text = s.boxStart + symbol(tolerance.characteristic ?? frame.group, characteristics) + s.letterUnderline + s.bar
     const measurement = symbol(tolerance.measurement, measurements)
     if (measurement) text += measurement + s.letterUnderline
     text += formatTolerance(finite(value, 'tolerance'), precision, true)

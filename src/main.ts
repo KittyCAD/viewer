@@ -9,7 +9,7 @@ import type { ArtifactGraph, CameraMode, SelectionInfo } from './viewer'
 import { namedViews } from './viewer'
 import { EngineResponseDecoder } from './engine-response'
 import { exportCommand } from './export-command'
-import { collectAnnotationParameters } from './engine-annotations'
+import { annotationCoverageWarning, collectAnnotationParameters } from './engine-annotations'
 
 interface EngineSettings {
   baseUrl?: string
@@ -190,9 +190,10 @@ async function runKcl() {
       const parameters = collectAnnotationParameters(outcome?.operations, outcome?.artifactGraph)
       const count = await viewer.loadGlbAnnotations(glb.bytes, parameters)
       await refreshSnapshots()
+      const warning = annotationCoverageWarning(outcome?.operations, outcome?.artifactGraph, count ?? 0)
       setStatus(count === undefined
         ? `Loaded ${sceneBodyIds$.value.size} scene bodies. This engine did not provide GD&T data.`
-        : `Loaded ${sceneBodyIds$.value.size} scene bodies and ${count} GD&T overlays.`)
+        : `Loaded ${sceneBodyIds$.value.size} scene bodies and ${count} GD&T overlays.${warning ? ` ${warning}` : ''}`)
     }
   } catch (error) {
     setStatus(error instanceof Error ? error.message : String(error))

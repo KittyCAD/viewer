@@ -11,6 +11,33 @@ export interface AnnotationParameters {
   edgeOwners: ReadonlyMap<string, string>
 }
 
+/** Compare the exported snapshot with executed, visible annotation artifacts.
+ * Older engines can silently omit entire MBD variants while exporting solids.
+ */
+export function annotationCoverageWarning(operations: unknown, graph: unknown, exported: number): string | undefined {
+  const visible = new Set(Object.entries(record(graph) ?? {})
+    .filter(([, artifact]) => record(artifact)?.type === 'gdtAnnotation').map(([id]) => id))
+  const hide = (value: unknown) => {
+    const item = record(value)
+    if (item?.type === 'Array') {
+      for (const child of array(item.value)) hide(child)
+    } else if (item?.type === 'GdtAnnotation' && typeof item.artifact_id === 'string') {
+      visible.delete(item.artifact_id)
+    }
+  }
+  for (const calls of Object.values(record(operations) ?? {})) {
+    for (const raw of array(calls)) {
+      const call = record(raw)
+      if (call?.type === 'StdLibCall' && call.name === 'hide') {
+        hide(record(call.unlabeledArg)?.value)
+      }
+    }
+  }
+  return visible.size > exported
+    ? `Warning: ${visible.size - exported} GD&T annotations missing from engine export (${visible.size} expected, ${exported} exported).`
+    : undefined
+}
+
 /** Evaluated arguments recover offsets which bridge/src/export.rs currently drops.
  * Join these to glTF feature UUIDs, never to export order or source-code text.
  */
@@ -42,7 +69,7 @@ export function collectAnnotationParameters(operations: unknown, graph: unknown)
       if (x === undefined || y === undefined) continue
       const leader = record(record(args?.leaderScale)?.value)?.value
       const kind = name === 'datum' ? `datum:${record(record(args?.name)?.value)?.value}`
-        : name === 'profile' && args?.edges ? 'lineProfile' : kinds[name] ?? name
+        : name === 'profile' ? args?.edges ? 'lineProfile' : 'surfaceProfile' : kinds[name] ?? name
       if (name === 'note') {
         const text = record(record(args?.note)?.value)?.value
         if (typeof text === 'string') parameters.set(`note:${text}`, [{ offset: [x, y], leaderScale: 1 }])
@@ -85,7 +112,7 @@ export function prepareEngineAnnotation(jsonValue: unknown, nodeValue: unknown,
   if (!json || record(json.asset)?.generator !== 'Zoo Geometry Engine' || !Array.isArray(node?.matrix)) return undefined
   const matrix = new THREE.Matrix4().fromArray(node.matrix)
   const block = record(array(overlay.textBlocks)[0])
-  if (block && parameters.byFeature.has(`note:${block.content}`)) {
+  if (block && !block.pointer && parameters.byFeature.has(`note:${block.content}`)) {
     const corrected = structuredClone(overlay)
     corrected.textBlocks = [{ ...block, placement: { ...record(block.placement), attachment: 'west', vertical: 'top' } }]
     return { overlay: corrected, matrix }
