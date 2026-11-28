@@ -396,6 +396,9 @@ test('keeps earlier coplanar labels in front as the camera moves to either side'
     camera.lookAt(13, 24, 35)
     updateAnnotations(annotations, camera, 800, 600)
     assert.ok(labels[0].renderOrder > labels[1].renderOrder, 'coplanar priority must not flip with the camera')
+    const fills = labels.map(label => label.children.find(child => child.userData.annotationBackground) as THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>)
+    assert.ok(fills[0].material.polygonOffsetUnits < fills[1].material.polygonOffsetUnits,
+      'coplanar priority must also survive depth-buffer rounding')
     for (const label of labels) {
       const backing = label.children.find(child => child.userData.annotationBackground)
       const glyphs = label.children.find(child => child instanceof THREE.Mesh && !child.userData.annotationBackground)
