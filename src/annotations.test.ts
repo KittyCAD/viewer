@@ -367,6 +367,7 @@ test('backs every label with an opaque rectangle covering the complete text from
     const material = backing.material as THREE.MeshBasicMaterial
     assert.equal(material.transparent, false)
     assert.equal(material.opacity, 1)
+    assert.equal(material.depthWrite, true, 'opaque labels must occlude farther labels at each pixel')
     assert.equal(material.color.getHex(), 0x1c1c1c)
     const glyphs = label.children.find(child => child instanceof THREE.Mesh && !child.userData.annotationBackground) as THREE.Mesh
     assert.ok(glyphs)
@@ -384,16 +385,17 @@ test('backs every label with an opaque rectangle covering the complete text from
   }
 })
 
-test('keeps each label over its backing and draws nearer labels last as the camera crosses their planes', async () => {
+test('keeps earlier coplanar labels in front as the camera moves to either side', async () => {
   const { scene } = await load()
   const annotations = takeAnnotations(scene)
+  annotations.children[1].position.z += 5 // Both annotation planes are now at world z = 35.
   const camera = new THREE.PerspectiveCamera()
   const labels = annotations.children.map(annotation => annotation.children.find(child => typeof child.userData.annotationText === 'string')!)
   for (const side of [-1, 1]) {
     camera.position.set(13, 24, side * 100)
     camera.lookAt(13, 24, 35)
     updateAnnotations(annotations, camera, 800, 600)
-    assert.equal(labels[0].renderOrder > labels[1].renderOrder, side === 1)
+    assert.ok(labels[0].renderOrder > labels[1].renderOrder, 'coplanar priority must not flip with the camera')
     for (const label of labels) {
       const backing = label.children.find(child => child.userData.annotationBackground)
       const glyphs = label.children.find(child => child instanceof THREE.Mesh && !child.userData.annotationBackground)
