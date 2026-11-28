@@ -219,7 +219,17 @@ export function updateAnnotations(annotations: THREE.Group, camera: THREE.Camera
   // Backings write depth so intersecting labels occlude per pixel, rather than
   // by their centers. Draw earlier labels last to match the engine's first-wins
   // priority on coplanar text quads, with glyphs immediately after each backing.
-  labels.forEach((label, index) => { label.renderOrder = labels.length - index })
+  labels.forEach((label, index) => {
+    label.renderOrder = labels.length - index
+    // Coplanar triangles round differently at subpixel sample positions. Give
+    // stable label priority a small bias in both depth units and slope.
+    for (const child of label.children) {
+      if (child instanceof THREE.Mesh && child.userData.annotationBackground && child.material instanceof THREE.MeshBasicMaterial) {
+        child.material.polygonOffsetFactor = 1 + index / 8
+        child.material.polygonOffsetUnits = 1 + 2 * index
+      }
+    }
+  })
 }
 
 function record(value: unknown): Record<string, unknown> | undefined {
