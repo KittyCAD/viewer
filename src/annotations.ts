@@ -168,7 +168,7 @@ function renderOverlay(overlay: Record<string, unknown>, color: number, backgrou
     // coplanar model faces hide it, matching native text's strict depth test.
     const text = new THREE.Mesh(geometry,
       new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, depthFunc: THREE.LessDepth, depthWrite: false, toneMapped: false,
-        polygonOffset: true, polygonOffsetFactor: 1 + 1 / 32, polygonOffsetUnits: 2 }))
+        polygonOffset: true, polygonOffsetFactor: 1.5, polygonOffsetUnits: 2 }))
     text.renderOrder = 1
     for (const object of [backing, text]) {
       object.userData.mbdAnnotation = true
