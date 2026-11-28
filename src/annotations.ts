@@ -151,8 +151,11 @@ function renderOverlay(overlay: Record<string, unknown>, color: number, backgrou
     labelGroup.userData.annotationLabel = true
     labelGroup.userData.annotationText = label.text
     const padding = label.height * 0.08
+    // Keep the depth-writing fill just behind its own coplanar glyphs to avoid
+    // rasterization rounding errors hiding portions of the lettering.
     const backing = new THREE.Mesh(new THREE.PlaneGeometry(size.x + 2 * padding, size.y + 2 * padding),
-      new THREE.MeshBasicMaterial({ color: backgroundColor, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }))
+      new THREE.MeshBasicMaterial({ color: backgroundColor, side: THREE.DoubleSide, toneMapped: false,
+        polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }))
     // The viewer applies the engine's gamma curve to shaded geometry. Keep
     // this UI fill in sRGB so it matches the scene's unshaded clear color.
     backing.material.onBeforeCompile = shader => {
@@ -200,7 +203,7 @@ export function updateAnnotations(annotations: THREE.Group, camera: THREE.Camera
   camera.updateWorldMatrix(true, false)
   const normal = new THREE.Vector3()
   const normalMatrix = new THREE.Matrix3()
-  const labels: { group: THREE.Group; depth: number }[] = []
+  const labels: THREE.Group[] = []
   for (const group of annotations.children) {
     normalMatrix.getNormalMatrix(group.matrixWorld)
     normal.set(0, 0, 1).applyMatrix3(normalMatrix).normalize()
@@ -208,16 +211,15 @@ export function updateAnnotations(annotations: THREE.Group, camera: THREE.Camera
     group.visible = Math.abs(normal.z) >= 0.05
     group.traverse((child) => {
       if (child instanceof THREE.Group && child.userData.annotationLabel) {
-        const position = child.getWorldPosition(new THREE.Vector3()).applyMatrix4(camera.matrixWorldInverse)
-        labels.push({ group: child, depth: position.z })
+        labels.push(child)
       }
       if (child instanceof LineSegments2) child.material.resolution.set(width, height)
     })
   }
-  // Draw each opaque backing immediately before its glyphs. Far labels come
-  // first, so a nearer label masks leaders and labels behind it on either side.
-  labels.sort((a, b) => a.depth - b.depth)
-  labels.forEach((label, index) => { label.group.renderOrder = index + 1 })
+  // Backings write depth so intersecting labels occlude per pixel, rather than
+  // by their centers. Draw earlier labels last to match the engine's first-wins
+  // priority on coplanar text quads, with glyphs immediately after each backing.
+  labels.forEach((label, index) => { label.renderOrder = labels.length - index })
 }
 
 function record(value: unknown): Record<string, unknown> | undefined {
