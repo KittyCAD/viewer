@@ -155,7 +155,7 @@ function renderOverlay(overlay: Record<string, unknown>, color: number, backgrou
     // rasterization rounding errors hiding portions of the lettering.
     const backing = new THREE.Mesh(new THREE.PlaneGeometry(size.x + 2 * padding, size.y + 2 * padding),
       new THREE.MeshBasicMaterial({ color: backgroundColor, side: THREE.DoubleSide, toneMapped: false,
-        polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }))
+        polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2 }))
     // The viewer applies the engine's gamma curve to shaded geometry. Keep
     // this UI fill in sRGB so it matches the scene's unshaded clear color.
     backing.material.onBeforeCompile = shader => {
@@ -164,8 +164,11 @@ function renderOverlay(overlay: Record<string, unknown>, color: number, backgrou
     }
     backing.position.set(x + size.x / 2, y + size.y / 2, 0)
     backing.userData.annotationBackground = true
+    // Solids use a (1, 1) polygon offset. Keep text just behind that bias so
+    // coplanar model faces hide it, matching native text's strict depth test.
     const text = new THREE.Mesh(geometry,
-      new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }))
+      new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, depthFunc: THREE.LessDepth, depthWrite: false, toneMapped: false,
+        polygonOffset: true, polygonOffsetFactor: 1 + 1 / 32, polygonOffsetUnits: 2 }))
     text.renderOrder = 1
     for (const object of [backing, text]) {
       object.userData.mbdAnnotation = true
@@ -225,8 +228,8 @@ export function updateAnnotations(annotations: THREE.Group, camera: THREE.Camera
     // stable label priority a small bias in both depth units and slope.
     for (const child of label.children) {
       if (child instanceof THREE.Mesh && child.userData.annotationBackground && child.material instanceof THREE.MeshBasicMaterial) {
-        child.material.polygonOffsetFactor = 1 + index / 8
-        child.material.polygonOffsetUnits = 1 + 2 * index
+        child.material.polygonOffsetFactor = 2 + index / 8
+        child.material.polygonOffsetUnits = 2 + 2 * index
       }
     }
   })
