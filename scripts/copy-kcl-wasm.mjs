@@ -13,10 +13,11 @@ if (version !== sdkVersion) {
   throw new Error(`Viewer uses KCL Wasm ${version}, but @kittycad/lib uses ${sdkVersion}`)
 }
 
-const filename = files.find(file => file.endsWith('_bg.wasm'))
-if (!filename) {
-  throw new Error('@kittycad/kcl-wasm-lib does not list a Wasm binary')
+const filenames = files.filter(file => file.endsWith('.wasm'))
+if (filenames.length !== 1) {
+  throw new Error('@kittycad/kcl-wasm-lib must list exactly one .wasm file')
 }
 
+const [filename] = filenames
 await mkdir('public', { recursive: true })
 await copyFile(join(dirname(manifestPath), filename), join('public', filename))
