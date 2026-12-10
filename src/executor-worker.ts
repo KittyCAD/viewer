@@ -2,9 +2,7 @@ import init, { Context, parse_wasm } from '@kittycad/kcl-wasm-lib'
 import { decode, encode } from '@msgpack/msgpack'
 
 const responses = new Map<string, (value: Uint8Array) => void>()
-const ready = fetch(new URL('./kcl_wasm_lib_bg.wasm', self.location.href))
-  .then(response => response.arrayBuffer())
-  .then(module_or_path => init({ module_or_path }))
+const ready = init()
 
 async function execute(input: string | Map<string, string>, mainKclPathName = 'main.kcl') {
   await ready

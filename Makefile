@@ -3,9 +3,8 @@ ESBUILD_ENTRIES := app=src/main.ts executor-worker=src/executor-worker.ts
 ESBUILD_FLAGS := --bundle --format=esm --outdir=public --define:__APP_COMMIT_HASH__='"$(COMMIT_HASH)"'
 
 build:
-	mkdir -p public
+	node scripts/copy-kcl-wasm.mjs
 	npx esbuild $(ESBUILD_ENTRIES) $(ESBUILD_FLAGS)
-	cp node_modules/@kittycad/kcl-wasm-lib/kcl_wasm_lib_bg.wasm public/kcl_wasm_lib_bg.wasm
 
 test:
 	npx vitest run --environment jsdom
