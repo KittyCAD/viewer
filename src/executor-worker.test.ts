@@ -38,6 +38,7 @@ describe('execution worker', () => {
       }
     })
     await import('./executor-worker')
+    expect(mocks.init).toHaveBeenCalledWith()
     scope.dispatchEvent(new MessageEvent('message', { data: {
       type: 'execute',
       input: new Map([['main.kcl', 'width = 42'], ['params.kcl', 'height = 7']]),
