@@ -1505,6 +1505,7 @@ You can then map those UUIDs to KCL source code using the artifact graph returne
     const entries = await Promise.all(
       Object.values(zip.files)
         .filter(entry => !entry.dir)
+        .filter(entry => !/(^|\/)(__MACOSX\/|\._[^/]*$)/.test(entry.name))
         .map(async entry =>
           remoteProjectFile(entry.name, await entry.async('string'), modified),
         ),
