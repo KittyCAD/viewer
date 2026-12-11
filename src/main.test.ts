@@ -5598,6 +5598,7 @@ describe('createApp', () => {
     await flushMicrotasks()
 
     expect(app.state.source?.kind).toBe('ai-input')
+    expect(app.elements.aiInputPanel.hidden).toBe(false)
     expect(app.state.aiInputText).toBe('')
     expect(startAttempts).toHaveBeenCalledTimes(1)
   })
