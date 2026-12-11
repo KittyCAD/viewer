@@ -5533,6 +5533,7 @@ You can then map those UUIDs to KCL source code using the artifact graph returne
       return
     }
     syncTokenFromClient()
+    state.aiInputVisible = false
     if (state.source?.kind !== 'ai-input') {
       await loadPickedSource({
         kind: 'ai-input',

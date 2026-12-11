@@ -5708,6 +5708,9 @@ describe('createApp', () => {
       mainKclPathName: 'main.kcl',
     })
 
+    expect(app.elements.aiInputPanel.hidden).toBe(true)
+    await openAiInputPanel(app)
+    expect(app.elements.aiInputTextArea.value).toBe('cube = 1')
     app.elements.aiInputTextArea.value = 'cube = 2'
     app.elements.aiInputTextArea.dispatchEvent(new Event('input', { bubbles: true }))
     await vi.advanceTimersByTimeAsync(301)
