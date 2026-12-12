@@ -4794,6 +4794,8 @@ describe('createApp', () => {
     zip.file('project/main.kcl', 'main = 1')
     zip.file('project/src/entry.kcl', 'entry = 2')
     zip.file('project/thumbnail.png', 'png bytes')
+    zip.file('__MACOSX/project/._main.kcl', 'metadata')
+    zip.file('project/src/._entry.kcl', 'metadata')
     zip.file('project/project.toml', '[settings]\nentrypoint_path = "src/entry.kcl"\n')
     const zipBuffer = await zip.generateAsync({ type: 'arraybuffer' })
     const { storage } = createStorage()
