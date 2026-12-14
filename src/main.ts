@@ -1770,7 +1770,7 @@ You can then map those UUIDs to KCL source code using the artifact graph returne
         return nested
       }
     }
-    for (const key of ['message', 'msg', 'reason', 'details', 'description', 'text']) {
+    for (const key of ['error', 'message', 'msg', 'reason', 'details', 'description', 'text']) {
       const nested = kclErrorMessagesFromUnknown(record[key], depth + 1)
       if (nested.length) {
         return nested

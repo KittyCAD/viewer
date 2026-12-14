@@ -20,6 +20,26 @@ afterEach(() => {
 })
 
 describe('execution worker', () => {
+  it('reports the missing file from a single-file selection through the WASM error wrapper', async () => {
+    const scope = new EventTarget()
+    const post = vi.fn()
+    vi.stubGlobal('self', scope)
+    vi.stubGlobal('postMessage', post)
+    mocks.Context.mockImplementation(function(_engine, fs) {
+      return { free: mocks.free, execute: async () => {
+        try { await fs.readFile('dimensions.kcl') }
+        catch { throw { error: { details: { msg: 'WASM wrapped the read failure' } } } }
+      } }
+    })
+    await import('./executor-worker')
+    scope.dispatchEvent(new MessageEvent('message', { data: {
+      type: 'execute', input: 'import height from "dimensions.kcl"', options: { mainKclPathName: 'main.kcl' },
+    } }))
+    await vi.waitFor(() => expect(post).toHaveBeenCalledWith({
+      type: 'error', data: expect.objectContaining({ message: expect.stringContaining('Missing project file: dimensions.kcl') }),
+    }))
+  })
+
   it.each(['json', 'msgpack', 'view'])('matches %s engine responses to requests and loads project files', async format => {
     const scope = Object.assign(new EventTarget(), { location: { href: 'https://viewer.zoo.dev/executor-worker.js' } })
     const post = vi.fn()
@@ -31,6 +51,8 @@ describe('execution worker', () => {
         execute: async () => {
           expect(new TextDecoder().decode(await fs.readFile('params.kcl'))).toBe('height = 7')
           expect(await fs.exists('params.kcl')).toBe(true)
+          expect(await fs.exists('absent.kcl')).toBe(false)
+          await expect(fs.readFile('absent.kcl')).rejects.toThrow('Missing project file: absent.kcl')
           expect(await fs.getAllFiles()).toEqual(['width = 42', 'height = 7'])
           return decode(await engine.sendModelingCommandFromWasm('command-1', '', 'engine command'))
         },
