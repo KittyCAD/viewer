@@ -151,6 +151,20 @@ Remote `fetch` URLs can point to a single KCL file or an archive. Archive
 roots are normalized before rendering. If a remote request fails with a
 browser fetch error, the UI explains the likely CORS issue.
 
+### Embedding in a chat
+
+Load `https://viewer.zoo.dev/?embed=mcp` in an iframe. On its load event, transfer one
+`MessagePort` to its window with `{type: 'zoo-viewer/connect'}` and the exact viewer
+origin. The viewer acknowledges with `connected`. When the user chooses **Sign in
+with Zoo**, the port emits `{type: 'authorize', url}`. Open the Zoo authorization
+URL through the chat host. After browser approval the user copies a one-time code
+into the viewer. The viewer exchanges it for its own modeling grant using PKCE
+and keeps the access token in memory for that frame.
+
+On `{type: 'ready'}`, send `{action: 'load', project, entrypoint}` through the
+port. Keep project keys relative, including paths to imported modules. Omit the
+load message to let the user choose a local file, folder, or ZIP in the viewer.
+
 ### Live Reload
 
 Live reload is intentionally simple. For file and directory sources, the app

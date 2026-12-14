@@ -4561,6 +4561,26 @@ describe('createApp', () => {
     )
   })
 
+  it('uses the supplied entrypoint and nested modules on the embedded host port', async () => {
+    const submit = vi.fn(async () => undefined)
+    const webView = createStubWebView(submit)
+    const port = { postMessage: vi.fn(), close: vi.fn(), onmessage: null } as unknown as MessagePort
+    const app = createApp(document.getElementById('app')!, {
+      createWebView: () => webView, storage: createStorage().storage,
+    }, { apiToken: 'test-modeling-token' }, port)
+    mounted.push(app)
+    expect(port.postMessage).toHaveBeenCalledWith({ type: 'ready' })
+    const project = { 'main.kcl': 'a = 1', 'parts/ring.kcl': 'b = 2', 'parts/dims.kcl': 'c = 3' }
+    const request = new MessageEvent('message', { data: { action: 'load', project, entrypoint: 'parts/ring.kcl' } })
+    window.dispatchEvent(request)
+    expect(app.state.source).toBeNull()
+    port.onmessage!.call(port, request)
+    await flushMicrotasks()
+    webView.dispatchEvent(new Event('ready'))
+    await vi.runOnlyPendingTimersAsync()
+    expect(submit).toHaveBeenCalledWith(new Map(Object.entries(project)), { mainKclPathName: 'parts/ring.kcl' })
+  })
+
   it('loads iframe postMessage project files when the message data is a JSON string', async () => {
     const { storage } = createStorage()
     const submit = vi.fn(async () => undefined)

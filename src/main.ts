@@ -8,6 +8,7 @@ import pako from 'pako'
 import untar from 'js-untar'
 import { createCancellableExecutor } from './cancellable-executor'
 import { createMarkupUpdater } from './update-markup'
+import { connectEmbed, defaultViewerClientId, defaultViewerRedirect, embeddedView, showEmbedCallback, signInToEmbed } from './embedded'
 import { loadViewerConfig, type ZooViewerConfig } from './settings'
 
 declare global {
@@ -104,6 +105,7 @@ type IFrameMessageProject = Record<string, string>
 type IFrameMessage = {
   action: 'load'
   project: IFrameMessageProject
+  entrypoint?: string
 }
 
 type SourceSelection =
@@ -344,16 +346,17 @@ export function createApp(
   root: HTMLElement,
   partialDeps: Partial<AppDeps> = {},
   config: ZooViewerConfig = window.zooViewerConfig ?? {},
+  embedPort?: MessagePort,
 ) {
   const configString = (value: string | undefined, fallback: string) =>
     typeof value === 'string' && value.trim() ? value.trim() : fallback
   const configUrl = (value: string | undefined, fallback: string) =>
     configString(value, fallback).replace(/\/+$/, '')
-  const zooOAuthClientId = configString(config.oauthClientId, '1f68e219-54a0-4577-bbeb-baa55f4cfbe2')
+  const zooOAuthClientId = configString(config.oauthClientId, defaultViewerClientId)
   const zooApiBaseUrl = configUrl(config.apiBaseUrl, 'https://api.zoo.dev')
   const zooWebBaseUrl = configUrl(config.webBaseUrl, 'https://zoo.dev')
   const zooDocsBaseUrl = configUrl(config.docsBaseUrl, 'https://docs.zoo.dev')
-  const zooOAuthRedirectUrl = configUrl(config.oauthRedirectUrl, 'https://viewer.zoo.dev')
+  const zooOAuthRedirectUrl = configUrl(config.oauthRedirectUrl, defaultViewerRedirect)
   const zooOAuthScopes = ['modeling']
   const configuredApiToken = configString(config.apiToken, '')
   const aiSkillContext = `You are helping edit KCL for Zoo Viewer.
@@ -454,7 +457,7 @@ You can then map those UUIDs to KCL source code using the artifact graph returne
     },
     setTimeout: window.setTimeout.bind(window),
     clearTimeout: window.clearTimeout.bind(window),
-    storage: window.localStorage,
+    storage: partialDeps.storage ?? window.localStorage,
     document,
     measure: element => {
       const rect = element.getBoundingClientRect()
@@ -685,6 +688,7 @@ You can then map those UUIDs to KCL source code using the artifact graph returne
     deps.location.hostname === '::1' ||
     deps.location.hostname.endsWith('.localhost')
   const hasOAuthBrowserStorage =
+    !usesLocalApiKeyAuth &&
     typeof globalThis.localStorage?.getItem === 'function' &&
     typeof globalThis.localStorage?.setItem === 'function' &&
     typeof globalThis.localStorage?.removeItem === 'function'
@@ -700,7 +704,7 @@ You can then map those UUIDs to KCL source code using the artifact graph returne
     !/Edg\/|OPR\/|Brave\//.test(deps.navigator.userAgent)
   const isSupportedBrowser = isGoogleChrome || isMicrosoftEdge
   const isJsdomNavigator = /jsdom/i.test(deps.navigator.userAgent)
-  const usesRegularPickerFallback = !isSupportedBrowser && !isJsdomNavigator
+  const usesRegularPickerFallback = Boolean(embedPort) || (!isSupportedBrowser && !isJsdomNavigator)
   const state: {
     token: string
     source: SourceSelection | null
@@ -1498,7 +1502,10 @@ You can then map those UUIDs to KCL source code using the artifact graph returne
     if (!projectEntries.length) {
       return null
     }
-    return Object.fromEntries(projectEntries)
+    const project = Object.fromEntries(projectEntries)
+    const entrypoint = typeof message.entrypoint === 'string' && Object.hasOwn(project, message.entrypoint)
+      ? message.entrypoint : 'main.kcl'
+    return { project, entrypoint }
   }
   const remoteFilesFromZip = async (buffer: ArrayBuffer, modified: number) => {
     const zip = await JSZip.loadAsync(buffer)
@@ -4038,6 +4045,10 @@ You can then map those UUIDs to KCL source code using the artifact graph returne
   }
 
   const handleAuthenticationFailure = () => {
+    if (embedPort) {
+      window.location.reload()
+      return
+    }
     resetToLauncherState('Authentication failed. Paste a valid Zoo API token to reconnect.')
   }
 
@@ -5286,15 +5297,15 @@ You can then map those UUIDs to KCL source code using the artifact graph returne
   }
 
   const handleEmbeddedMessage = (event: MessageEvent) => {
-    const project = embeddedProjectFromMessageData(event.data)
-    if (project === null) {
+    const message = embeddedProjectFromMessageData(event.data)
+    if (message === null) {
       return
     }
     const embeddedSource: SourceSelection = {
       kind: 'browser-directory',
       label: 'Embedded project',
-      entryPath: 'main.kcl',
-      files: Object.entries(project).map(([path, content]) => ({
+      entryPath: message.entrypoint,
+      files: Object.entries(message.project).map(([path, content]) => ({
         path,
         file: new File([content], basenameFromPath(path), {
           type: 'text/plain',
@@ -5378,7 +5389,12 @@ You can then map those UUIDs to KCL source code using the artifact graph returne
   tokenInput.addEventListener('beforeinput', handleTokenBeforeInput)
   tokenInput.addEventListener('paste', handleTokenPaste)
   directoryFileSelect.addEventListener('change', handleDirectoryFileChange)
-  window.addEventListener('message', handleEmbeddedMessage)
+  if (embedPort) {
+    embedPort.onmessage = handleEmbeddedMessage
+    embedPort.postMessage({ type: 'ready' })
+  } else {
+    window.addEventListener('message', handleEmbeddedMessage)
+  }
 
   const handleFileButtonClick = async (event: MouseEvent) => {
     event.preventDefault()
@@ -6645,6 +6661,7 @@ You can then map those UUIDs to KCL source code using the artifact graph returne
       tokenInput.removeEventListener('beforeinput', handleTokenBeforeInput)
       tokenInput.removeEventListener('paste', handleTokenPaste)
       directoryFileSelect.removeEventListener('change', handleDirectoryFileChange)
+      embedPort?.close()
       window.removeEventListener('message', handleEmbeddedMessage)
       deps.document.removeEventListener('visibilitychange', handleVisibilityChange)
       deps.document.removeEventListener('click', handleProjectMenuDismiss)
@@ -6678,6 +6695,7 @@ export async function startApp(
   partialDeps: Partial<AppDeps> = {},
   fetchSettings: typeof fetch = fetch,
 ) {
+  const embedConnection = embeddedView() ? connectEmbed() : undefined
   root.innerHTML = `
     <div class="app-shell">
       <div class="viewer-wrap">
@@ -6699,12 +6717,19 @@ export async function startApp(
   await new Promise<void>(resolve => {
     window.requestAnimationFrame(() => window.requestAnimationFrame(() => resolve()))
   })
-  const config = await loadViewerConfig(fetchSettings)
-  return createApp(root, partialDeps, { ...window.zooViewerConfig, ...config })
+  const config = { ...window.zooViewerConfig, ...await loadViewerConfig(fetchSettings) }
+  if (embedConnection) {
+    const port = await embedConnection
+    // The embed uses its own modeling grant, held in this frame for its lifetime.
+    const apiToken = await signInToEmbed(root, port, config)
+    const storage = { getItem: () => null, setItem: () => {}, removeItem: () => {} }
+    return createApp(root, { ...partialDeps, storage }, { ...config, apiToken }, port)
+  }
+  return createApp(root, partialDeps, config)
 }
 
 const root = document.getElementById('app')
 
-if (root) {
+if (root && !showEmbedCallback(root, new URL(location.href))) {
   void startApp(root)
 }
