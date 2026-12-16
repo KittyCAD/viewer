@@ -7,6 +7,7 @@ const ready = init()
 async function execute(input: string | Map<string, string>, mainKclPathName = 'main.kcl') {
   await ready
   const files = typeof input === 'string' ? new Map([[mainKclPathName, input]]) : input
+  let missingFile: Error | undefined
   const context = new Context({
     fireModelingCommandFromWasm() {},
     startNewSession: async () => {},
@@ -17,10 +18,15 @@ async function execute(input: string | Map<string, string>, mainKclPathName = 'm
       })
     },
   }, {
-    readFile: async (path: string) => new TextEncoder().encode(
-      typeof input === 'string' ? input : files.get(path) ?? '',
-    ),
-    exists: async (path: string) => typeof input !== 'string' && files.has(path),
+    readFile: async (path: string) => {
+      const source = files.get(path)
+      if (source === undefined) {
+        missingFile = new Error(`Missing project file: ${path}. Open the project folder or ZIP to include imported files.`)
+        throw missingFile
+      }
+      return new TextEncoder().encode(source)
+    },
+    exists: async (path: string) => files.has(path),
     getAllFiles: async () => [...files.values()],
   })
   try {
@@ -28,6 +34,9 @@ async function execute(input: string | Map<string, string>, mainKclPathName = 'm
     return await context.execute(JSON.stringify(program), mainKclPathName, JSON.stringify({
       settings: { modeling: { enable_ssao: true } },
     }))
+  } catch (error) {
+    // WASM wraps filesystem failures with a JavaScript stack trace.
+    throw missingFile ?? error
   } finally {
     responses.clear()
     context.free()
