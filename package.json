@@ -9,9 +9,9 @@
   },
   "dependencies": {
     "@kittycad/kcl-wasm-lib": "0.1.198",
-    "@kittycad/lib": "^4.5.48",
+    "@kittycad/lib": "^4.5.49",
     "@kittycad/oauth2-auth-code-pkce": "^4.0.0",
-    "@kittycad/web-view": "^1.2.35",
+    "@kittycad/web-view": "^1.2.36",
     "dompurify": "^3.4.17",
     "js-untar": "^2.0.0",
     "jszip": "^3.10.1",
